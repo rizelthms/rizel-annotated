@@ -45,6 +45,18 @@ export interface Story {
 const gh = (repo: string) => `https://github.com/rizelthms/${repo}`
 
 export const stories: Record<string, Story> = {
+  roots: {
+    kicker: 'Roots',
+    title: 'Indian, raised in the UAE, at home in the Netherlands',
+    lede: 'Three places, and you can find a bit of each on this desk.',
+    body: [
+      'I’m Indian, and I was born and raised in the UAE. My first jobs were there too, at a salon reception desk, a fast-food counter and a hypermarket. In 2021 I moved to the Netherlands for my studies at Saxion, and it has been home since.',
+      'Growing up between cultures teaches you to notice how differently people expect things to work. That turns out to be a very useful habit for building software for other people.',
+      'If a few things on this desk feel like they come from somewhere else, the karak, the gold, the eight-pointed stars, the hello that keeps changing language, that’s on purpose.',
+    ],
+    skills: [],
+  },
+
   iact: {
     kicker: 'IACT · now',
     title: 'Where I am now',

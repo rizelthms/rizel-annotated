@@ -46,7 +46,7 @@
   margin: 0 auto 3rem;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   align-content: center;
   gap: 1rem;
 }
@@ -193,7 +193,7 @@
 
 .hero__cue {
   grid-column: 1 / -1;
-  grid-row: 4;
+  grid-row: 5;
   align-self: end;
   justify-self: center;
   margin: 2rem 0 0;
@@ -531,7 +531,6 @@
 /* The greeting rewrites itself in another language every few seconds. */
 .greet {
   display: inline-block;
-  min-width: 1.2em;
   transition:
     clip-path 0.38s var(--ease-ink),
     opacity 0.38s;
@@ -540,4 +539,78 @@
 .greet.is-out {
   clip-path: inset(0 100% 0 0);
   opacity: 0.2;
+}
+
+/* ---------- boarding pass: UAE → NL ---------- */
+
+.pass {
+  --rest: -5deg;
+  grid-column: 9 / span 4;
+  grid-row: 4;
+  align-self: start;
+  justify-self: end;
+  display: flex;
+  margin-top: -0.5rem;
+  border-radius: 10px;
+  background: #fffdf6;
+  color: #1d1b22;
+  box-shadow: 0 16px 24px -14px rgb(40 30 20 / 0.5);
+  font: 500 0.7rem/1.2 var(--font-mono);
+  overflow: hidden;
+  z-index: 2;
+}
+.pass__main {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border-top: 5px solid #e8a33d;
+}
+.pass__label {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a7d66;
+}
+.pass__route {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 800 1.7rem/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.pass__route i {
+  font-style: normal;
+  font-size: 1rem;
+  color: var(--marker-ink);
+}
+.pass__meta {
+  display: flex;
+  gap: 0.9rem;
+}
+.pass__meta span,
+.pass__stub {
+  display: grid;
+  gap: 0.1rem;
+  font-weight: 700;
+}
+.pass small {
+  font-weight: 500;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a7d66;
+}
+.pass__stub {
+  align-content: center;
+  width: 5.6rem;
+  padding: 0.6rem 0.7rem;
+  border-left: 2px dashed #ddd3bf;
+  border-top: 5px solid var(--marker);
+  background: #fbf4e6;
+  font: 500 1rem/1.05 var(--font-hand);
+}
+@media (max-width: 760px) {
+  .pass {
+    align-self: center;
+  }
 }
