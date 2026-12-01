@@ -1,3 +1,5 @@
+import { isTyping } from './keys'
+
 const KEYS: [string, string][] = [
   ['Tab / Enter', 'highlight the focused line'],
   ['n', 'next story you haven’t read'],
@@ -18,8 +20,7 @@ export function setupShortcuts({ nextUnread }: { nextUnread: () => void }) {
   document.body.append(card)
 
   document.addEventListener('keydown', (e) => {
-    const target = e.target as HTMLElement
-    if (e.metaKey || e.ctrlKey || e.altKey || target.closest('input, textarea, select, [contenteditable]')) return
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return
     if (e.key === '?') card.hidden = !card.hidden
     else if (e.key === 'Escape') card.hidden = true
     else if (e.key === 'n') nextUnread()

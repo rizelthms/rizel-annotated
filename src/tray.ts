@@ -1,4 +1,5 @@
 import { TOOLS, currentTool, onTool, setTool, type Tool } from './tools'
+import { isTyping } from './keys'
 
 const LABELS: Record<Tool, string> = {
   highlighter: 'Highlighter',
@@ -36,8 +37,7 @@ export function setupTray(onClear: (tool: Tool) => void) {
   clear.addEventListener('click', () => onClear(currentTool()))
 
   document.addEventListener('keydown', (e) => {
-    const target = e.target as HTMLElement
-    if (e.metaKey || e.ctrlKey || e.altKey || target.closest('input, textarea, select, [contenteditable]')) return
+    if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return
     const index = Number(e.key) - 1
     if (index >= 0 && index < TOOLS.length) setTool(TOOLS[index])
   })
