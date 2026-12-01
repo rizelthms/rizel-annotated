@@ -1,7 +1,7 @@
 import { inks } from './ink'
 import { onTool } from './tools'
 
-const RADIUS = 120
+const RADIUS = 140
 const KEY = 'annotated:inks'
 
 /**

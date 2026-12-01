@@ -134,9 +134,9 @@ body:not([data-tool='highlighter']) .mark {
   opacity: 0;
   visibility: hidden;
   background:
-    radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), rgb(150 90 255 / 0.22), transparent 120px),
+    radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), rgb(150 90 255 / 0.28), transparent 150px),
     rgb(9 5 22 / 0.9);
-  mask: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0 100px, #000 150px);
+  mask: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0 120px, #000 175px);
   transition:
     opacity 0.4s,
     visibility 0.4s;
@@ -160,7 +160,7 @@ body:not([data-tool='highlighter']) .mark {
   z-index: 27;
   pointer-events: none;
   opacity: 0;
-  mask: radial-gradient(circle at var(--lx, -999px) var(--ly, -999px), #000 0 90px, transparent 130px);
+  mask: radial-gradient(circle at var(--lx, -999px) var(--ly, -999px), #000 0 125px, transparent 170px);
 }
 [data-tool='torch'] .ink-layer {
   opacity: 1;
@@ -173,15 +173,18 @@ body:not([data-tool='highlighter']) .mark {
   translate: 0 -0.4rem;
   rotate: var(--tilt);
   font: 500 1.25rem/1.05 var(--font-hand);
-  color: #d4ff4f;
+  color: var(--uv-ink, #7b2cf5);
   text-align: right;
   text-shadow:
-    0 0 6px rgb(212 255 79 / 0.9),
-    0 0 18px rgb(150 90 255 / 0.8);
+    0 0 6px color-mix(in srgb, var(--uv-ink, #7b2cf5) 55%, transparent),
+    0 0 18px rgb(150 90 255 / 0.45);
 }
 @media (max-width: 760px) {
   .ink {
     right: 0.25rem;
     font-size: 1.05rem;
   }
+}
+[data-theme='pixels'] .ink {
+  --uv-ink: #d4ff4f;
 }
