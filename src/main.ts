@@ -9,6 +9,7 @@ import './styles/demos.css'
 import './styles/desk.css'
 import './styles/tools.css'
 import './styles/intro.css'
+import './styles/cursor.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
@@ -27,6 +28,7 @@ import { onTool } from './tools'
 import { setupShortcuts } from './shortcuts'
 import { setupClock } from './clock'
 import { setupGreeting } from './greet'
+import { setupCursor } from './cursor'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -159,6 +161,7 @@ setupTray((tool) => {
   if (tool === 'pen') pen.clear()
 })
 
+setupCursor()
 playIntro()
 
 /* ---------- sound ---------- */

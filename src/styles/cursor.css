@@ -1,0 +1,124 @@
+/* ---------- the cursor: a sparkle, a ring and a bit of glitter ---------- */
+
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.has-cursor :is(input, textarea, [contenteditable='true']) {
+  cursor: text !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+.cursor > * {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.cursor__dot {
+  width: 0;
+  height: 0;
+  transition: opacity 0.2s;
+}
+.cursor__icon {
+  position: absolute;
+  display: none;
+  transition: scale 0.18s var(--ease-out);
+}
+.cursor__icon--sparkle {
+  display: block;
+  width: 22px;
+  translate: -50% -50%;
+  filter: drop-shadow(0 1px 2px rgb(120 0 60 / 0.35));
+  animation: cursor-wobble 2.2s ease-in-out infinite;
+}
+/* Holding a stamp or a pen: show that instead, with its tip on the pointer. */
+[data-tool='stamp'] .cursor__icon--sparkle,
+[data-tool='pen'] .cursor__icon--sparkle {
+  display: none;
+}
+[data-tool='stamp'] .cursor__icon--stamp {
+  display: block;
+  width: 28px;
+  translate: -50% -100%;
+}
+[data-tool='pen'] .cursor__icon--pen {
+  display: block;
+  width: 24px;
+  translate: 0 -100%;
+}
+
+.cursor__ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid color-mix(in srgb, var(--marker) 70%, transparent);
+  border-radius: 50%;
+  transition:
+    scale 0.25s var(--ease-out),
+    background-color 0.25s,
+    border-style 0.25s,
+    opacity 0.2s;
+}
+
+.cursor.is-hover .cursor__ring {
+  scale: 1.45;
+  background: color-mix(in srgb, var(--marker) 14%, transparent);
+}
+.cursor.is-hover .cursor__icon--sparkle {
+  scale: 1.25;
+  animation-duration: 0.9s;
+}
+.cursor.is-grab .cursor__ring {
+  border-style: dashed;
+}
+.cursor.is-down .cursor__ring {
+  scale: 0.75;
+}
+.cursor.is-down .cursor__icon {
+  scale: 0.7;
+}
+.cursor.is-typing > *,
+.cursor.is-away > * {
+  opacity: 0;
+}
+
+/* Glitter: drifts off and fades. */
+.cursor__speck {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--marker);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: cursor-speck 0.8s ease-out forwards;
+}
+.cursor__speck.is-gold {
+  background: #f2b705;
+}
+
+@keyframes cursor-wobble {
+  0%,
+  100% {
+    rotate: -12deg;
+  }
+  50% {
+    rotate: 12deg;
+  }
+}
+@keyframes cursor-speck {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.2) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@media print {
+  .cursor {
+    display: none;
+  }
+}
