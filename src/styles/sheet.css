@@ -507,9 +507,23 @@ kbd {
   }
   .tally {
     font-size: 0.7rem;
+    white-space: nowrap;
   }
   .tally__ink {
     width: 2rem;
+  }
+  .desk-bar button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 400px) {
+  /* Still read out, just not shown. */
+  .tally__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
