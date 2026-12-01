@@ -429,3 +429,8 @@
   display: inline-block;
   text-decoration: none;
 }
+
+/* While gliding after a throw, follow the physics frame by frame. */
+[data-drag].is-flying {
+  transition: none;
+}

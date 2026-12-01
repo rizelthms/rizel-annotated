@@ -10,21 +10,55 @@ interface DragOptions {
 
 let topZ = 10
 
+const FRICTION = 0.92
+const BOUNCE = 0.55
+
 export function makeDraggable(el: HTMLElement, { onTap }: DragOptions = {}) {
   let x = 0
   let y = 0
+  let spin = 0
   let start: { px: number; py: number; x: number; y: number; t: number; lastX: number } | null = null
   let moved = false
+  let flight = 0
+  // Recent pointer samples, used to work out the throw velocity on release.
+  let samples: { x: number; y: number; t: number }[] = []
   const rest = getComputedStyle(el).getPropertyValue('--rest').trim() || '0deg'
 
   const place = (tilt = 0) => {
     el.style.translate = `${x}px ${y}px`
-    el.style.rotate = `calc(${rest} + ${tilt}deg)`
+    el.style.rotate = `calc(${rest} + ${tilt + spin}deg)`
+  }
+
+  /** Let a thrown object slide on with friction, bouncing off the screen edges. */
+  const glide = (vx: number, vy: number) => {
+    let last = performance.now()
+    el.classList.add('is-flying')
+    const step = (now: number) => {
+      const dt = Math.min(32, now - last) / 16
+      last = now
+      x += vx * dt
+      y += vy * dt
+      spin += vx * 0.25 * dt
+      const r = el.getBoundingClientRect()
+      if (r.left < 0 && vx < 0) vx = -vx * BOUNCE
+      if (r.right > innerWidth && vx > 0) vx = -vx * BOUNCE
+      if (r.top < 0 && vy < 0) vy = -vy * BOUNCE
+      if (r.bottom > innerHeight && vy > 0) vy = -vy * BOUNCE
+      vx *= Math.pow(FRICTION, dt)
+      vy *= Math.pow(FRICTION, dt)
+      place(0)
+      if (Math.hypot(vx, vy) > 0.25) flight = requestAnimationFrame(step)
+      else el.classList.remove('is-flying')
+    }
+    flight = requestAnimationFrame(step)
   }
 
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return
+    cancelAnimationFrame(flight)
+    el.classList.remove('is-flying')
     start = { px: e.clientX, py: e.clientY, x, y, t: performance.now(), lastX: e.clientX }
+    samples = []
     moved = false
     el.setPointerCapture(e.pointerId)
     el.style.zIndex = String(++topZ)
@@ -39,6 +73,8 @@ export function makeDraggable(el: HTMLElement, { onTap }: DragOptions = {}) {
     moved = true
     x = start.x + dx
     y = start.y + dy
+    samples.push({ x: e.clientX, y: e.clientY, t: performance.now() })
+    if (samples.length > 5) samples.shift()
     const velocity = e.clientX - start.lastX
     start.lastX = e.clientX
     place(Math.max(-14, Math.min(14, velocity * 0.9)))
@@ -49,7 +85,15 @@ export function makeDraggable(el: HTMLElement, { onTap }: DragOptions = {}) {
     start = null
     el.classList.remove('is-held')
     place(0)
-    if (!moved) onTap?.()
+    if (!moved) return onTap?.()
+    const first = samples[0]
+    const last = samples[samples.length - 1]
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!first || !last || last.t === first.t || reduce || performance.now() - last.t > 80) return
+    // px per ms, scaled to px per 16 ms frame
+    const vx = ((last.x - first.x) / (last.t - first.t)) * 16
+    const vy = ((last.y - first.y) / (last.t - first.t)) * 16
+    if (Math.hypot(vx, vy) > 4) glide(vx, vy)
   }
   el.addEventListener('pointerup', drop)
   el.addEventListener('pointercancel', drop)
