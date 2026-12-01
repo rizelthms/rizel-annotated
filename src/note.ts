@@ -90,8 +90,10 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
     }
     const x1 = from.right + 6
     const y1 = from.top + from.height / 2
-    const x2 = note.getBoundingClientRect().left - 4
-    const y2 = to.top + to.height / 2
+    const box = note.getBoundingClientRect()
+    const x2 = box.left - 4
+    // Once the title scrolls out of the note, keep pointing at the note's edge.
+    const y2 = Math.min(Math.max(to.top + to.height / 2, box.top + 28), box.bottom - 28)
     const dx = (x2 - x1) * 0.5
     // A slight overshoot in the control points reads as a hand-drawn stroke.
     path.setAttribute('d', `M${x1},${y1} C${x1 + dx},${y1 - 18} ${x2 - dx},${y2 + 22} ${x2},${y2}`)
