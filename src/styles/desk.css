@@ -440,3 +440,42 @@
   font-size: 0.8em;
   color: #6f6a61;
 }
+
+/* ---------- Amsterdam desk clock ---------- */
+
+.clock {
+  --rest: 3deg;
+  grid-column: 10 / span 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  margin: 0 0 -1rem;
+  padding: 0.7rem 1rem 0.8rem;
+  background: #1d1b22;
+  color: #f4f1ea;
+  border-radius: 10px;
+  box-shadow: 0 14px 20px -12px rgb(0 0 0 / 0.55);
+  z-index: 2;
+}
+.clock__time {
+  font: 600 2rem/1 var(--font-mono);
+  color: #ff7dbd;
+  text-shadow: 0 0 12px rgb(255 79 163 / 0.5);
+  letter-spacing: 0.04em;
+}
+.clock__where {
+  font: 600 0.65rem/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a7a1b3;
+}
+.clock__note {
+  font: 500 1.05rem/1 var(--font-hand);
+}
+@media (max-width: 760px) {
+  .clock {
+    align-self: flex-end;
+    margin: 0;
+  }
+}
