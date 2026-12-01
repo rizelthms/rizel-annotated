@@ -468,3 +468,41 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- digitize: a scanner bar sweeps the new theme in ---------- */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.is-scanning::view-transition-new(root) {
+  animation: scan-reveal 1s var(--ease-ink) both;
+}
+@keyframes scan-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.is-scanning body::after {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100;
+  background: var(--marker);
+  box-shadow: 0 0 24px 6px color-mix(in srgb, var(--marker) 60%, transparent);
+  animation: scan-bar 1s var(--ease-ink) both;
+}
+@keyframes scan-bar {
+  from {
+    top: 0;
+  }
+  to {
+    top: calc(100vh - 3px);
+  }
+}
