@@ -241,3 +241,27 @@ body:not([data-tool='highlighter']) .mark {
 [data-tool='stamp'] .sheet * {
   cursor: inherit !important;
 }
+
+/* ---------- pen ---------- */
+
+:root {
+  --pen: #2b2a8c;
+}
+[data-theme='pixels'] {
+  --pen: #8ef0d1;
+}
+.pen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+}
+[data-tool='pen'] .pen-layer {
+  pointer-events: auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M4 28l2-7L22 5l5 5-16 16z' fill='%231d1b22'/%3E%3Cpath d='M4 28l2-7 5 5z' fill='%232b2a8c'/%3E%3C/svg%3E")
+      3 29,
+    crosshair;
+}

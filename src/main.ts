@@ -20,6 +20,7 @@ import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
 import { setupTorch } from './torch'
 import { setupStamp } from './stamp'
+import { setupPen } from './pen'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -115,6 +116,7 @@ digitize.addEventListener('click', () => {
   setTheme({ mode: pixels ? 'paper' : 'pixels', tokens: {} }, { scan: true })
 })
 onTheme(() => {
+  pen.redraw()
   syncDigitize()
   note.redraw()
 })
@@ -139,9 +141,11 @@ setupPostcard((text) => toast(text))
 /* ---------- the pencil case ---------- */
 
 const stamps = setupStamp()
+const pen = setupPen()
 
 setupTray((tool) => {
   if (tool === 'stamp') stamps.clear()
+  if (tool === 'pen') pen.clear()
 })
 
 setupTorch((found, total) => {
