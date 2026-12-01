@@ -23,6 +23,8 @@ import { setupTorch } from './torch'
 import { setupStamp } from './stamp'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
+import { isSoundOn, setSound, sounds } from './sound'
+import { onTool } from './tools'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -65,6 +67,8 @@ function openStory(id: string) {
     // On phones the note is a bottom sheet, so keep the line near the top, above it.
     mark.scrollIntoView({ block: wide ? 'center' : 'start', behavior: 'smooth' })
   }
+  if (fresh) sounds.squeak()
+  sounds.rustle()
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
     toast('That’s every story. Most people stop at three. Say hi: rizel.a@icloud.com', 7000)
@@ -142,7 +146,7 @@ setupPostcard((text) => toast(text))
 
 /* ---------- the pencil case ---------- */
 
-const stamps = setupStamp()
+const stamps = setupStamp(() => sounds.thunk())
 const pen = setupPen()
 
 setupTray((tool) => {
@@ -157,3 +161,18 @@ setupTorch((found, total) => {
 })
 
 playIntro()
+
+/* ---------- sound ---------- */
+
+const soundBtn = document.querySelector<HTMLButtonElement>('[data-action="sound"]')!
+const syncSound = () => {
+  soundBtn.setAttribute('aria-pressed', String(isSoundOn()))
+  soundBtn.textContent = isSoundOn() ? 'Sound on' : 'Sound off'
+}
+soundBtn.addEventListener('click', () => {
+  setSound(!isSoundOn())
+  syncSound()
+  sounds.tick()
+})
+onTool(() => sounds.tick())
+syncSound()
