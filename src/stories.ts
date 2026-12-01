@@ -230,17 +230,4 @@ export const stories: Record<string, Story> = {
     skills: ['java', 'bash'],
     links: [{ label: 'Uni projects on GitHub', href: 'https://github.com/rizelthms?tab=repositories' }],
   },
-
-  colophon: {
-    kicker: 'Colophon',
-    title: 'How this page is made',
-    lede: 'No framework. Just a CV, a highlighter and some TypeScript.',
-    body: [
-      'The CV is plain semantic HTML, so it reads without JavaScript and prints as a normal CV. The highlighter, the notes and the demos are vanilla TypeScript, bundled by Vite. Each demo loads only when you open its note.',
-      'Every visual decision is a CSS custom property. That’s what makes the Digitize switch and the TRIMM theming demo work: they just swap tokens.',
-      'Developers: open the console.',
-    ],
-    skills: ['typescript', 'css', 'html'],
-    links: [{ label: 'Source on GitHub', href: gh('rizel-annotated') }],
-  },
 }
