@@ -118,3 +118,8 @@
     display: none;
   }
 }
+
+/* Lines only take ink while the highlighter is in hand. */
+body:not([data-tool='highlighter']) .mark {
+  cursor: inherit;
+}
