@@ -19,6 +19,7 @@ import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
 import { setupTorch } from './torch'
+import { setupStamp } from './stamp'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -137,10 +138,14 @@ setupPostcard((text) => toast(text))
 
 /* ---------- the pencil case ---------- */
 
-setupTray(() => {})
+const stamps = setupStamp()
+
+setupTray((tool) => {
+  if (tool === 'stamp') stamps.clear()
+})
 
 setupTorch((found, total) => {
   if (document.body.dataset.tool === 'torch') {
-    document.querySelector('[data-tray-label]')!.textContent = `UV ${found}/${total}`
+    document.querySelector('[data-tray-label]')!.textContent = 'UV ' + found + '/' + total
   }
 })

@@ -188,3 +188,56 @@ body:not([data-tool='highlighter']) .mark {
 [data-theme='pixels'] .ink {
   --uv-ink: #d4ff4f;
 }
+
+/* ---------- rubber stamp ---------- */
+
+.stamp-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.stamp {
+  --stamp: #d8283f;
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--tilt);
+  padding: 0.3rem 0.7rem;
+  border: 3px double var(--stamp);
+  border-radius: 6px;
+  color: var(--stamp);
+  font: 800 1.4rem/1 var(--font-display);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  /* worn rubber: knock random holes out of the ink */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+[data-theme='pixels'] .stamp {
+  --stamp: #ff5577;
+  mix-blend-mode: screen;
+}
+.stamp.is-fresh {
+  animation: thunk 0.32s var(--ease-out);
+}
+@keyframes thunk {
+  from {
+    scale: 1.7;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.94;
+    opacity: 0.95;
+  }
+}
+[data-tool='stamp'] .sheet {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='12' y='2' width='8' height='12' rx='4' fill='%231d1b22'/%3E%3Crect x='6' y='14' width='20' height='7' rx='1' fill='%231d1b22'/%3E%3Crect x='5' y='23' width='22' height='4' rx='1' fill='%23d8283f'/%3E%3C/svg%3E")
+      16 27,
+    crosshair;
+}
+[data-tool='stamp'] .sheet * {
+  cursor: inherit !important;
+}
