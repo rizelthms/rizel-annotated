@@ -368,8 +368,14 @@
   width: 4.2rem;
   height: 5rem;
   background: #fffdf8;
-  /* perforated edge */
-  mask: radial-gradient(circle 4px at 4px 4px, #0000 98%, #000) -4px -4px / 9px 9px;
+  /* Perforated edge: holes centred on the border, solid inside. */
+  padding: 4px;
+  -webkit-mask:
+    radial-gradient(circle 3.5px, #0000 97%, #000) -4.5px -4.5px / 9px 9px,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(circle 3.5px, #0000 97%, #000) -4.5px -4.5px / 9px 9px,
+    linear-gradient(#000 0 0) content-box;
   rotate: 6deg;
 }
 .postcard__stamp span {
@@ -516,6 +522,7 @@
 }
 .postcard__ask {
   margin-bottom: 0.35rem;
+  padding-right: 4.5rem;
   font: 500 clamp(1.3rem, 4vw, 1.9rem) / 1.05 var(--font-hand);
   opacity: 0.92;
 }

@@ -150,9 +150,14 @@
   background: #fffdf8;
   color: #2b2a8c;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
-  /* Perforated edges. */
-  -webkit-mask: radial-gradient(circle 2.5px, transparent 98%, #000) -3px -3px / 6px 6px;
-  mask: radial-gradient(circle 2.5px, transparent 98%, #000) -3px -3px / 6px 6px;
+  /* Perforated edges: holes centred on the border, solid inside. */
+  padding: 3px;
+  -webkit-mask:
+    radial-gradient(circle 2px, #0000 97%, #000) -3px -3px / 6px 6px,
+    linear-gradient(#000 0 0) content-box;
+  mask:
+    radial-gradient(circle 2px, #0000 97%, #000) -3px -3px / 6px 6px,
+    linear-gradient(#000 0 0) content-box;
 }
 .envelope__stamp svg {
   width: 72%;
