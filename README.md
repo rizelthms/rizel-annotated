@@ -6,7 +6,7 @@ I'm a software engineer at IACT in the Netherlands. I'm Indian, and I was born a
 
 **Live:** https://rizelthms.github.io/rizel-annotated/
 
-It arrives in a sealed envelope, with India, UAE and Dutch stamps. Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
+It arrives in a sealed envelope, with India, UAE and Dutch stamps and a wax seal with a cartoon me on it (she blinks, and winks if you hover). Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
 
 | Line | Demo |
 | --- | --- |
@@ -24,7 +24,7 @@ It arrives in a sealed envelope, with India, UAE and Dutch stamps. Inside is my 
 The tray on the left (bottom on smaller screens) holds three tools. Keys `1`–`3` switch between them.
 
 - **Highlighter**: reveals the stories.
-- **Rubber stamp**: leave your verdict on my CV. LGTM is always appreciated.
+- **Rubber stamp**: leave your verdict on my CV. LGTM is always appreciated. Every so often you get a pink CERTIFIED DIVA.
 - **Pen**: doodle on it. It stays on your copy.
 
 ## Other things on the desk
@@ -35,6 +35,7 @@ The tray on the left (bottom on smaller screens) holds three tools. Keys `1`–`
 - A clock shows the time in the Netherlands and back home in the UAE, with a guess at what I'm doing.
 - The greeting cycles through hi, marhaba, namaste and hallo.
 - Read every story and you get a gold highlighter. The postcard at the bottom adds a P.S. about your visit.
+- The cursor is a little sparkle that leaves glitter behind it.
 - Sounds (off by default) are synthesized with Web Audio, so there are no audio files.
 - Printing (`Ctrl/⌘ + P`) gives a plain single-column CV.
 - `?` lists the keyboard shortcuts. Developers: open the console.
@@ -54,6 +55,8 @@ src/
   stamp.ts, pen.ts   stamps and doodles
   desk.ts            draggable, throwable objects and the postcard
   intro.ts           the envelope (Web Animations API)
+  avatar.ts          the cartoon me on the seal and the postcard stamp
+  cursor.ts          the sparkly cursor
   clock.ts, greet.ts two time zones, four hellos
   sound.ts           synthesized sound effects
   demos/             one file per demo, with pure logic split out and tested
