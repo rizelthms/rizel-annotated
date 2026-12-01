@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { reply } from './chatbot-brain'
+
+describe('chatbot', () => {
+  it('answers questions about work', () => {
+    expect(reply('Where did Rizel do an internship?', 'en')).toMatch(/TRIMM/)
+  })
+
+  it('answers in the selected language', () => {
+    expect(reply('Waar woont Rizel?', 'nl')).toBe('Amsterdam.')
+    expect(reply('Where is Rizel based?', 'en')).toBe('Amsterdam, the Netherlands.')
+  })
+
+  it('knows how to get in touch', () => {
+    expect(reply('How can I contact her?', 'en')).toContain('rizel.a@icloud.com')
+  })
+
+  it('falls back honestly when it does not know', () => {
+    expect(reply('What is the airspeed of a swallow?', 'en')).toMatch(/small bot/)
+  })
+
+  it('does not use pronouns for Rizel', () => {
+    for (const q of ['work', 'skills', 'projects', 'study', 'hire', 'colour']) {
+      expect(reply(q, 'en')).not.toMatch(/\b(she|her|he|his)\b/i)
+    }
+  })
+})
