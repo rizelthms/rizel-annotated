@@ -214,8 +214,8 @@
 .envelope__seal {
   inset: 50% auto auto 50% !important;
   z-index: 3;
-  width: 3.6rem;
-  height: 3.6rem;
+  width: clamp(4.4rem, 16vw, 5.8rem);
+  height: clamp(4.4rem, 16vw, 5.8rem);
   translate: -50% -50%;
   transition: scale 0.3s var(--ease-out);
 }
@@ -240,8 +240,66 @@
   font-style: normal;
   clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 52%, 46% 76%, 52% 100%, 0 100%);
 }
+/* The avatar sits inside a wax ring. */
 .envelope__seal svg {
-  width: 80%;
+  width: 84%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+}
+.av-hair {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: av-sway 3.2s ease-in-out infinite;
+}
+.av-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  scale: 1 0;
+  animation: av-blink 4.6s infinite;
+}
+.envelope:hover .av-lid--r {
+  animation: av-wink 0.9s ease-in-out;
+}
+.av-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-twinkle 2.4s ease-in-out infinite;
+}
+@keyframes av-sway {
+  50% {
+    rotate: 1.6deg;
+  }
+}
+@keyframes av-blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 0;
+  }
+  95% {
+    scale: 1 1;
+  }
+}
+@keyframes av-wink {
+  0%,
+  100% {
+    scale: 1 0;
+  }
+  30%,
+  65% {
+    scale: 1 1;
+  }
+}
+@keyframes av-twinkle {
+  0%,
+  100% {
+    scale: 0.4;
+    opacity: 0.3;
+  }
+  50% {
+    scale: 1.1;
+    opacity: 1;
+  }
 }
 .envelope__seal i + i {
   clip-path: polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 46% 76%, 56% 52%, 44% 30%);

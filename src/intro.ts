@@ -1,3 +1,4 @@
+import { AVATAR } from './avatar'
 import { sounds } from './sound'
 
 const KEY = 'annotated:opened'
@@ -17,14 +18,6 @@ const STAMPS = [
     art: '<path fill="#c4166f" d="M9 9c1.7 1.7 3.3 1.7 5 0 1.7 1.7 3.3 1.7 5 0v5a5 5 0 0 1-10 0Z"/><path d="M14 19v6M14 23c-2-2-4-2-5-1 2 2 3.5 2 5 1Z" fill="#1c6b46" stroke="#1c6b46" stroke-width="1.2"/>',
   },
 ]
-
-// The wax seal: a little line drawing of me instead of a monogram.
-const AVATAR = `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M11 33c1-5 5-8 9-8s8 3 9 8"/>
-  <circle cx="20" cy="17" r="7"/>
-  <path d="M13 16c1-6 6-8 10-6 3 1 4 3 4 6-3-1-6-3-7-5-2 3-4 4-7 5Z" fill="currentColor"/>
-  <path d="M17.5 19.5c1.5 1.3 3.5 1.3 5 0"/>
-</svg>`
 
 const EASE = 'cubic-bezier(.2,.8,.2,1)'
 const SPRING = 'cubic-bezier(.3,1.35,.5,1)'

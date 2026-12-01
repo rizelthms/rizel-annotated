@@ -1,0 +1,43 @@
+/**
+ * A cartoon me, fashion-doll style: big hair, big lashes, glossy lips.
+ * The `av-*` classes are hooks for the blink, wink, hair sway and sparkle
+ * animations in intro.css.
+ */
+const SKIN = '#c88a62'
+const HAIR = '#2a1712'
+
+export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
+  <circle cx="50" cy="50" r="50" fill="#ffd3e8"/>
+  <g class="av-hair">
+    <path fill="${HAIR}" d="M22 52C18 28 32 12 50 12s34 16 30 42c2 16 6 30 12 42H8c6-12 12-26 14-44Z"/>
+    <path fill="none" stroke="#5c3526" stroke-width="1.4" stroke-linecap="round" d="M24 60c-1 10-4 20-8 28M77 60c1 10 4 20 8 28"/>
+  </g>
+  <path fill="#ff4fa3" d="M16 100c2-16 16-22 34-22s32 6 34 22Z"/>
+  <path fill="#b5774f" d="M43 66h14l1 14c-5 3-11 3-16 0Z"/>
+  <path fill="${SKIN}" d="M30 44c0-16 9-24 20-24s20 8 20 24c0 14-8 26-20 28-12-2-20-14-20-28Z"/>
+  <ellipse cx="36" cy="54" rx="4" ry="2" fill="#ff6fa8" opacity=".4"/>
+  <ellipse cx="64" cy="54" rx="4" ry="2" fill="#ff6fa8" opacity=".4"/>
+  <g class="av-eyes" transform="translate(50 46) scale(1.3) translate(-50 -46)">
+    <ellipse cx="41" cy="43.5" rx="7.5" ry="4.5" fill="#c25fa0" opacity=".45"/>
+    <ellipse cx="59" cy="43.5" rx="7.5" ry="4.5" fill="#c25fa0" opacity=".45"/>
+    <path fill="#fff" d="M34 47c2-4.5 12-5 14-.5-3 3-11 3.5-14 .5ZM66 47c-2-4.5-12-5-14-.5 3 3 11 3.5 14 .5Z"/>
+    <circle cx="41.5" cy="46.3" r="3" fill="#5a3020"/><circle cx="58.5" cy="46.3" r="3" fill="#5a3020"/>
+    <circle cx="41.5" cy="46.3" r="1.5" fill="#1a0d08"/><circle cx="58.5" cy="46.3" r="1.5" fill="#1a0d08"/>
+    <circle cx="42.6" cy="45.2" r=".9" fill="#fff"/><circle cx="59.6" cy="45.2" r=".9" fill="#fff"/>
+    <ellipse class="av-lid av-lid--l" cx="41" cy="46" rx="8" ry="5" fill="${SKIN}"/>
+    <ellipse class="av-lid av-lid--r" cx="59" cy="46" rx="8" ry="5" fill="${SKIN}"/>
+    <path fill="none" stroke="#1a0d08" stroke-width="1.6" stroke-linecap="round" d="M33 46.8c3-5 13-5.4 15.5-.8M33.5 46.5l-3-2.3M67 46.8c-3-5-13-5.4-15.5-.8M66.5 46.5l3-2.3"/>
+  </g>
+  <path fill="none" stroke="${HAIR}" stroke-width="1.5" stroke-linecap="round" d="M32 36c4-3.5 11-3.5 14.5-1.2M68 36c-4-3.5-11-3.5-14.5-1.2"/>
+  <path fill="none" stroke="#9b5f3f" stroke-width="1" stroke-linecap="round" d="M50 50c-1 4-1.5 5.5.5 6"/>
+  <g transform="translate(50 62) scale(1.25) translate(-50 -62)">
+  <path fill="#d42f6e" d="M43 61c2.5-2.2 5.5-1.7 7-.7 1.5-1 4.5-1.5 7 .7-3 1-11 1-14 0Z"/>
+  <path fill="#e8457f" d="M43 61c3 5.5 11 5.5 14 0-3 1-11 1-14 0Z"/>
+  <ellipse cx="52" cy="63.4" rx="2.2" ry=".8" fill="#fff" opacity=".7"/>
+  </g>
+  <path fill="${HAIR}" d="M29 44c-1-18 11-28 25-26 12 1 19 12 17 24-5-10-13-16-25-15-6 4-12 10-17 17Z"/>
+  <path fill="none" stroke="#6b3d2b" stroke-width="1.6" stroke-linecap="round" opacity=".8" d="M52 21c8 1 14 6 16 13"/>
+  <circle cx="31" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
+  <circle cx="69" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
+  <path class="av-spark" fill="#fff" d="M81 17l1.5 4.5L87 23l-4.5 1.5L81 29l-1.5-4.5L75 23l4.5-1.5Z"/>
+</svg>`
