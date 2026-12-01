@@ -479,3 +479,24 @@
     margin: 0;
   }
 }
+
+/* A handwritten tag appears when you hover a prop. */
+.prop::after {
+  content: attr(data-label) ' →';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  padding-bottom: 0.3rem;
+  white-space: nowrap;
+  font: 500 1.15rem/1 var(--font-hand);
+  color: var(--marker-ink);
+  opacity: 0;
+  rotate: calc(var(--rest) * -1);
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.prop:hover::after,
+.prop:focus-visible::after {
+  opacity: 1;
+}
