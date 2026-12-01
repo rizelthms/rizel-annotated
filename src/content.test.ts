@@ -25,6 +25,7 @@ describe('CV content', () => {
 
   it('points every desk prop at a real story', () => {
     for (const id of attr('[data-prop-for]', 'data-prop-for')) expect(stories).toHaveProperty(id)
+    for (const id of attr('[data-prop-at]', 'data-prop-at')) expect(marked).toContain(id)
   })
 
   it('lists every skill a story mentions', () => {

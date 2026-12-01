@@ -141,11 +141,12 @@ greetDevelopers(order.length)
 /* ---------- the desk ---------- */
 
 const fine = matchMedia('(pointer: fine)').matches
-const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for]')]
+const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], .prop[data-prop-at]')]
 document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
   const storyId = el.dataset.propFor
-  if (!fine && !storyId) return // let touch visitors scroll past the hero scraps
-  makeDraggable(el, { onTap: storyId ? () => openStory(storyId) : undefined })
+  if (!fine && !storyId && !el.dataset.toast) return // let touch visitors scroll past the hero scraps
+  const message = el.dataset.toast
+  makeDraggable(el, { onTap: storyId ? () => openStory(storyId) : message ? () => toast(message) : undefined })
 })
 placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 

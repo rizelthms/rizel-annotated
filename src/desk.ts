@@ -107,11 +107,12 @@ export function placeProps(props: HTMLElement[], markFor: (id: string) => HTMLEl
   const layout = () => {
     const deskTop = desk.getBoundingClientRect().top + scrollY
     props.forEach((prop, i) => {
-      const mark = markFor(prop.dataset.propFor!)
+      // A prop sits beside the story it opens, or beside the line named in data-prop-at.
+      const mark = markFor(prop.dataset.propAt ?? prop.dataset.propFor!)
       if (!mark) return
       const top = mark.getBoundingClientRect().top + scrollY - deskTop
       prop.style.top = `${Math.round(top - 30)}px`
-      prop.dataset.side = i % 2 ? 'right' : 'left'
+      prop.dataset.side ||= i % 2 ? 'right' : 'left'
     })
   }
   layout()
