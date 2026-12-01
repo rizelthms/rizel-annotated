@@ -142,6 +142,27 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
 
   note.querySelector('[data-action="close-note"]')!.addEventListener('click', () => close())
 
+  // On phones the note is a bottom sheet: pull it down from the top to dismiss.
+  let pull: { y: number; dy: number } | null = null
+  note.addEventListener('touchstart', (e) => {
+    if (WIDE.matches || note.scrollTop > 0) return
+    pull = { y: e.touches[0].clientY, dy: 0 }
+  }, { passive: true })
+  note.addEventListener('touchmove', (e) => {
+    if (!pull) return
+    pull.dy = Math.max(0, e.touches[0].clientY - pull.y)
+    note.style.transition = 'none'
+    note.style.translate = `0 ${pull.dy}px`
+  }, { passive: true })
+  note.addEventListener('touchend', () => {
+    if (!pull) return
+    const { dy } = pull
+    pull = null
+    note.style.transition = ''
+    note.style.translate = ''
+    if (dy > 110) close()
+  })
+
   // Clicking the bare desk puts the note away.
   document.addEventListener('pointerdown', (e) => {
     if (!current) return

@@ -273,3 +273,18 @@
   border-color: var(--ink);
   outline: none;
 }
+
+/* A grab handle hinting the bottom sheet can be pulled down. */
+@media (max-width: 1179px) {
+  .note__paper::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    width: 2.6rem;
+    height: 0.3rem;
+    translate: -50% 0;
+    border-radius: 99px;
+    background: var(--rule);
+  }
+}
