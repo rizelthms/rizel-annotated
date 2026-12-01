@@ -1,0 +1,431 @@
+/* ---------- things you can pick up ---------- */
+
+[data-drag] {
+  --rest: 0deg;
+  rotate: var(--rest);
+  transition:
+    rotate 0.5s var(--ease-out),
+    box-shadow 0.25s,
+    scale 0.25s var(--ease-out);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[data-drag].is-held {
+  cursor: grabbing;
+  scale: 1.03;
+  transition:
+    rotate 0.12s linear,
+    box-shadow 0.25s,
+    scale 0.25s var(--ease-out);
+}
+
+.tape {
+  position: absolute;
+  top: -0.75rem;
+  left: 1.5rem;
+  width: 4.5rem;
+  height: 1.4rem;
+  rotate: -6deg;
+  background: color-mix(in srgb, var(--marker) 25%, rgb(255 255 255 / 0.6));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+.tape--r {
+  left: auto;
+  right: 2rem;
+  rotate: 5deg;
+  background: rgb(255 255 255 / 0.55);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  max-width: 64rem;
+  min-height: min(88vh, 46rem);
+  margin: 0 auto 3rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-content: center;
+  gap: 1rem;
+}
+
+.scrap {
+  position: relative;
+  background: var(--paper);
+  box-shadow: 0 18px 30px -18px rgb(40 30 20 / 0.45), 0 2px 4px rgb(40 30 20 / 0.08);
+}
+
+.scrap--ruled {
+  --rest: -4deg;
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  justify-self: start;
+  z-index: 2;
+  padding: 1.1rem 2.2rem 1rem 3.2rem;
+  background:
+    linear-gradient(90deg, transparent 2.3rem, rgb(230 80 90 / 0.55) 2.3rem 2.4rem, transparent 2.4rem),
+    repeating-linear-gradient(transparent 0 1.9rem, rgb(80 120 200 / 0.28) 1.9rem 2rem),
+    #fffdf6;
+  /* torn right edge */
+  clip-path: polygon(0 0, 96% 0, 100% 12%, 97% 25%, 100% 40%, 96% 55%, 99% 70%, 96% 85%, 100% 100%, 0 100%);
+}
+.scrap--ruled p {
+  margin: 0;
+  font: 500 clamp(2.4rem, 6vw, 3.6rem) / 1 var(--font-hand);
+  color: #2b2a8c;
+}
+.scrap--ruled b {
+  color: var(--marker-ink);
+  font-weight: 500;
+}
+[data-theme='pixels'] .scrap--ruled {
+  background:
+    linear-gradient(90deg, transparent 2.3rem, rgb(255 79 163 / 0.5) 2.3rem 2.4rem, transparent 2.4rem),
+    repeating-linear-gradient(transparent 0 1.9rem, rgb(142 240 209 / 0.15) 1.9rem 2rem),
+    var(--paper);
+}
+[data-theme='pixels'] .scrap--ruled p {
+  color: var(--accent);
+}
+
+.scrap--grid {
+  --rest: 1.2deg;
+  grid-column: 2 / span 9;
+  grid-row: 2;
+  padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.25rem, 4vw, 2.8rem);
+  background:
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
+    var(--paper);
+  border-radius: var(--radius);
+}
+.scrap--grid h2 {
+  margin: 0;
+  font: 800 clamp(2.3rem, 6.4vw, 5rem) / 0.95 var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+}
+.scrap--grid em {
+  font-style: normal;
+  background: linear-gradient(100deg, transparent 0.1em, color-mix(in srgb, var(--marker) 60%, transparent) 0.2em calc(100% - 0.1em), transparent) 0 65% / 100% 0.6em no-repeat;
+  animation: hero-ink 1.2s 0.6s var(--ease-ink) both;
+}
+@keyframes hero-ink {
+  from {
+    background-size: 0% 0.6em;
+  }
+}
+.hero__sub {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--ink-soft);
+}
+
+.hero__notes {
+  grid-column: 7 / span 6;
+  grid-row: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  margin: -1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  z-index: 2;
+}
+.sticky {
+  display: grid;
+  place-items: center;
+  width: 8.2rem;
+  aspect-ratio: 1;
+  padding: 0.9rem;
+  font: 500 1.45rem/1.05 var(--font-hand);
+  color: #2a2418;
+  text-align: center;
+  box-shadow: 0 14px 18px -12px rgb(40 30 20 / 0.5);
+}
+.sticky--a {
+  --rest: -6deg;
+  background: #ffe873;
+}
+.sticky--b {
+  --rest: 3deg;
+  background: #ffb8d9;
+  margin-top: 0.8rem;
+}
+.sticky--c {
+  --rest: -2deg;
+  background: #b8f0dc;
+}
+
+.tag {
+  --rest: 8deg;
+  grid-column: 1 / span 4;
+  grid-row: 3;
+  align-self: start;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0 1rem;
+  padding: 0.55rem 1rem 0.55rem 0.8rem;
+  border-radius: 6px 99px 99px 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 0.78rem/1 var(--font-mono);
+  box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.5);
+}
+.tag i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #33d17a;
+  box-shadow: 0 0 0 3px rgb(51 209 122 / 0.25);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(51 209 122 / 0);
+  }
+}
+
+.hero__cue {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  justify-self: center;
+  margin: 2rem 0 0;
+  text-align: center;
+  font: 500 1.3rem/1.15 var(--font-hand);
+  color: var(--desk-ink);
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    translate: 0 6px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    min-height: auto;
+    padding-top: 1rem;
+  }
+  .scrap--ruled {
+    align-self: flex-start;
+  }
+  .hero__notes {
+    margin: 0;
+    justify-content: center;
+  }
+  .sticky {
+    width: 6.2rem;
+    font-size: 1.15rem;
+    padding: 0.6rem;
+  }
+  .tag {
+    align-self: center;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* ---------- desk props, peeking out from under the CV ---------- */
+
+.desk-props {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .desk-props {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+.prop {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  filter: drop-shadow(0 14px 12px rgb(40 30 20 / 0.28));
+}
+.prop svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prop[data-side='left'] {
+  right: calc(50% + 25rem - 1.5rem);
+}
+.prop[data-side='right'] {
+  left: calc(50% + 25rem - 1.5rem);
+}
+.prop:hover {
+  filter: drop-shadow(0 18px 14px rgb(40 30 20 / 0.32)) drop-shadow(0 0 0 var(--marker));
+}
+.prop--marker {
+  --rest: -24deg;
+  width: 11rem;
+}
+.prop--receipt {
+  --rest: 9deg;
+  width: 5.5rem;
+}
+.prop--phone {
+  --rest: -10deg;
+  width: 6.5rem;
+}
+.prop--arduino {
+  --rest: 7deg;
+  width: 11rem;
+}
+.prop--card {
+  --rest: -7deg;
+  width: 10rem;
+}
+.prop__led {
+  animation: led 2.6s steps(1) infinite;
+}
+@keyframes led {
+  0%,
+  8%,
+  16%,
+  40%,
+  70% {
+    opacity: 1;
+  }
+  4%,
+  12%,
+  30%,
+  55%,
+  85% {
+    opacity: 0.15;
+  }
+}
+
+/* ---------- postcard ---------- */
+
+.postcard-wrap {
+  max-width: 40rem;
+  margin: 5rem auto 0;
+  text-align: center;
+  perspective: 1400px;
+}
+.postcard {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  rotate: -1.5deg;
+  transition: transform 0.9s var(--ease-out);
+}
+.postcard[aria-pressed='true'] {
+  transform: rotateY(180deg);
+}
+.postcard__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 6px;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 50px -30px rgb(40 30 20 / 0.55), 0 2px 6px rgb(40 30 20 / 0.1);
+  text-align: left;
+}
+.postcard__front {
+  place-content: end start;
+  background:
+    radial-gradient(circle at 80% 20%, rgb(255 255 255 / 0.25), transparent 40%),
+    repeating-linear-gradient(-45deg, transparent 0 18px, rgb(255 255 255 / 0.06) 18px 36px),
+    var(--marker);
+  color: #fff;
+}
+.postcard__greet {
+  font: 800 clamp(3rem, 11vw, 6rem) / 0.9 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.postcard__small {
+  margin-top: 0.6rem;
+  font: 500 1.4rem/1 var(--font-hand);
+}
+.postcard__stamp {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 5rem;
+  background: #fffdf8;
+  /* perforated edge */
+  mask: radial-gradient(circle 4px at 4px 4px, #0000 98%, #000) -4px -4px / 9px 9px;
+  rotate: 6deg;
+}
+.postcard__stamp span {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 4rem;
+  border: 2px solid var(--marker-ink);
+  color: var(--marker-ink);
+  font: 800 1.2rem/1 var(--font-display);
+}
+.postcard__back {
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  background: #fffdf6;
+  color: #24212a;
+  transform: rotateY(180deg);
+}
+.postcard__msg {
+  align-self: center;
+  padding-right: 1.2rem;
+  border-right: 1px solid #d9d2c4;
+  font: 500 clamp(1.05rem, 2.6vw, 1.45rem) / 1.2 var(--font-hand);
+}
+.postcard__sig {
+  display: block;
+  margin-top: 0.6rem;
+  color: var(--marker-ink);
+}
+.postcard__addr {
+  display: grid;
+  align-content: center;
+  gap: 0.6rem;
+  font: 500 clamp(0.62rem, 1.6vw, 0.8rem) / 1.2 var(--font-mono);
+}
+.postcard__addr span {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #d9d2c4;
+  overflow-wrap: anywhere;
+}
+.postcard__hint {
+  margin: 1rem 0 0;
+  font: 500 1.2rem/1 var(--font-hand);
+  color: var(--desk-ink);
+}
+.postcard__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.82rem/1 var(--font-mono);
+}
+.postcard__links a {
+  display: inline-block;
+  text-decoration: none;
+}

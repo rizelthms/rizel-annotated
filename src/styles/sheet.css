@@ -144,16 +144,6 @@ button {
   color: var(--marker-ink);
 }
 
-@media (min-width: 1280px) {
-  .desk-hint {
-    position: absolute;
-    top: 9rem;
-    left: max(1.5rem, calc(50% - 46rem));
-    width: 13rem;
-    margin: 0;
-    transform: rotate(-4deg);
-  }
-}
 
 .sheet {
   position: relative;

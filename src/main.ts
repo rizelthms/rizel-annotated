@@ -6,6 +6,7 @@ import './styles/tokens.css'
 import './styles/sheet.css'
 import './styles/note.css'
 import './styles/demos.css'
+import './styles/desk.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
@@ -14,6 +15,7 @@ import { createProgress } from './progress'
 import { stories, type SkillId } from './stories'
 import { getTheme, onTheme, setTheme } from './theme'
 import { greetDevelopers } from './console'
+import { makeDraggable, placeProps, setupPostcard } from './desk'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -115,3 +117,15 @@ syncDigitize()
 document.querySelector('[data-action="print"]')!.addEventListener('click', () => print())
 
 greetDevelopers(order.length)
+
+/* ---------- the desk ---------- */
+
+const fine = matchMedia('(pointer: fine)').matches
+const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for]')]
+document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
+  const storyId = el.dataset.propFor
+  if (!fine && !storyId) return // let touch visitors scroll past the hero scraps
+  makeDraggable(el, { onTap: storyId ? () => openStory(storyId) : undefined })
+})
+placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
+setupPostcard((text) => toast(text))
