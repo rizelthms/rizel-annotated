@@ -396,6 +396,21 @@
     linear-gradient(#000 0 0) content-box;
   rotate: 6deg;
 }
+.postcard__stamp--back {
+  width: clamp(2.8rem, 9vw, 4.2rem);
+  height: clamp(3.3rem, 11vw, 5rem);
+  rotate: -4deg;
+  top: 0.9rem;
+  right: 0.9rem;
+}
+.postcard__stamp.postcard__stamp--back span {
+  width: 76%;
+  height: 80%;
+  background: var(--marker);
+  border-color: var(--marker);
+  color: #fff;
+  font: 500 clamp(1.1rem, 3.5vw, 1.6rem) / 1 var(--font-hand);
+}
 .postcard__stamp span {
   display: grid;
   place-items: center;
@@ -425,6 +440,7 @@
 }
 .postcard__addr {
   display: grid;
+  padding-top: clamp(2.4rem, 9vw, 4.2rem);
   align-content: center;
   gap: 0.6rem;
   font: 500 clamp(0.62rem, 1.6vw, 0.8rem) / 1.2 var(--font-mono);
