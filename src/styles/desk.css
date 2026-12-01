@@ -73,7 +73,8 @@
 }
 .scrap--ruled p {
   margin: 0;
-  font: 500 clamp(2.4rem, 6vw, 3.6rem) / 1 var(--font-hand);
+  white-space: nowrap;
+  font: 500 clamp(1.9rem, 6vw, 3.6rem) / 1 var(--font-hand);
   color: #2b2a8c;
 }
 .scrap--ruled b {
@@ -558,10 +559,11 @@
   transition:
     clip-path 0.38s var(--ease-ink),
     opacity 0.38s;
-  clip-path: inset(0 0 0 0);
+  /* Extra room so the handwriting's loops and tails aren't cut off. */
+  clip-path: inset(-0.4em -0.5em -0.4em -0.3em);
 }
 .greet.is-out {
-  clip-path: inset(0 100% 0 0);
+  clip-path: inset(-0.4em 100% -0.4em -0.3em);
   opacity: 0.2;
 }
 
