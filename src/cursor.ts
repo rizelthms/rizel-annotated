@@ -66,11 +66,11 @@ export function setupCursor() {
     dot.style.translate = `${x}px ${y}px`
     root.classList.remove('is-away')
 
-    const target = e.target as Element | null
-    const typing = !!target?.closest?.(TYPING)
+    const target = e.target as Element
+    const typing = !!target.closest(TYPING)
     root.classList.toggle('is-typing', typing)
-    root.classList.toggle('is-hover', !typing && !!target?.closest?.(CLICKABLE))
-    root.classList.toggle('is-grab', !!target?.closest?.('[data-drag]'))
+    root.classList.toggle('is-hover', !typing && !!target.closest(CLICKABLE))
+    root.classList.toggle('is-grab', !!target.closest('[data-drag]'))
 
     travelled += step
     if (travelled > TRAIL_EVERY && step < 200) {

@@ -1,9 +1,9 @@
-import { AVATAR } from './avatar'
 /**
  * The desk: scraps, sticky notes and objects you can pick up and move.
  * Dragging tilts things with your hand's speed and drops them back to rest;
  * a tap on a desk prop opens the story it belongs to.
  */
+import { AVATAR } from './avatar'
 
 interface DragOptions {
   onTap?: () => void
@@ -124,8 +124,7 @@ export function placeProps(props: HTMLElement[], markFor: (id: string) => HTMLEl
 export function setupPostcard(onCopy: (text: string) => void, summary: () => string) {
   const card = document.querySelector<HTMLButtonElement>('[data-postcard]')!
   const visit = card.querySelector<HTMLElement>('[data-visit]')!
-  const portrait = card.querySelector<HTMLElement>('[data-avatar]')
-  if (portrait) portrait.innerHTML = AVATAR
+  card.querySelector<HTMLElement>('[data-avatar]')!.innerHTML = AVATAR
   card.addEventListener('click', () => {
     const flipped = card.getAttribute('aria-pressed') !== 'true'
     // Written fresh each time it's turned over: a P.S. about this visit.

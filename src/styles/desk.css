@@ -385,9 +385,9 @@
   right: 1.2rem;
   display: grid;
   place-items: center;
-  width: 4.2rem;
-  height: 5rem;
+  width: clamp(3.2rem, 11vw, 4.6rem);
   background: #fffdf8;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
   /* Perforated edge: holes centred on the border, solid inside. */
   padding: 4px;
   -webkit-mask:
@@ -397,11 +397,6 @@
     radial-gradient(circle 3.5px, #0000 97%, #000) -4.5px -4.5px / 9px 9px,
     linear-gradient(#000 0 0) content-box;
   rotate: 6deg;
-}
-.postcard__stamp {
-  width: clamp(3.2rem, 11vw, 4.6rem);
-  height: auto;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
 }
 .postcard__stamp svg {
   display: block;
@@ -434,9 +429,6 @@
 .pc-portrait svg {
   display: block;
   width: 100%;
-}
-.pc-portrait circle:first-child {
-  display: none;
 }
 .pc-caption {
   padding: 1px 0 2px;
