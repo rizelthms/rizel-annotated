@@ -1,28 +1,5 @@
 import type { Demo } from '../note'
-
-type Role = 'field' | 'coordinator' | 'admin'
-type Status = 'open' | 'in mediation' | 'closed'
-
-interface Case {
-  id: string
-  category: string
-  province: string
-  person: string
-  status: Status
-  mine: boolean
-  synced: boolean
-}
-
-/** What each role may see or do. The UI only ever asks this table. */
-const can: Record<Role, { seeAllNames: boolean; changeStatus: boolean; report: boolean; label: string }> = {
-  field: { seeAllNames: false, changeStatus: false, report: false, label: 'Field officer' },
-  coordinator: { seeAllNames: true, changeStatus: true, report: false, label: 'Coordinator' },
-  admin: { seeAllNames: true, changeStatus: true, report: true, label: 'Admin' },
-}
-
-const CATEGORIES = ['Land dispute', 'Detention', 'Threats', 'Mediation request']
-const PROVINCES = ['North Kivu', 'South Kivu', 'Ituri', 'Tanganyika']
-const NEXT: Record<Status, Status> = { open: 'in mediation', 'in mediation': 'closed', closed: 'open' }
+import { CATEGORIES, NEXT, PROVINCES, can, canSeeName, countByCategory, type Case, type Role } from './cases-rules'
 
 const mount: Demo = (root) => {
   const state = {
@@ -76,7 +53,7 @@ const mount: Demo = (root) => {
     const pending = state.cases.filter((c) => !c.synced).length
     list.innerHTML = state.cases
       .map((c) => {
-        const visible = rights.seeAllNames || c.mine
+        const visible = canSeeName(state.role, c)
         return `<li class="cs__case ${c.synced ? '' : 'is-pending'}">
           <span class="cs__id">${c.id}</span>
           <span>${c.category}<small>${c.province}</small></span>
@@ -97,7 +74,7 @@ const mount: Demo = (root) => {
   }
 
   function reportText() {
-    const counts = CATEGORIES.map((cat) => [cat, state.cases.filter((c) => c.category === cat).length] as const)
+    const counts = countByCategory(state.cases)
     return (
       `<span class="c">// report · ${state.cases.length} cases</span>\n` +
       counts.map(([cat, n]) => `${cat.padEnd(18)} <span class="k">${'■'.repeat(n)}</span> ${n}`).join('\n')

@@ -1,5 +1,4 @@
 import type { Demo } from '../note'
-
 import { createServer } from './protocol-server'
 
 const presets = ['ENTER visitor', 'BROADCAST_REQ hello everyone', 'PM_REQ recruiter hi Rizel!', 'RPS_REQ ROCK', 'LEAVE']
