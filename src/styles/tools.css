@@ -306,3 +306,23 @@ body:not([data-tool='highlighter']) .mark {
 .keys kbd {
   border-color: rgb(0 0 0 / 0.25);
 }
+
+/* mehndi in the corners, invisible until the torch finds it */
+.ink-art {
+  position: absolute;
+  width: clamp(6rem, 18vw, 10rem);
+  color: var(--uv-ink, #7b2cf5);
+  filter: drop-shadow(0 0 6px rgb(150 90 255 / 0.5));
+}
+.ink-art--tl {
+  top: 0.6rem;
+  left: 0.6rem;
+  rotate: 180deg;
+}
+.ink-art--br {
+  right: 0.6rem;
+  bottom: 0.6rem;
+}
+[data-theme='pixels'] .ink-art {
+  color: #d4ff4f;
+}

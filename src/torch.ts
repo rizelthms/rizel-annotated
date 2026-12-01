@@ -1,4 +1,5 @@
 import { inks } from './ink'
+import { MEHNDI } from './mehndi'
 import { onTool } from './tools'
 
 const RADIUS = 140
@@ -15,6 +16,12 @@ export function setupTorch(onFound: (found: number, total: number) => void) {
   layer.className = 'ink-layer'
   layer.setAttribute('aria-hidden', 'true')
   sheet.append(layer)
+  for (const corner of ['tl', 'br']) {
+    const art = document.createElement('div')
+    art.className = `ink-art ink-art--${corner}`
+    art.innerHTML = MEHNDI
+    layer.append(art)
+  }
 
   const dark = document.createElement('div')
   dark.className = 'uv'
