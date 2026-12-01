@@ -54,7 +54,9 @@ function openStory(id: string) {
     mark.classList.add('is-done')
   }
   if (!matchMedia('(min-width: 1180px)').matches || !inView(mark)) {
-    mark.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    const wide = matchMedia('(min-width: 1180px)').matches
+    // On phones the note is a bottom sheet, so keep the line near the top, above it.
+    mark.scrollIntoView({ block: wide ? 'center' : 'start', behavior: 'smooth' })
   }
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
