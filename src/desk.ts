@@ -119,10 +119,13 @@ export function placeProps(props: HTMLElement[], markFor: (id: string) => HTMLEl
   document.fonts?.ready.then(layout)
 }
 
-export function setupPostcard(onCopy: (text: string) => void) {
+export function setupPostcard(onCopy: (text: string) => void, summary: () => string) {
   const card = document.querySelector<HTMLButtonElement>('[data-postcard]')!
+  const visit = card.querySelector<HTMLElement>('[data-visit]')!
   card.addEventListener('click', () => {
     const flipped = card.getAttribute('aria-pressed') !== 'true'
+    // Written fresh each time it's turned over: a P.S. about this visit.
+    if (flipped) visit.textContent = summary()
     card.setAttribute('aria-pressed', String(flipped))
   })
   document.querySelector('[data-action="copy-email"]')?.addEventListener('click', async () => {

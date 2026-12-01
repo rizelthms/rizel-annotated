@@ -143,7 +143,6 @@ document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
   makeDraggable(el, { onTap: storyId ? () => openStory(storyId) : undefined })
 })
 placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
-setupPostcard((text) => toast(text))
 
 /* ---------- the pencil case ---------- */
 
@@ -155,7 +154,7 @@ setupTray((tool) => {
   if (tool === 'pen') pen.clear()
 })
 
-setupTorch((found, total) => {
+const torch = setupTorch((found, total) => {
   if (document.body.dataset.tool === 'torch') {
     document.querySelector('[data-tray-label]')!.textContent = 'UV ' + found + '/' + total
   }
@@ -197,3 +196,12 @@ onTool((tool) => {
 setupShortcuts({
   nextUnread: () => openStory(order.find((id) => !progress.has(id)) ?? order[0]),
 })
+
+setupPostcard(
+  (text) => toast(text),
+  () => {
+    const parts = [`${progress.size} of ${order.length} stories`, `${torch.found()} of ${torch.total} ink notes`]
+    const stamped = stamps.count ? `, and you stamped my CV ${stamps.count} time${stamps.count === 1 ? '' : 's'}` : ''
+    return `P.S. You found ${parts.join(' and ')}${stamped}.`
+  },
+)

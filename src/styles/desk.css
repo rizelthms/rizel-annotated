@@ -434,3 +434,9 @@
 [data-drag].is-flying {
   transition: none;
 }
+.postcard__visit {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.8em;
+  color: #6f6a61;
+}
