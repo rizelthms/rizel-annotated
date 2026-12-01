@@ -1,0 +1,51 @@
+/*
+  Design tokens. Every colour, font and radius on the page reads from here,
+  which is what lets the TRIMM note re-theme the whole site at runtime.
+*/
+:root {
+  --desk: #e8e4dc;
+  --desk-ink: #6f6a61;
+  --paper: #fffdf8;
+  --paper-edge: #ece6da;
+  --ink: #1d1b22;
+  --ink-soft: #5d5866;
+  --rule: #d9d2c4;
+  --marker: #ff4fa3;
+  --marker-ink: #ff4fa3;
+  --marker-blend: multiply;
+  --marker-alpha: 0.55;
+  --accent: #2b2a8c;
+  --radius: 4px;
+  --shadow: 0 1px 0 #fff inset, 0 30px 60px -30px rgb(60 40 20 / 0.35), 0 8px 18px -10px rgb(60 40 20 / 0.25);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Lilex', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: light;
+}
+
+/* "Digitized": the same CV, compiled to pixels. */
+[data-theme='pixels'] {
+  --desk: #0c0b12;
+  --desk-ink: #8a86a0;
+  --paper: #15131f;
+  --paper-edge: #26233a;
+  --ink: #ece9f7;
+  --ink-soft: #a29dbb;
+  --rule: #2d2945;
+  --marker: #ff4fa3;
+  --marker-ink: #ff7dbd;
+  --marker-blend: screen;
+  --marker-alpha: 0.42;
+  --accent: #8ef0d1;
+  --radius: 2px;
+  --shadow: 0 0 0 1px #2a2640, 0 30px 80px -30px rgb(255 79 163 / 0.25);
+  --font-display: 'Lilex', ui-monospace, monospace;
+  --font-body: 'Lilex', ui-monospace, monospace;
+  color-scheme: dark;
+}
