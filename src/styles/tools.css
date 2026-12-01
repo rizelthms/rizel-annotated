@@ -1,0 +1,120 @@
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- the pencil case ---------- */
+
+.tray {
+  position: fixed;
+  z-index: 31;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.45rem 0.7rem;
+  border-radius: 1.4rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 0.04) 3px 4px),
+    #24212b;
+  box-shadow:
+    0 18px 30px -14px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: #f4f1ea;
+}
+/* the zip */
+.tray::before {
+  content: '';
+  position: absolute;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  right: -0.25rem;
+  width: 0.35rem;
+  border-radius: 99px;
+  background: repeating-linear-gradient(#c9c2b4 0 2px, #8a8478 2px 4px);
+}
+.tray__label {
+  margin: 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font: 600 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a7a1b3;
+}
+.tray__tools {
+  display: grid;
+  gap: 0.3rem;
+}
+.tray__tools button {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: transparent;
+  color: #f4f1ea;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    translate 0.25s var(--ease-out);
+}
+.tray__tools button:hover {
+  background: rgb(255 255 255 / 0.08);
+  translate: 2px 0;
+}
+.tray__tools button[aria-checked='true'] {
+  background: #f4f1ea;
+  color: #24212b;
+  translate: 4px 0;
+}
+.tray__tools svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.tray__clear {
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 99px;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  color: inherit;
+  font: 600 0.62rem/1 var(--font-mono);
+  cursor: pointer;
+}
+.tray__clear:hover {
+  border-color: var(--marker);
+}
+
+@media (max-width: 760px) {
+  .tray {
+    top: auto;
+    bottom: 0.75rem;
+    left: 50%;
+    translate: -50% 0;
+    grid-auto-flow: column;
+    align-items: center;
+    padding: 0.35rem 0.5rem;
+    border-radius: 99px;
+  }
+  .tray::before,
+  .tray__label {
+    display: none;
+  }
+  .tray__tools {
+    grid-auto-flow: column;
+  }
+  .tray__tools button[aria-checked='true'],
+  .tray__tools button:hover {
+    translate: 0 -2px;
+  }
+  .has-note .tray {
+    display: none;
+  }
+}

@@ -7,6 +7,7 @@ import './styles/sheet.css'
 import './styles/note.css'
 import './styles/demos.css'
 import './styles/desk.css'
+import './styles/tools.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
