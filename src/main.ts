@@ -76,7 +76,7 @@ function openStory(id: string) {
     // The reward: a gold highlighter, applied as a token override like any theme.
     const { mode, tokens } = getTheme()
     setTheme({ mode, tokens: { ...tokens, '--marker': '#f2b705', '--marker-ink': '#b07d00' } }, { scan: true })
-    toast('That’s every story. Most people stop at three, so here’s a highlighter in souk gold. Say hi: rizel.a@icloud.com', 8000)
+    toast('You read every story. Thank you! Here’s a gold highlighter. Say hi: rizel.a@icloud.com', 8000)
   }
 }
 
@@ -110,7 +110,7 @@ skillButtons.forEach((btn) => {
     if (!ids.length) return toast(`No story about ${btn.textContent} on this page yet. Ask me about it.`)
     ids.forEach((id) => markFor(id).classList.add('is-related'))
     markFor(ids[0]).scrollIntoView({ block: 'center', behavior: 'smooth' })
-    toast(`${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} pulsing on the CV.`)
+    toast(`${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} lit up on the CV.`)
   })
 })
 
@@ -179,8 +179,8 @@ syncSound()
 /* ---------- first-use hints for each tool ---------- */
 
 const toolHints: Partial<Record<string, string>> = {
-  stamp: 'Stamp: press anywhere on the CV to leave your verdict. LGTM, shabash, mabrook. Only you see them.',
-  pen: 'Pen: doodle on my CV, I don’t mind. It stays on your copy.',
+  stamp: 'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps.',
+  pen: 'Pen: draw on my CV, I don’t mind. Only you can see it.',
 }
 const hinted = new Set<string>(JSON.parse(localStorage.getItem('annotated:hints') ?? '[]') as string[])
 onTool((tool) => {
