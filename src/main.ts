@@ -17,6 +17,7 @@ import { stories, type SkillId } from './stories'
 import { getTheme, onTheme, setTheme } from './theme'
 import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
+import { setupTray } from './tray'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -132,3 +133,7 @@ document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
 })
 placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 setupPostcard((text) => toast(text))
+
+/* ---------- the pencil case ---------- */
+
+setupTray(() => {})
