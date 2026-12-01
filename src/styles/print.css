@@ -1,0 +1,71 @@
+/* Printing gives a plain, recruiter-friendly CV: no desk, no highlighter, no notes. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  :root {
+    --paper: #fff;
+    --ink: #111;
+    --ink-soft: #444;
+    --rule: #ccc;
+  }
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+  body::before,
+  .desk-bar,
+  .desk-hint,
+  .desk-props,
+  .hero,
+  .postcard,
+  .note,
+  .leader,
+  .toast,
+  .skip,
+  .hint-inline,
+  .cv-foot {
+    display: none !important;
+  }
+  .desk {
+    padding: 0;
+  }
+  .sheet {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    transform: none !important;
+    animation: none;
+  }
+  .mark {
+    background: none !important;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+  }
+  .mark::after {
+    content: none;
+  }
+  .cv-section {
+    break-inside: avoid-page;
+  }
+  .entry {
+    break-inside: avoid;
+  }
+  .skills button {
+    border: 0;
+    padding: 0;
+  }
+  .skills button::after {
+    content: ' ·' !important;
+    color: #999 !important;
+    font: inherit !important;
+  }
+  .skills li:last-child button::after {
+    content: '' !important;
+  }
+  .cv-contact a[href^='http']::after {
+    content: none;
+  }
+}

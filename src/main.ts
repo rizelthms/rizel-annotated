@@ -4,21 +4,114 @@ import '@fontsource/lilex/600.css'
 import '@fontsource/caveat/500.css'
 import './styles/tokens.css'
 import './styles/sheet.css'
+import './styles/note.css'
+import './styles/demos.css'
+import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
+import { createNote } from './note'
 import { createProgress } from './progress'
+import { stories, type SkillId } from './stories'
+import { getTheme, onTheme, setTheme } from './theme'
+import { greetDevelopers } from './console'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
+const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
+const order = marks.map((m) => m.dataset.story!)
+
+/* ---------- toast ---------- */
+
+const toastEl = document.querySelector<HTMLElement>('.toast')!
+let toastTimer = 0
+function toast(text: string, ms = 3200) {
+  toastEl.textContent = text
+  toastEl.hidden = false
+  clearTimeout(toastTimer)
+  toastTimer = window.setTimeout(() => (toastEl.hidden = true), ms)
+}
+
+/* ---------- progress ---------- */
+
 const tallyFound = document.querySelector<HTMLElement>('[data-tally-found]')!
 const tallyTotal = document.querySelector<HTMLElement>('[data-tally-total]')!
 const tallyInk = document.querySelector<HTMLElement>('.tally__ink')!
 
-const progress = createProgress(marks.length, (found, total) => {
+const progress = createProgress(order.length, (found, total) => {
   tallyFound.textContent = String(found)
   tallyTotal.textContent = String(total)
   tallyInk.style.setProperty('--p', String(found / total))
 })
 
-setupHighlighter(marks, progress.has, (id) => {
-  progress.add(id)
+/* ---------- highlighter + notes ---------- */
+
+function openStory(id: string) {
+  const mark = markFor(id)
+  const fresh = progress.add(id)
+  if (!mark.classList.contains('is-done')) {
+    mark.style.setProperty('--p', '1')
+    mark.classList.add('is-done')
+  }
+  if (!matchMedia('(min-width: 1180px)').matches || !inView(mark)) {
+    mark.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }
+  note.open(id, mark)
+  if (fresh && progress.size === order.length) {
+    toast('That’s every story. Most people stop at three. Say hi: rizel.a@icloud.com', 7000)
+  }
+}
+
+const inView = (el: HTMLElement) => {
+  const r = el.getBoundingClientRect()
+  return r.top > 60 && r.bottom < innerHeight - 40
+}
+
+const note = createNote({ order, isFound: progress.has, openStory })
+setupHighlighter(marks, progress.has, (id) => openStory(id))
+
+/* ---------- skills: where did I use this? ---------- */
+
+const uses = new Map<SkillId, string[]>()
+for (const [id, story] of Object.entries(stories)) {
+  for (const skill of story.skills) uses.set(skill, [...(uses.get(skill) ?? []), id])
+}
+
+const skillButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-skill]')]
+skillButtons.forEach((btn) => {
+  const ids = uses.get(btn.dataset.skill as SkillId) ?? []
+  btn.setAttribute('aria-pressed', 'false')
+  if (ids.length) btn.dataset.uses = String(ids.length)
+
+  btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true'
+    skillButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'))
+    marks.forEach((m) => m.classList.remove('is-related'))
+    if (!on) return
+    btn.setAttribute('aria-pressed', 'true')
+    if (!ids.length) return toast(`No story about ${btn.textContent} on this page yet. Ask me about it.`)
+    ids.forEach((id) => markFor(id).classList.add('is-related'))
+    markFor(ids[0]).scrollIntoView({ block: 'center', behavior: 'smooth' })
+    toast(`${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} pulsing on the CV.`)
+  })
 })
+
+/* ---------- desk tools ---------- */
+
+const digitize = document.querySelector<HTMLButtonElement>('[data-action="digitize"]')!
+const syncDigitize = () => {
+  const pixels = getTheme().mode === 'pixels'
+  digitize.setAttribute('aria-pressed', String(pixels))
+  digitize.querySelector('.tool__label')!.textContent = pixels ? 'Back to paper' : 'Digitize'
+}
+digitize.addEventListener('click', () => {
+  const pixels = getTheme().mode === 'pixels'
+  setTheme({ mode: pixels ? 'paper' : 'pixels', tokens: {} }, { scan: true })
+})
+onTheme(() => {
+  syncDigitize()
+  note.redraw()
+})
+syncDigitize()
+
+document.querySelector('[data-action="print"]')!.addEventListener('click', () => print())
+
+greetDevelopers(order.length)
