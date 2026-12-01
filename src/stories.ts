@@ -45,6 +45,17 @@ export interface Story {
 const gh = (repo: string) => `https://github.com/rizelthms/${repo}`
 
 export const stories: Record<string, Story> = {
+  iact: {
+    kicker: 'IACT · now',
+    title: 'Where I am now',
+    lede: 'Happily building things at IACT.',
+    body: [
+      'These days I’m a software engineer at IACT in the Netherlands, and I’m not looking to move.',
+      'The interesting details are better told in person than on a CV, so this note stays short. If you’re curious, the postcard at the bottom of the desk is the way to reach me.',
+    ],
+    skills: [],
+  },
+
   about: {
     kicker: 'About me',
     title: 'Reliable and detail-oriented. Prove it.',
