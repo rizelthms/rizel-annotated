@@ -252,6 +252,8 @@
   }
 }
 
+
+
 /* ---------- desk props, peeking out from under the CV ---------- */
 
 .desk-props {
@@ -683,5 +685,43 @@
   100% {
     opacity: 0;
     translate: 0 -10px;
+  }
+}
+
+/* Where everything lands on first load: the scrap overlapping the card's top,
+   the pass tucked into its lower-right corner, the tag across its lower-left,
+   and the sticky notes just underneath. Tablets keep the stacked layout
+   so nothing covers the intro. */
+@media (min-width: 1100px) {
+  .scrap--ruled {
+    margin-bottom: -2.4rem;
+  }
+  .pass {
+    --rest: -3deg;
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 -2rem 1.4rem 0;
+    z-index: 3;
+  }
+  .tag {
+    --rest: 4deg;
+    grid-column: 1 / span 6;
+    grid-row: 3;
+    margin-top: -2.8rem;
+    z-index: 3;
+  }
+  .hero__notes {
+    grid-row: 3;
+    margin-top: -0.9rem;
+  }
+  .sticky--a {
+    --rest: -3deg;
+  }
+  .sticky--b {
+    --rest: 2deg;
+  }
+  .sticky--c {
+    --rest: -1deg;
   }
 }
