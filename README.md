@@ -2,9 +2,11 @@
 
 My portfolio: my CV, lying on a desk, with the stories written in the margins.
 
+I'm a software engineer at IACT in the Netherlands. I'm Indian, and I was born and raised in the UAE, so the desk carries a little of all three places.
+
 **Live:** https://rizelthms.github.io/rizel-annotated/
 
-It arrives in a sealed envelope. Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
+It arrives in a sealed envelope, posted with a lotus, a dhow and a tulip stamp. Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
 
 | Line | Demo |
 | --- | --- |
@@ -22,8 +24,8 @@ It arrives in a sealed envelope. Inside is my actual CV. Every line with a small
 The tray on the left (bottom on smaller screens) holds four tools. Keys `1`–`4` switch between them.
 
 - **Highlighter**: reveals the stories.
-- **UV torch**: darkens the desk. Some notes in the margins are written in invisible ink.
-- **Rubber stamp**: leave your verdict on my CV. LGTM is always appreciated.
+- **UV torch**: darkens the desk. Some notes in the margins are written in invisible ink, and there's mehndi in the corners.
+- **Rubber stamp**: leave your verdict on my CV, in English, Hindi or Arabic. LGTM, shabash and mabrook are all appreciated.
 - **Pen**: doodle on it. It stays on your copy.
 
 ## Other things on the desk
@@ -31,8 +33,9 @@ The tray on the left (bottom on smaller screens) holds four tools. Keys `1`–`4
 - Everything in the hero, and the props peeking out from under the CV, can be picked up, dragged and thrown.
 - **Digitize** compiles the paper into a dark theme, swept in by a scanner bar (View Transitions API).
 - Skills cross-reference the stories that use them.
-- A clock shows the time in Amsterdam, with a guess at what I'm doing.
-- Read every story and you get a gold highlighter. The postcard at the bottom adds a P.S. about your visit.
+- A clock shows the time in the Netherlands and back home in the UAE, with a guess at what I'm doing.
+- The greeting cycles through hi, marhaba, namaste and hallo.
+- Read every story and you get a highlighter in souk gold. The postcard at the bottom adds a P.S. about your visit.
 - Sounds (off by default) are synthesized with Web Audio, so there are no audio files.
 - Printing (`Ctrl/⌘ + P`) gives a plain single-column CV.
 - `?` lists the keyboard shortcuts. Developers: open the console.
@@ -52,7 +55,8 @@ src/
   torch.ts, ink.ts   UV torch and invisible ink
   stamp.ts, pen.ts   stamps and doodles
   desk.ts            draggable, throwable objects and the postcard
-  intro.ts           the envelope
+  intro.ts           the envelope (Web Animations API)
+  clock.ts, greet.ts two time zones, four hellos
   sound.ts           synthesized sound effects
   demos/             one file per demo, with pure logic split out and tested
   styles/            tokens, sheet, note, demos, desk, tools, intro, print
