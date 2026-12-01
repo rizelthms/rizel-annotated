@@ -65,27 +65,37 @@
   position: absolute;
   inset: 0;
 }
+/* Inside the envelope: a block-print lining, indigo and pink on cream. */
 .envelope__back {
-  background: #e9dcc5;
   border-radius: 6px;
+  background:
+    radial-gradient(circle, #2b2a8c 0 1.6px, transparent 2.2px) 0 0 / 16px 16px,
+    radial-gradient(circle, rgb(214 25 122 / 0.5) 0 1.2px, transparent 1.8px) 8px 8px / 16px 16px,
+    #efe2c8;
   box-shadow: 0 40px 60px -30px rgb(40 30 20 / 0.6);
 }
 .envelope__letter {
   inset: 6% 6% 10% !important;
   display: grid;
   align-content: start;
-  gap: 0.6rem;
+  gap: 0.55rem;
   padding: 1.2rem 1.4rem;
   background: #fffdf8;
   border-radius: 3px;
+  box-shadow: 0 2px 10px rgb(40 30 20 / 0.12);
   text-align: left;
-  transition: translate 0.8s 0.35s var(--ease-out);
+  transform-origin: 50% 30%;
 }
 .envelope__letter-name {
-  font: 800 1.4rem/1 var(--font-display);
+  font: 800 clamp(1.1rem, 4.5vw, 1.4rem) / 1 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.02em;
   color: #1d1b22;
+}
+.envelope__letter-hi {
+  margin-bottom: 0.2rem;
+  font: 500 1.15rem/1 var(--font-hand);
+  color: var(--marker-ink);
 }
 .envelope__letter-line {
   display: block;
@@ -99,14 +109,24 @@
 .envelope__pocket {
   display: grid;
   align-content: end;
-  padding: 0 1.6rem 1.4rem;
+  padding: 0 1.6rem 1.6rem;
   background: #f3e8d4;
   clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
   border-radius: 0 0 6px 6px;
   text-align: left;
 }
+/* Airmail edge along the bottom. */
+.envelope__pocket::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(-45deg, var(--marker) 0 9px, transparent 9px 14px, #2b2a8c 14px 23px, transparent 23px 28px);
+  opacity: 0.75;
+}
 .envelope__to {
-  font: 500 clamp(1.4rem, 5vw, 2rem) / 1 var(--font-hand);
+  font: 500 clamp(1.3rem, 5vw, 2rem) / 1 var(--font-hand);
   color: #2b2a8c;
 }
 .envelope__from {
@@ -114,73 +134,108 @@
   font: 500 0.7rem/1 var(--font-mono);
   color: #8a7d66;
 }
-.envelope__stamp {
+.envelope__stamps {
   position: absolute;
-  top: 34%;
-  right: 1.3rem;
+  top: 40%;
+  right: 1rem;
+  display: flex;
+}
+.envelope__stamp {
+  --s: clamp(2rem, 8vw, 2.7rem);
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3.6rem;
-  border: 2px dashed #fff;
-  background: var(--marker);
-  color: #fff;
-  font: 800 1rem/1 var(--font-display);
-  rotate: 4deg;
+  width: var(--s);
+  height: calc(var(--s) * 1.2);
+  margin-left: calc(var(--s) * -0.18);
+  background: #fffdf8;
+  color: #2b2a8c;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  /* Perforated edges. */
+  -webkit-mask: radial-gradient(circle 2.5px, transparent 98%, #000) -3px -3px / 6px 6px;
+  mask: radial-gradient(circle 2.5px, transparent 98%, #000) -3px -3px / 6px 6px;
+}
+.envelope__stamp svg {
+  width: 72%;
+  fill: currentColor;
+  border: 1px solid currentColor;
+  padding: 8%;
+  background: var(--tint);
+}
+.envelope__stamp:nth-child(1) {
+  --tint: #ffe3c2;
+  color: #c0471b;
+  rotate: -7deg;
+}
+.envelope__stamp:nth-child(2) {
+  --tint: #d9efe2;
+  color: #1c6b46;
+  rotate: 3deg;
+  translate: 0 -4px;
+}
+.envelope__stamp:nth-child(3) {
+  --tint: #ffd9e8;
+  color: #c4166f;
+  rotate: 8deg;
 }
 .envelope__postmark {
   position: absolute;
-  top: 40%;
-  right: 3.6rem;
-  padding: 0.5rem 0.6rem;
+  top: 47%;
+  right: clamp(2.6rem, 11vw, 4.6rem);
+  padding: 0.6rem 0.55rem;
   border: 2px solid rgb(43 42 140 / 0.45);
   border-radius: 50%;
-  color: rgb(43 42 140 / 0.55);
+  color: rgb(43 42 140 / 0.6);
   font: 700 0.55rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
   rotate: -14deg;
+  /* The cancellation waves trailing off the postmark. */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 92%;
+    width: 4.5rem;
+    height: 0.8rem;
+    background: repeating-radial-gradient(circle at 50% 160%, transparent 0 5px, rgb(43 42 140 / 0.4) 5px 6.5px, transparent 6.5px 9px);
+    -webkit-mask: linear-gradient(90deg, #000 40%, transparent);
+    mask: linear-gradient(90deg, #000 40%, transparent);
+  }
 }
 .envelope__flap {
   background: #e2d2b6;
-  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
   transform-origin: top;
-  transition: transform 0.5s var(--ease-ink);
   border-radius: 6px 6px 0 0;
   z-index: 2;
 }
 .envelope__seal {
   inset: 50% auto auto 50% !important;
   z-index: 3;
-  display: grid;
-  place-items: center;
   width: 3rem;
   height: 3rem;
   translate: -50% -50%;
+  transition: scale 0.3s var(--ease-out);
+}
+.envelope:hover .envelope__seal {
+  scale: 1.08;
+}
+/* Two halves of one wax disc, split along a crack, so it can break open. */
+.envelope__seal i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ff7dbd, #d6197a);
   box-shadow: 0 3px 6px rgb(0 0 0 / 0.25);
   color: #fff;
   font: 800 1.2rem/1 var(--font-display);
-  transition:
-    scale 0.3s var(--ease-out),
-    opacity 0.3s;
+  font-style: normal;
+  clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 52%, 46% 76%, 52% 100%, 0 100%);
 }
-.intro.is-open .envelope__seal {
-  scale: 0.4;
-  opacity: 0;
+.envelope__seal i + i {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 52% 100%, 46% 76%, 56% 52%, 44% 30%);
 }
-.intro.is-open .envelope__flap {
-  transform: rotateX(180deg);
-  z-index: 0;
-  transition-delay: 0.1s;
-}
-.intro.is-open .envelope__letter {
-  translate: 0 -55%;
-  z-index: 1;
-}
-.intro.is-open .envelope {
-  rotate: 0deg;
-}
-/* Open: flap behind the letter, letter behind the front pocket. */
-.intro.is-open .envelope__pocket {
-  z-index: 2;
+.envelope:disabled {
+  cursor: default;
 }
