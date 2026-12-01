@@ -1,7 +1,7 @@
 /** A note for the people who open devtools on portfolios. Hi. */
 export function greetDevelopers(storyCount: number) {
   const api = {
-    hire() {
+    hello() {
       location.href = 'mailto:rizel.a@icloud.com?subject=Saw%20your%20annotated%20CV'
       return 'Opening your mail client…'
     },
@@ -20,7 +20,7 @@ export function greetDevelopers(storyCount: number) {
   )
   console.log(
     `Hey, you opened the console. ${storyCount} stories are hidden in the CV.\n\n` +
-      '  rizel.hire()    write me an email\n' +
+      '  rizel.hello()   write me an email\n' +
       '  rizel.source    read the code\n' +
       '  rizel.reset()   forget your progress and theme\n',
   )

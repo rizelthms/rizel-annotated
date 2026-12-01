@@ -4,7 +4,7 @@ const MORSE: Record<string, string> = {
   A: '.-', C: '-.-.', D: '-..', E: '.', H: '....', I: '..', K: '-.-', N: '-.', O: '---', P: '.--.',
   R: '.-.', S: '...', T: '-',
 }
-const WORDS = ['CODE', 'SHIP', 'PINK', 'HIRE', 'TEST']
+const WORDS = ['CODE', 'SHIP', 'PINK', 'CHAI', 'TEST']
 
 // Same idea as the Arduino module: dots high, dashes low. Timings scaled down for the web.
 const DOT_MS = 200
