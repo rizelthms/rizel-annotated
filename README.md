@@ -6,7 +6,7 @@ I'm a software engineer at IACT in the Netherlands. I'm Indian, and I was born a
 
 **Live:** https://rizelthms.github.io/rizel-annotated/
 
-It arrives in a sealed envelope, with India, UAE and Dutch stamps and a wax seal with a cartoon me on it (she blinks, and winks if you hover). Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
+It arrives in a sealed envelope, with India, UAE and Dutch stamps and a wax seal with a cartoon me on it that blinks, and winks if you hover. Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
 
 | Line | Demo |
 | --- | --- |
