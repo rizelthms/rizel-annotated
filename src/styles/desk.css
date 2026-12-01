@@ -398,29 +398,66 @@
     linear-gradient(#000 0 0) content-box;
   rotate: 6deg;
 }
+.postcard__stamp {
+  width: clamp(3.2rem, 11vw, 4.6rem);
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
+}
+.postcard__stamp svg {
+  display: block;
+  width: 100%;
+}
+/* The windmill's sails turn, slowly. */
+.pc-sails {
+  transform-box: view-box;
+  transform-origin: 19px 17px;
+  animation: pc-spin 9s linear infinite;
+}
+@keyframes pc-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* A portrait stamp of the avatar, like the ones with royalty on them. */
 .postcard__stamp--back {
-  width: clamp(2.8rem, 9vw, 4.2rem);
-  height: clamp(3.3rem, 11vw, 5rem);
-  rotate: -4deg;
+  display: grid;
+  gap: 2px;
+  width: clamp(3rem, 10vw, 4.4rem);
   top: 0.9rem;
   right: 0.9rem;
+  rotate: -4deg;
 }
-.postcard__stamp.postcard__stamp--back span {
-  width: 76%;
-  height: 80%;
-  background: var(--marker);
-  border-color: var(--marker);
+.pc-portrait {
+  display: block;
+  background: #ffd3e8;
+}
+.pc-portrait svg {
+  display: block;
+  width: 100%;
+}
+.pc-portrait circle:first-child {
+  display: none;
+}
+.pc-caption {
+  padding: 1px 0 2px;
+  background: #e0158a;
   color: #fff;
-  font: 500 clamp(1.1rem, 3.5vw, 1.6rem) / 1 var(--font-hand);
+  font: 800 clamp(0.45rem, 1.4vw, 0.62rem) / 1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-align: center;
 }
-.postcard__stamp span {
-  display: grid;
-  place-items: center;
-  width: 3.2rem;
-  height: 4rem;
-  border: 2px solid var(--marker-ink);
-  color: var(--marker-ink);
-  font: 800 1.2rem/1 var(--font-display);
+.postcard__postmark {
+  position: absolute;
+  top: clamp(2.2rem, 7vw, 3.4rem);
+  right: clamp(2.4rem, 8vw, 3.6rem);
+  padding: 0.55rem 0.5rem;
+  border: 2px solid rgb(43 42 140 / 0.45);
+  border-radius: 50%;
+  color: rgb(43 42 140 / 0.6);
+  font: 700 clamp(0.42rem, 1.3vw, 0.55rem) / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  rotate: -14deg;
+  pointer-events: none;
 }
 .postcard__back {
   grid-template-columns: 1.3fr 1fr;
