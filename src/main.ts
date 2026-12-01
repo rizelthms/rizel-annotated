@@ -8,6 +8,7 @@ import './styles/note.css'
 import './styles/demos.css'
 import './styles/desk.css'
 import './styles/tools.css'
+import './styles/intro.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
@@ -21,6 +22,7 @@ import { setupTray } from './tray'
 import { setupTorch } from './torch'
 import { setupStamp } from './stamp'
 import { setupPen } from './pen'
+import { playIntro } from './intro'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -153,3 +155,5 @@ setupTorch((found, total) => {
     document.querySelector('[data-tray-label]')!.textContent = 'UV ' + found + '/' + total
   }
 })
+
+playIntro()
