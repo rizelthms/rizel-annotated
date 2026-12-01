@@ -7,7 +7,7 @@ describe('desk clock', () => {
   })
   it('knows the working day', () => {
     expect(guess(10)).toBe('probably building something')
-    expect(guess(8)).toBe('probably on my first karak')
+    expect(guess(8)).toBe('probably just waking up')
     expect(guess(3)).toBe('probably asleep (or debugging)')
   })
 })
