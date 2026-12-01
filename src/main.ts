@@ -176,3 +176,19 @@ soundBtn.addEventListener('click', () => {
 })
 onTool(() => sounds.tick())
 syncSound()
+
+/* ---------- first-use hints for each tool ---------- */
+
+const toolHints: Partial<Record<string, string>> = {
+  torch: 'UV torch: sweep it over the CV. Some notes are written in invisible ink.',
+  stamp: 'Stamp: press anywhere on the CV to leave your verdict. Only you see them.',
+  pen: 'Pen: doodle on my CV, I don’t mind. It stays on your copy.',
+}
+const hinted = new Set<string>(JSON.parse(localStorage.getItem('annotated:hints') ?? '[]') as string[])
+onTool((tool) => {
+  const hint = toolHints[tool]
+  if (!hint || hinted.has(tool)) return
+  hinted.add(tool)
+  localStorage.setItem('annotated:hints', JSON.stringify([...hinted]))
+  toast(hint, 4500)
+})
