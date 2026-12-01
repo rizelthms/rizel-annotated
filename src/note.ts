@@ -141,6 +141,14 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
   }
 
   note.querySelector('[data-action="close-note"]')!.addEventListener('click', () => close())
+
+  // Clicking the bare desk puts the note away.
+  document.addEventListener('pointerdown', (e) => {
+    if (!current) return
+    const target = e.target as HTMLElement
+    if (target.closest('.note, .sheet, .tray, .desk-bar, .toast, [data-drag], .intro')) return
+    close()
+  })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') close()
   })
