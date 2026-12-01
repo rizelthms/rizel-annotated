@@ -92,7 +92,7 @@
   border-color: var(--marker);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1100px) {
   .tray {
     top: auto;
     bottom: 0.75rem;
