@@ -8,8 +8,10 @@ interface Stamp {
   word: string
 }
 
-// A few verdicts from code review, one in Hindi (well done!) and one in Arabic (congratulations!).
+// A few verdicts from code review, plus a rare pink one.
 const WORDS = ['LGTM', 'SHIP IT', 'NICE!', 'TOP PICK', 'APPROVED']
+const DIVA = 'CERTIFIED DIVA'
+const DIVA_ODDS = 0.25
 const KEY = 'annotated:stamps'
 const MAX = 40
 
@@ -26,7 +28,7 @@ export function setupStamp(onStamp?: (word: string) => void) {
 
   const draw = (s: Stamp, fresh = false) => {
     const el = document.createElement('span')
-    el.className = `stamp${fresh ? ' is-fresh' : ''}`
+    el.className = `stamp${s.word === DIVA ? ' stamp--diva' : ''}${fresh ? ' is-fresh' : ''}`
     el.textContent = s.word
     el.style.left = `${s.x * 100}%`
     el.style.top = `${s.y * 100}%`
@@ -43,7 +45,7 @@ export function setupStamp(onStamp?: (word: string) => void) {
       x: (e.clientX - r.left) / r.width,
       y: (e.clientY - r.top) / r.height,
       tilt: Math.round(Math.random() * 28 - 14),
-      word: WORDS[next++ % WORDS.length],
+      word: Math.random() < DIVA_ODDS ? DIVA : WORDS[next++ % WORDS.length],
     }
     stamps = [...stamps, stamp].slice(-MAX)
     if (layer.children.length >= MAX) layer.firstElementChild?.remove()

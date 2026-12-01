@@ -155,6 +155,21 @@ body:not([data-tool='highlighter']) .mark {
   --stamp: #ff5577;
   mix-blend-mode: screen;
 }
+.stamp--diva {
+  --stamp: #e0158a;
+  border-radius: 999px;
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+}
+.stamp--diva::before,
+.stamp--diva::after {
+  content: '✦';
+  margin-inline: 0.4rem;
+  font-size: 0.8em;
+}
+[data-theme='pixels'] .stamp--diva {
+  --stamp: #ff4fbf;
+}
 .stamp.is-fresh {
   animation: thunk 0.32s var(--ease-out);
 }
