@@ -25,6 +25,7 @@ import { setupPen } from './pen'
 import { playIntro } from './intro'
 import { isSoundOn, setSound, sounds } from './sound'
 import { onTool } from './tools'
+import { setupShortcuts } from './shortcuts'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -191,4 +192,8 @@ onTool((tool) => {
   hinted.add(tool)
   localStorage.setItem('annotated:hints', JSON.stringify([...hinted]))
   toast(hint, 4500)
+})
+
+setupShortcuts({
+  nextUnread: () => openStory(order.find((id) => !progress.has(id)) ?? order[0]),
 })
