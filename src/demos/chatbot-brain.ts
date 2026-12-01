@@ -16,9 +16,9 @@ export const intents: Intent[] = [
     nl: 'Hoi! Ik ben een heel klein botje dat alles over Rizel weet. Vraag me naar werk, skills, studie of contact.',
   },
   {
-    match: /(work|experience|job|intern|trimm|gomeddo|werk|ervaring|stage)/i,
-    en: 'Most recently: software engineer intern at TRIMM (2025–2026), building a Mendix design system with runtime theming. Before that, frontend intern at GoMeddo, building examples on their JavaScript SDK.',
-    nl: 'Meest recent: software engineer stagiair bij TRIMM (2025–2026): een Mendix design system met runtime theming. Daarvoor frontend stagiair bij GoMeddo, met voorbeelden op hun JavaScript SDK.',
+    match: /(experience|intern|trimm|gomeddo|ervaring|stage|worked|career)/i,
+    en: 'Right now: software engineer at IACT. Before that, an internship at TRIMM (2025–2026) building a Mendix design system with runtime theming, and one at GoMeddo building examples on their JavaScript SDK.',
+    nl: 'Nu: software engineer bij IACT. Daarvoor stage bij TRIMM (2025–2026) met een Mendix design system met runtime theming, en bij GoMeddo met voorbeelden op hun JavaScript SDK.',
   },
   {
     match: /(skill|stack|language|tech|react|flutter|java|vaardig|talen)/i,
@@ -36,14 +36,14 @@ export const intents: Intent[] = [
     nl: 'HBO-ICT Software Engineering aan Saxion (2021–2026), met een minor Digital Intelligence (cijfer 8).',
   },
   {
-    match: /(where|location|live|based|amsterdam|waar|woon)/i,
-    en: 'Amsterdam, the Netherlands.',
-    nl: 'Amsterdam.',
+    match: /(where|location|live|based|netherlands|waar|woon)/i,
+    en: 'In the Netherlands. Born and raised in the UAE, with Indian roots.',
+    nl: 'In Nederland. Geboren en getogen in de VAE, met Indiase roots.',
   },
   {
-    match: /(hire|available|job|open to|contact|email|reach|beschikbaar|bereik|mail)/i,
-    en: 'Rizel is looking for a first junior software engineering role. Email: rizel.a@icloud.com, or LinkedIn: linkedin.com/in/rizelt.',
-    nl: 'Rizel zoekt een eerste baan als junior software engineer. Mail: rizel.a@icloud.com, of LinkedIn: linkedin.com/in/rizelt.',
+    match: /(hire|available|job|open to|\bnow\b|current|iact|work at|werk|contact|email|reach|beschikbaar|bereik|mail)/i,
+    en: 'Rizel works as a software engineer at IACT and isn’t looking for a new role, but is always up for an interesting conversation: rizel.a@icloud.com or linkedin.com/in/rizelt.',
+    nl: 'Rizel werkt als software engineer bij IACT en zoekt geen nieuwe baan, maar is altijd in voor een goed gesprek: rizel.a@icloud.com of linkedin.com/in/rizelt.',
   },
   {
     match: /(colou?r|pink|kleur|roze)/i,
@@ -58,8 +58,8 @@ const fallback: Record<Lang, string> = {
 }
 
 export const suggestions: Record<Lang, string[]> = {
-  en: ['What has Rizel built?', 'Skills?', 'Available for work?'],
-  nl: ['Wat heeft Rizel gebouwd?', 'Welke skills?', 'Beschikbaar?'],
+  en: ['What has Rizel built?', 'Skills?', 'Where is Rizel from?'],
+  nl: ['Wat heeft Rizel gebouwd?', 'Welke skills?', 'Waar komt Rizel vandaan?'],
 }
 
 /** The first rule that matches wins; anything else gets the honest fallback. */

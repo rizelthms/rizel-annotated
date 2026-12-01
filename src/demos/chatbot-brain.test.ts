@@ -7,12 +7,17 @@ describe('chatbot', () => {
   })
 
   it('answers in the selected language', () => {
-    expect(reply('Waar woont Rizel?', 'nl')).toBe('Amsterdam.')
-    expect(reply('Where is Rizel based?', 'en')).toBe('Amsterdam, the Netherlands.')
+    expect(reply('Waar woont Rizel?', 'nl')).toMatch(/^In Nederland/)
+    expect(reply('Where is Rizel based?', 'en')).toMatch(/^In the Netherlands/)
   })
 
   it('knows how to get in touch', () => {
     expect(reply('How can I contact her?', 'en')).toContain('rizel.a@icloud.com')
+  })
+
+  it('says Rizel is happily employed, not job hunting', () => {
+    expect(reply('Is Rizel available for a new job?', 'en')).toMatch(/IACT/)
+    expect(reply('Is Rizel available for a new job?', 'en')).toMatch(/isn’t looking for a new role/)
   })
 
   it('falls back honestly when it does not know', () => {
