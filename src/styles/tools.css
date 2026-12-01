@@ -124,71 +124,6 @@ body:not([data-tool='highlighter']) .mark {
   cursor: inherit;
 }
 
-/* ---------- UV torch ---------- */
-
-.uv {
-  position: fixed;
-  inset: 0;
-  z-index: 26;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  background:
-    radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), rgb(150 90 255 / 0.28), transparent 150px),
-    rgb(9 5 22 / 0.9);
-  mask: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0 120px, #000 175px);
-  transition:
-    opacity 0.4s,
-    visibility 0.4s;
-}
-[data-tool='torch'] .uv {
-  opacity: 1;
-  visibility: visible;
-}
-[data-tool='torch'],
-[data-tool='torch'] * {
-  cursor: none !important;
-}
-[data-tool='torch'] .tray,
-[data-tool='torch'] .tray * {
-  cursor: pointer !important;
-}
-
-.ink-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 27;
-  pointer-events: none;
-  opacity: 0;
-  mask: radial-gradient(circle at var(--lx, -999px) var(--ly, -999px), #000 0 125px, transparent 170px);
-}
-[data-tool='torch'] .ink-layer {
-  opacity: 1;
-}
-.ink {
-  position: absolute;
-  right: 0.6rem;
-  width: min(13rem, 40%);
-  margin: 0;
-  translate: 0 -0.4rem;
-  rotate: var(--tilt);
-  font: 500 1.25rem/1.05 var(--font-hand);
-  color: var(--uv-ink, #7b2cf5);
-  text-align: right;
-  text-shadow:
-    0 0 6px color-mix(in srgb, var(--uv-ink, #7b2cf5) 55%, transparent),
-    0 0 18px rgb(150 90 255 / 0.45);
-}
-@media (max-width: 760px) {
-  .ink {
-    right: 0.25rem;
-    font-size: 1.05rem;
-  }
-}
-[data-theme='pixels'] .ink {
-  --uv-ink: #d4ff4f;
-}
-
 /* ---------- rubber stamp ---------- */
 
 .stamp-layer {
@@ -307,22 +242,3 @@ body:not([data-tool='highlighter']) .mark {
   border-color: rgb(0 0 0 / 0.25);
 }
 
-/* mehndi in the corners, invisible until the torch finds it */
-.ink-art {
-  position: absolute;
-  width: clamp(6rem, 18vw, 10rem);
-  color: var(--uv-ink, #7b2cf5);
-  filter: drop-shadow(0 0 6px rgb(150 90 255 / 0.5));
-}
-.ink-art--tl {
-  top: 0.6rem;
-  left: 0.6rem;
-  rotate: 180deg;
-}
-.ink-art--br {
-  right: 0.6rem;
-  bottom: 0.6rem;
-}
-[data-theme='pixels'] .ink-art {
-  color: #d4ff4f;
-}

@@ -19,7 +19,6 @@ import { getTheme, onTheme, setTheme } from './theme'
 import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
-import { setupTorch } from './torch'
 import { setupStamp } from './stamp'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
@@ -160,12 +159,6 @@ setupTray((tool) => {
   if (tool === 'pen') pen.clear()
 })
 
-const torch = setupTorch((found, total) => {
-  if (document.body.dataset.tool === 'torch') {
-    document.querySelector('[data-tray-label]')!.textContent = 'UV ' + found + '/' + total
-  }
-})
-
 playIntro()
 
 /* ---------- sound ---------- */
@@ -186,7 +179,6 @@ syncSound()
 /* ---------- first-use hints for each tool ---------- */
 
 const toolHints: Partial<Record<string, string>> = {
-  torch: 'UV torch: sweep it over the CV. Some notes are written in invisible ink.',
   stamp: 'Stamp: press anywhere on the CV to leave your verdict. LGTM, shabash, mabrook. Only you see them.',
   pen: 'Pen: doodle on my CV, I don’t mind. It stays on your copy.',
 }
@@ -206,9 +198,9 @@ setupShortcuts({
 setupPostcard(
   (text) => toast(text),
   () => {
-    const parts = [`${progress.size} of ${order.length} stories`, `${torch.found()} of ${torch.total} ink notes`]
+    const found = `${progress.size} of ${order.length} stories`
     const stamped = stamps.count ? `, and you stamped my CV ${stamps.count} time${stamps.count === 1 ? '' : 's'}` : ''
-    return `P.S. You found ${parts.join(' and ')}${stamped}.`
+    return `P.S. You found ${found}${stamped}.`
   },
 )
 

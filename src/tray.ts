@@ -3,12 +3,11 @@ import { isTyping } from './keys'
 
 const LABELS: Record<Tool, string> = {
   highlighter: 'Highlighter',
-  torch: 'UV torch',
   stamp: 'Stamp',
   pen: 'Pen',
 }
 
-/** Wires the pencil case: clicks, arrow keys inside it, and 1–4 anywhere. */
+/** Wires the pencil case: clicks, arrow keys inside it, and 1–3 anywhere. */
 export function setupTray(onClear: (tool: Tool) => void) {
   const tray = document.querySelector<HTMLElement>('.tray')!
   const buttons = [...tray.querySelectorAll<HTMLButtonElement>('[role="radio"]')]

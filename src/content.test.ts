@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { inks } from './ink'
 import { stories } from './stories'
 
 // The CV lives in index.html and the stories in TypeScript; these checks keep them in step.
@@ -17,10 +16,6 @@ describe('CV content', () => {
 
   it('highlights a line for every story', () => {
     expect(new Set(marked)).toEqual(new Set(Object.keys(stories)))
-  })
-
-  it('anchors every invisible-ink note to something on the CV', () => {
-    for (const ink of inks) expect(doc.querySelector(ink.near), ink.near).not.toBeNull()
   })
 
   it('points every desk prop at a real story', () => {

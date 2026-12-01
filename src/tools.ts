@@ -3,7 +3,7 @@
  * <body data-tool> so CSS and every interaction can read it.
  */
 
-export const TOOLS = ['highlighter', 'torch', 'stamp', 'pen'] as const
+export const TOOLS = ['highlighter', 'stamp', 'pen'] as const
 export type Tool = (typeof TOOLS)[number]
 
 const listeners = new Set<(tool: Tool) => void>()
