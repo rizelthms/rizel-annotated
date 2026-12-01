@@ -19,5 +19,5 @@ export const inks: Ink[] = [
   { near: '[data-story="defuse"]', text: 'dots at 4800 Hz, dashes at 2048 Hz' },
   { near: '[data-story="chat"]', text: 'try: PM_REQ recruiter hello' },
   { near: '[data-story="saxion"]', text: 'minor grade: 8. not bad.' },
-  { near: '.cv-foot', text: 'about 10 kB of JS before any demo loads' },
+  { near: '.cv-foot', text: 'about 15 kB of JS before any demo loads' },
 ]
