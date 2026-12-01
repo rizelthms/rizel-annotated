@@ -27,6 +27,7 @@ import { isSoundOn, setSound, sounds } from './sound'
 import { onTool } from './tools'
 import { setupShortcuts } from './shortcuts'
 import { setupClock } from './clock'
+import { setupGreeting } from './greet'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -211,3 +212,4 @@ setupPostcard(
 )
 
 setupClock()
+setupGreeting()

@@ -527,3 +527,17 @@
 .clock__home span {
   font-weight: 600;
 }
+
+/* The greeting rewrites itself in another language every few seconds. */
+.greet {
+  display: inline-block;
+  min-width: 1.2em;
+  transition:
+    clip-path 0.38s var(--ease-ink),
+    opacity 0.38s;
+  clip-path: inset(0 0 0 0);
+}
+.greet.is-out {
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.2;
+}
