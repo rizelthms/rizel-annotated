@@ -514,3 +514,8 @@
 [data-theme='pixels'] .clock {
   box-shadow: 0 0 0 1px #2a2640, 0 14px 20px -12px rgb(0 0 0 / 0.55);
 }
+.postcard__ask {
+  margin-bottom: 0.35rem;
+  font: 500 clamp(1.3rem, 4vw, 1.9rem) / 1.05 var(--font-hand);
+  opacity: 0.92;
+}
