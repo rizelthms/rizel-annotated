@@ -23,7 +23,6 @@ import { setupTray } from './tray'
 import { setupStamp } from './stamp'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
-import { isSoundOn, setSound, sounds } from './sound'
 import { onTool } from './tools'
 import { setupShortcuts } from './shortcuts'
 import { setupClock } from './clock'
@@ -71,8 +70,6 @@ function openStory(id: string) {
     // On phones the note is a bottom sheet, so keep the line near the top, above it.
     mark.scrollIntoView({ block: wide ? 'center' : 'start', behavior: 'smooth' })
   }
-  if (fresh) sounds.squeak()
-  sounds.rustle()
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
     // The reward: a gold highlighter, applied as a token override like any theme.
@@ -153,8 +150,8 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 
 /* ---------- the pencil case ---------- */
 
-const stamps = setupStamp(() => sounds.thunk())
-const pen = setupPen(() => sounds.scratch())
+const stamps = setupStamp()
+const pen = setupPen()
 
 setupTray((tool) => {
   if (tool === 'stamp') stamps.clear()
@@ -163,21 +160,6 @@ setupTray((tool) => {
 
 setupCursor()
 playIntro()
-
-/* ---------- sound ---------- */
-
-const soundBtn = document.querySelector<HTMLButtonElement>('[data-action="sound"]')!
-const syncSound = () => {
-  soundBtn.setAttribute('aria-pressed', String(isSoundOn()))
-  soundBtn.textContent = isSoundOn() ? 'Sound on' : 'Sound off'
-}
-soundBtn.addEventListener('click', () => {
-  setSound(!isSoundOn())
-  syncSound()
-  sounds.tick()
-})
-onTool(() => sounds.tick())
-syncSound()
 
 /* ---------- first-use hints for each tool ---------- */
 

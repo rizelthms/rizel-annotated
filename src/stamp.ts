@@ -16,7 +16,7 @@ const KEY = 'annotated:stamps'
 const MAX = 40
 
 /** The rubber stamp: press anywhere on the CV to leave your verdict on it. */
-export function setupStamp(onStamp?: (word: string) => void) {
+export function setupStamp() {
   const sheet = document.querySelector<HTMLElement>('.sheet')!
   const layer = document.createElement('div')
   layer.className = 'stamp-layer'
@@ -51,7 +51,6 @@ export function setupStamp(onStamp?: (word: string) => void) {
     if (layer.children.length >= MAX) layer.firstElementChild?.remove()
     draw(stamp, true)
     save(stamps)
-    onStamp?.(stamp.word)
   })
 
   return {

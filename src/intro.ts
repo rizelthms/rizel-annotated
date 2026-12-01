@@ -1,5 +1,4 @@
 import { AVATAR } from './avatar'
-import { sounds } from './sound'
 
 const KEY = 'annotated:opened'
 
@@ -81,7 +80,6 @@ export function playIntro(onDone: () => void = () => {}) {
       await play(scene, [{ opacity: 1 }, { opacity: 0 }], 0, 250)
       return finish()
     }
-    sounds.pop()
     scene.classList.add('is-open')
     // If the animation clock stalls (a background tab), never leave the page sealed.
     window.setTimeout(finish, 3000)

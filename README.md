@@ -36,7 +36,6 @@ The tray on the left (bottom on smaller screens) holds three tools. Keys `1`–`
 - The greeting cycles through hi, marhaba, namaste and hallo.
 - Read every story and you get a gold highlighter. The postcard at the bottom adds a P.S. about your visit.
 - The cursor is a little sparkle that leaves glitter behind it.
-- Sounds (off by default) are synthesized with Web Audio, so there are no audio files.
 - Printing (`Ctrl/⌘ + P`) gives a plain single-column CV.
 - `?` lists the keyboard shortcuts. Developers: open the console.
 
@@ -58,7 +57,6 @@ src/
   avatar.ts          the cartoon me on the seal and the postcard stamp
   cursor.ts          the sparkly cursor
   clock.ts, greet.ts two time zones, four hellos
-  sound.ts           synthesized sound effects
   demos/             one file per demo, with pure logic split out and tested
   styles/            tokens, sheet, note, demos, desk, tools, intro, print
 ```
