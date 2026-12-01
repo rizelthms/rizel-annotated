@@ -25,6 +25,12 @@
   .toast,
   .skip,
   .hint-inline,
+  .tray,
+  .uv,
+  .intro,
+  .ink-layer,
+  .stamp-layer,
+  .pen-layer,
   .cv-foot {
     display: none !important;
   }
