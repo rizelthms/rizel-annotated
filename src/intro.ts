@@ -1,3 +1,5 @@
+import { sounds } from './sound'
+
 const KEY = 'annotated:opened'
 
 /**
@@ -43,6 +45,7 @@ export function playIntro(onDone: () => void = () => {}) {
     opened = true
     sessionStorage.setItem(KEY, '1')
     if (fast) return finish()
+    sounds.pop()
     scene.classList.add('is-open')
     window.setTimeout(() => scene.classList.add('is-leaving'), 1100)
     window.setTimeout(finish, 1700)

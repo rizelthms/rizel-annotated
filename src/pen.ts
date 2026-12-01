@@ -7,7 +7,7 @@ const KEY = 'annotated:doodles'
 const MAX_POINTS = 6000
 
 /** The pen: doodle straight onto the CV. Strokes are kept between visits. */
-export function setupPen() {
+export function setupPen(onStroke?: () => void) {
   const sheet = document.querySelector<HTMLElement>('.sheet')!
   const canvas = document.createElement('canvas')
   canvas.className = 'pen-layer'
@@ -73,7 +73,10 @@ export function setupPen() {
   })
   const end = () => {
     if (!live) return
-    if (live.length > 1) strokes.push(live)
+    if (live.length > 1) {
+      strokes.push(live)
+      onStroke?.()
+    }
     live = null
     // Drop the oldest strokes once the page holds too much ink.
     while (strokes.reduce((n, s) => n + s.length, 0) > MAX_POINTS) strokes.shift()

@@ -72,6 +72,13 @@ export const sounds = {
     tone(150, 50, 0.18, 0.5)
     noise(0.05, 'lowpass', 900, 0.4)
   }),
+  /** ballpoint on paper */
+  scratch: play(() => noise(0.12, 'highpass', 3200, 0.25)),
+  /** breaking the wax seal */
+  pop: play(() => {
+    tone(900, 300, 0.09, 0.25, 'triangle')
+    noise(0.08, 'bandpass', 1200, 0.3)
+  }),
   /** picking a tool out of the case */
   tick: play(() => tone(1800, 1200, 0.04, 0.08, 'triangle')),
 }

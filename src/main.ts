@@ -151,7 +151,7 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 /* ---------- the pencil case ---------- */
 
 const stamps = setupStamp(() => sounds.thunk())
-const pen = setupPen()
+const pen = setupPen(() => sounds.scratch())
 
 setupTray((tool) => {
   if (tool === 'stamp') stamps.clear()
