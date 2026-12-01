@@ -92,7 +92,7 @@ const mount: Demo = (root) => {
     report.innerHTML = rights.report
       ? `<pre class="d-code">${reportText()}</pre>`
       : pending
-        ? `<p class="cs__hint">${pending} case${pending > 1 ? 's' : ''} saved on this device. They sync when you’re back online.</p>`
+        ? `<p class="cs__hint">${pending === 1 ? '1 case is' : `${pending} cases are`} saved on this device, waiting to sync when you’re back online.</p>`
         : ''
   }
 
