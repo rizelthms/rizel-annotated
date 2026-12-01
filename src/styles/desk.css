@@ -234,6 +234,23 @@
   }
 }
 
+/* On the grid, the pass and the tag keep their natural width instead of
+   squeezing into their columns on tablets. */
+@media (min-width: 761px) {
+  .pass,
+  .tag {
+    width: max-content;
+    white-space: nowrap;
+  }
+  /* Overflow towards the middle of the desk, never off its right edge. */
+  .pass {
+    justify-self: unsafe end;
+  }
+  .pass__stub {
+    white-space: normal;
+  }
+}
+
 /* ---------- desk props, peeking out from under the CV ---------- */
 
 .desk-props {
