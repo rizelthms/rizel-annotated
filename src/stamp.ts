@@ -8,7 +8,8 @@ interface Stamp {
   word: string
 }
 
-const WORDS = ['LGTM', 'INTERVIEW?', 'SHIP IT', 'TOP PICK', 'APPROVED']
+// A few verdicts from code review, one in Hindi (well done!) and one in Arabic (congratulations!).
+const WORDS = ['LGTM', 'SHABASH!', 'SHIP IT', 'MABROOK!', 'APPROVED']
 const KEY = 'annotated:stamps'
 const MAX = 40
 

@@ -187,7 +187,7 @@ syncSound()
 
 const toolHints: Partial<Record<string, string>> = {
   torch: 'UV torch: sweep it over the CV. Some notes are written in invisible ink.',
-  stamp: 'Stamp: press anywhere on the CV to leave your verdict. Only you see them.',
+  stamp: 'Stamp: press anywhere on the CV to leave your verdict. LGTM, shabash, mabrook. Only you see them.',
   pen: 'Pen: doodle on my CV, I don’t mind. It stays on your copy.',
 }
 const hinted = new Set<string>(JSON.parse(localStorage.getItem('annotated:hints') ?? '[]') as string[])
