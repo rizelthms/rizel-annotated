@@ -14,8 +14,8 @@ const mount: Demo = (root) => {
     <div class="rv">
       <div class="rv__presence" aria-live="polite">
         <span class="rv__avatar rv__avatar--you" title="You">You</span>
-        <span class="rv__avatar" data-peer title="Supervisor">SV</span>
-        <span class="rv__status" data-status>Supervisor joined</span>
+        <span class="rv__avatar" data-peer title="Teacher">T</span>
+        <span class="rv__status" data-status>Teacher joined</span>
       </div>
       <div class="rv__doc" data-doc>
         <p class="rv__h">Practical assignment 3 — reflection</p>
@@ -29,7 +29,7 @@ const mount: Demo = (root) => {
         <button type="button" class="d-btn d-btn--ink" data-add>Comment</button>
       </div>
       <ol class="rv__comments" data-comments></ol>
-      <p class="rv__hint" data-hint>Select a few words in the text to leave feedback.</p>
+      <p class="rv__hint" data-hint>Select a few words to leave a comment.</p>
     </div>`
 
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!
@@ -72,7 +72,7 @@ const mount: Demo = (root) => {
     tool.hidden = true
     range = null
     getSelection()?.removeAllRanges()
-    $('[data-hint]').textContent = 'Thanks. That’s how feedback lands in Scorion: anchored to the exact words.'
+    $('[data-hint]').textContent = 'Thanks! In Scorion, a comment sticks to the exact words it’s about.'
     renderComments()
   }
 
@@ -86,16 +86,16 @@ const mount: Demo = (root) => {
 
   // The simulated supervisor: types, then anchors a comment to a phrase.
   timers.push(
-    window.setTimeout(() => (status.textContent = 'Supervisor is typing…'), 1400),
+    window.setTimeout(() => (status.textContent = 'Teacher is typing…'), 1400),
     window.setTimeout(() => {
       const target = $('[data-peer-target]')
       target.classList.add('rv__hl')
       comments.unshift({
-        who: 'Supervisor',
+        who: 'Teacher',
         quote: target.textContent ?? '',
         text: 'Good catch. Preparation is part of the procedure, so mention it in your plan next time.',
       })
-      status.textContent = 'Supervisor left a comment'
+      status.textContent = 'Teacher left a comment'
       renderComments()
     }, 3400),
   )

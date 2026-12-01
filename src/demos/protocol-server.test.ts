@@ -30,11 +30,11 @@ describe('chat protocol server', () => {
     expect(lines(server('BROADCAST_REQ hello all'))).toContain('BROADCAST visitor hello all')
   })
 
-  it('only knows the recruiter for private messages', () => {
+  it('only knows the rizel for private messages', () => {
     const server = createServer()
     server('ENTER visitor')
     expect(lines(server('PM_REQ bob hi'))[0]).toMatch(/unknown user "bob"/)
-    expect(lines(server('PM_REQ recruiter hi'))[0]).toBe('PM_RESP OK')
+    expect(lines(server('PM_REQ rizel hi'))[0]).toBe('PM_RESP OK')
   })
 
   it('plays rock-paper-scissors with a valid result', () => {

@@ -7,8 +7,8 @@ describe('chatbot', () => {
   })
 
   it('answers in the selected language', () => {
-    expect(reply('Waar woont Rizel?', 'nl')).toMatch(/^In Nederland/)
-    expect(reply('Where is Rizel based?', 'en')).toMatch(/^In the Netherlands/)
+    expect(reply('Waar woont Rizel?', 'nl')).toMatch(/woont in Nederland/)
+    expect(reply('Where is Rizel based?', 'en')).toMatch(/lives in the Netherlands/)
   })
 
   it('knows how to get in touch', () => {
@@ -21,7 +21,7 @@ describe('chatbot', () => {
   })
 
   it('falls back honestly when it does not know', () => {
-    expect(reply('What is the airspeed of a swallow?', 'en')).toMatch(/small bot/)
+    expect(reply('What is the airspeed of a swallow?', 'en')).toMatch(/don’t know that one/)
   })
 
   it('does not use pronouns for Rizel', () => {

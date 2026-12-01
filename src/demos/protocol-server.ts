@@ -28,10 +28,10 @@ export function createServer() {
         ]
       case 'PM_REQ': {
         const [to, ...msg] = rest
-        if (to?.toLowerCase() !== 'recruiter') return [{ to: 'you', line: `FAIL unknown user "${to ?? ''}" (try: recruiter)` }]
+        if (to?.toLowerCase() !== 'rizel') return [{ to: 'you', line: `FAIL unknown user "${to ?? ''}" (try: rizel)` }]
         return [
           { to: 'you', line: 'PM_RESP OK' },
-          { to: 'you', line: `PM recruiter → ${user}: got your “${msg.join(' ') || '…'}”. Let’s talk.` },
+          { to: 'you', line: `PM rizel → ${user}: got your “${msg.join(' ') || '…'}”. Let’s talk.` },
         ]
       }
       case 'RPS_REQ': {
@@ -41,7 +41,7 @@ export function createServer() {
         const diff = (rpsMoves.indexOf(move) - rpsMoves.indexOf(theirs) + 3) % 3
         const result = diff === 0 ? 'DRAW' : diff === 1 ? 'YOU_WIN' : 'YOU_LOSE'
         return [
-          { to: 'you', line: 'RPS_ACCEPT recruiter' },
+          { to: 'you', line: 'RPS_ACCEPT rizel' },
           { to: 'you', line: `RPS_RESULT ${move} vs ${theirs} ${result}` },
         ]
       }
