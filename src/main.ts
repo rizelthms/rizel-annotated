@@ -77,7 +77,7 @@ function openStory(id: string) {
     // The reward: a gold highlighter, applied as a token override like any theme.
     const { mode, tokens } = getTheme()
     setTheme({ mode, tokens: { ...tokens, '--marker': '#f2b705', '--marker-ink': '#b07d00' } }, { scan: true })
-    toast('That’s every story. Most people stop at three, so here’s the gold highlighter. Say hi: rizel.a@icloud.com', 8000)
+    toast('That’s every story. Most people stop at three, so here’s a highlighter in souk gold. Say hi: rizel.a@icloud.com', 8000)
   }
 }
 
