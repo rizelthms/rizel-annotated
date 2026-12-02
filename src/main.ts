@@ -10,6 +10,7 @@ import './styles/desk.css'
 import './styles/tools.css'
 import './styles/intro.css'
 import './styles/cursor.css'
+import './styles/ride.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
@@ -30,6 +31,7 @@ import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
+import { setupRide } from './ride'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -240,6 +242,7 @@ setupPostcard(
 
 setupClock()
 setupGreeting()
+setupRide()
 
 /* ---------- English or Dutch ---------- */
 
