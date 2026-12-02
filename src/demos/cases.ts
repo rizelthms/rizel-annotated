@@ -1,4 +1,5 @@
 import type { Demo } from '../note'
+import { say, tr } from '../i18n'
 import { CATEGORIES, NEXT, PROVINCES, can, canSeeName, countByCategory, type Case, type Role } from './cases-rules'
 
 const mount: Demo = (root) => {
@@ -18,19 +19,19 @@ const mount: Demo = (root) => {
     <div class="cs">
       <div class="cs__bar">
         <button type="button" class="cs__net" data-net aria-pressed="true"></button>
-        <div class="d-row" role="group" aria-label="Signed in as">
+        <div class="d-row" role="group" aria-label="${tr('Signed in as', 'Ingelogd als')}">
           ${(Object.keys(can) as Role[])
-            .map((r) => `<button type="button" class="d-btn" data-role="${r}">${can[r].label}</button>`)
+            .map((r) => `<button type="button" class="d-btn" data-role="${r}">${say(can[r].label)}</button>`)
             .join('')}
         </div>
       </div>
       <form class="cs__form" data-form>
-        <p class="d-label">New case <span class="cs__sample">sample data</span></p>
+        <p class="d-label">${tr('New case', 'Nieuwe zaak')} <span class="cs__sample">${tr('sample data', 'voorbeelddata')}</span></p>
         <div class="cs__fields">
-          <select class="d-input" name="category" aria-label="Category">${CATEGORIES.map((c) => `<option>${c}</option>`).join('')}</select>
-          <select class="d-input" name="province" aria-label="Province">${PROVINCES.map((p) => `<option>${p}</option>`).join('')}</select>
-          <input class="d-input" name="person" placeholder="Initials" maxlength="6" aria-label="Initials of the person" required />
-          <button class="d-btn d-btn--ink" type="submit">Save</button>
+          <select class="d-input" name="category" aria-label="${tr('Category', 'Categorie')}">${CATEGORIES.map((c) => `<option value="${c}">${say(c)}</option>`).join('')}</select>
+          <select class="d-input" name="province" aria-label="${tr('Province', 'Provincie')}">${PROVINCES.map((p) => `<option value="${p}">${say(p)}</option>`).join('')}</select>
+          <input class="d-input" name="person" placeholder="${tr('Initials', 'Initialen')}" maxlength="6" aria-label="${tr('Initials of the person', 'Initialen van de persoon')}" required />
+          <button class="d-btn d-btn--ink" type="submit">${tr('Save', 'Opslaan')}</button>
         </div>
       </form>
       <ul class="cs__list" data-list aria-live="polite"></ul>
@@ -56,12 +57,12 @@ const mount: Demo = (root) => {
         const visible = canSeeName(state.role, c)
         return `<li class="cs__case ${c.synced ? '' : 'is-pending'}">
           <span class="cs__id">${c.id}</span>
-          <span>${c.category}<small>${c.province}</small></span>
-          <span class="${visible ? '' : 'cs__redacted'}" ${visible ? '' : 'aria-label="hidden for your role"'}>${visible ? c.person : '████'}</span>
+          <span>${say(c.category)}<small>${say(c.province)}</small></span>
+          <span class="${visible ? '' : 'cs__redacted'}" ${visible ? '' : `aria-label="${tr('hidden for your role', 'verborgen voor jouw rol')}"`}>${visible ? c.person : '████'}</span>
           ${
             rights.changeStatus && c.synced
-              ? `<button type="button" class="cs__status" data-status="${c.id}" title="Change status">${c.status}</button>`
-              : `<span class="cs__status is-static">${c.synced ? c.status : 'queued'}</span>`
+              ? `<button type="button" class="cs__status" data-status="${c.id}" title="${tr('Change status', 'Status wijzigen')}">${say(c.status)}</button>`
+              : `<span class="cs__status is-static">${c.synced ? say(c.status) : tr('queued', 'in de wachtrij')}</span>`
           }
         </li>`
       })
@@ -69,15 +70,18 @@ const mount: Demo = (root) => {
     report.innerHTML = rights.report
       ? `<pre class="d-code">${reportText()}</pre>`
       : pending
-        ? `<p class="cs__hint">${pending === 1 ? '1 case is' : `${pending} cases are`} saved on this device, waiting to sync when you’re back online.</p>`
+        ? `<p class="cs__hint">${tr(
+            `${pending === 1 ? '1 case is' : `${pending} cases are`} saved on this device, waiting to sync when you’re back online.`,
+            `${pending === 1 ? '1 zaak staat' : `${pending} zaken staan`} op dit apparaat en wordt verstuurd zodra je weer online bent.`,
+          )}</p>`
         : ''
   }
 
   function reportText() {
     const counts = countByCategory(state.cases)
     return (
-      `<span class="c">// report · ${state.cases.length} cases</span>\n` +
-      counts.map(([cat, n]) => `${cat.padEnd(18)} <span class="k">${'■'.repeat(n)}</span> ${n}`).join('\n')
+      `<span class="c">// ${tr('report', 'rapport')} · ${state.cases.length} ${tr('cases', 'zaken')}</span>\n` +
+      counts.map(([cat, n]) => `${say(cat).padEnd(18)} <span class="k">${'■'.repeat(n)}</span> ${n}`).join('\n')
     )
   }
 
