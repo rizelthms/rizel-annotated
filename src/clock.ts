@@ -8,7 +8,7 @@ const dayOf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', w
 export function guess(day: string, hour: number) {
   if (hour < 7 || hour >= 23) return 'probably asleep'
   if (day === 'Sat' || day === 'Sun') return 'weekend: relaxing, out of office'
-  if (hour >= 9 && hour < 17) return 'at work'
+  if (hour >= 9 && hour < 17) return 'busy building at IACT'
   return 'at home: relaxing, crocheting or reading'
 }
 

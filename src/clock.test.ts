@@ -3,8 +3,8 @@ import { guess } from './clock'
 
 describe('desk clock', () => {
   it('is at work on weekdays from 9 to 5', () => {
-    expect(guess('Mon', 9)).toBe('at work')
-    expect(guess('Fri', 16)).toBe('at work')
+    expect(guess('Mon', 9)).toBe('busy building at IACT')
+    expect(guess('Fri', 16)).toBe('busy building at IACT')
   })
   it('is at home after 5 on weekdays', () => {
     expect(guess('Wed', 17)).toBe('at home: relaxing, crocheting or reading')
