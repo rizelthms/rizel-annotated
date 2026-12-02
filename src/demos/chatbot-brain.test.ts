@@ -6,9 +6,10 @@ describe('chatbot', () => {
     expect(reply('Where did Rizel do an internship?', 'en')).toMatch(/TRIMM/)
   })
 
-  it('sums up what Rizel has built across work, clients and fun', () => {
+  it('names a favourite build: GoMeddo or CODHAS', () => {
     const answer = reply('What has Rizel built?', 'en')
-    for (const bit of [/TRIMM/, /Congo/, /Arduino/]) expect(answer).toMatch(bit)
+    expect(answer).toMatch(/favourite, it’s GoMeddo or CODHAS/)
+    expect(reply('Wat heeft Rizel gebouwd?', 'nl')).toMatch(/favoriet .* GoMeddo of CODHAS/)
   })
 
   it('answers in the selected language', () => {

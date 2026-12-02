@@ -27,8 +27,8 @@ export const intents: Intent[] = [
   },
   {
     match: /(project|built|build|codhas|chatbot|gebouwd|bouw)/i,
-    en: 'Quite a range! At work: a design system that lets one app look different for every client (TRIMM), and example apps that help other developers get started (GoMeddo). For clients: the first case app for a human-rights group in Congo that works without internet, a feedback tool for medical schools, and a chatbot that speaks more languages. And for fun: an Arduino escape-room game, a chat app and an auction site. Highlight any line on the CV for the full story.',
-    nl: 'Van alles! Op het werk: een design system waarmee één app er per klant anders uitziet (TRIMM), en voorbeeldapps die andere developers op weg helpen (GoMeddo). Voor klanten: de eerste casus-app voor een mensenrechtengroep in Congo die zonder internet werkt, een feedbacktool voor medische opleidingen en een chatbot die meer talen spreekt. En voor de lol: een escape-room-spel op Arduino, een chatapp en een veilingsite. Markeer een regel op het cv voor het hele verhaal.',
+    en: 'Quite a lot! But if Rizel had to pick a favourite, it’s GoMeddo or CODHAS. At GoMeddo: example apps that help other developers get started with their booking toolkit. For CODHAS: the first case app for a human-rights group in Congo, which works even without internet. There’s more too, like a design system at TRIMM and an Arduino escape-room game. Highlight any line on the CV for the full story.',
+    nl: 'Best veel! Maar als Rizel een favoriet moet kiezen, is het GoMeddo of CODHAS. Bij GoMeddo: voorbeeldapps die andere developers op weg helpen met hun boekingstoolkit. Voor CODHAS: de eerste dossier-app voor een mensenrechtengroep in Congo, die zelfs zonder internet werkt. Er is nog meer, zoals een design system bij TRIMM en een escape-room-spel op Arduino. Markeer een regel op het cv voor het hele verhaal.',
   },
   {
     match: /(study|studied|school|education|degree|saxion|studie|opleiding)/i,
