@@ -28,6 +28,7 @@ import { setupShortcuts } from './shortcuts'
 import { setupClock } from './clock'
 import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
+import { AVATAR } from './avatar'
 
 const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
@@ -157,6 +158,12 @@ setupTray((tool) => {
   if (tool === 'stamp') stamps.clear()
   if (tool === 'pen') pen.clear()
 })
+
+/* ---------- the avatar on the CV: a short introduction ---------- */
+
+const cvAvatar = document.querySelector<HTMLButtonElement>('[data-cv-avatar]')!
+cvAvatar.querySelector('[data-avatar]')!.innerHTML = AVATAR
+cvAvatar.addEventListener('click', () => openStory('roots'))
 
 setupCursor()
 playIntro()

@@ -179,6 +179,43 @@ button {
   padding-bottom: 1.4rem;
   border-bottom: 1.5px solid var(--ink);
 }
+/* The cartoon me, floating beside the name. Click for a short introduction. */
+.cv-avatar {
+  float: right;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  margin: -0.4rem -0.4rem 0.5rem 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  rotate: 4deg;
+  transition: rotate 0.3s var(--ease-out), scale 0.3s var(--ease-out);
+}
+.cv-avatar:hover,
+.cv-avatar:focus-visible {
+  rotate: -3deg;
+  scale: 1.06;
+}
+.cv-avatar__face {
+  width: clamp(4.2rem, 14vw, 6.6rem);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px var(--marker),
+    0 10px 18px -8px rgb(40 30 20 / 0.45);
+}
+.cv-avatar__face svg {
+  display: block;
+  width: 100%;
+}
+.cv-avatar:hover .av-lid--r {
+  animation: av-wink 0.9s ease-in-out;
+}
+.cv-avatar__label {
+  font: 500 1.05rem/1 var(--font-hand);
+  color: var(--marker-ink);
+}
 .cv-name {
   margin: 0;
   font: 800 clamp(2.4rem, 7vw, 4.2rem) / 0.95 var(--font-display);
