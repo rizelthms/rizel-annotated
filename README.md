@@ -54,7 +54,7 @@ src/
   stamp.ts, pen.ts   stamps and doodles
   desk.ts            draggable, throwable objects and the postcard
   intro.ts           the envelope (Web Animations API)
-  avatar.ts          the cartoon me on the seal and the postcard stamp
+  avatar.ts          the cartoon me on the seal, the CV and the postcard stamp
   cursor.ts          the sparkly cursor
   clock.ts, greet.ts two time zones, four hellos
   demos/             one file per demo, with pure logic split out and tested
