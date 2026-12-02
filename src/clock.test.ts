@@ -2,12 +2,19 @@ import { describe, expect, it } from 'vitest'
 import { guess } from './clock'
 
 describe('desk clock', () => {
-  it('covers every hour of the day', () => {
-    for (let h = 0; h < 24; h++) expect(guess(h)).toMatch(/^probably /)
+  it('is at work on weekdays from 9 to 5', () => {
+    expect(guess('Mon', 9)).toBe('at work')
+    expect(guess('Fri', 16)).toBe('at work')
   })
-  it('knows the working day', () => {
-    expect(guess(10)).toBe('probably building something')
-    expect(guess(8)).toBe('probably just waking up')
-    expect(guess(3)).toBe('probably asleep (or debugging)')
+  it('is at home after 5 on weekdays', () => {
+    expect(guess('Wed', 17)).toBe('at home: relaxing, crocheting or reading')
+    expect(guess('Tue', 20)).toBe('at home: relaxing, crocheting or reading')
+  })
+  it('is off on weekends', () => {
+    expect(guess('Sat', 11)).toBe('weekend: relaxing, out of office')
+    expect(guess('Sun', 15)).toBe('weekend: relaxing, out of office')
+  })
+  it('sleeps at night', () => {
+    expect(guess('Mon', 3)).toBe('probably asleep')
   })
 })
