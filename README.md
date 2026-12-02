@@ -1,75 +1,75 @@
 # rizel — annotated
 
-My portfolio: my CV, lying on a desk, with the stories written in the margins.
+My portfolio. It's my CV lying on a desk, with the story behind each line written in the margin.
 
-I'm a software engineer at IACT in the Netherlands. I'm Indian, and I was born and raised in the UAE, so the desk carries a little of all three places.
+I'm a software engineer at IACT in the Netherlands. I'm Indian and grew up in the UAE, so you'll find a little of all three places on the page.
 
-**Live:** https://rizelthms.github.io/rizel-annotated/
+**See it live:** https://rizelthms.github.io/rizel-annotated/
 
-It arrives in a sealed envelope, with India, UAE and Dutch stamps and a wax seal with a cartoon me on it that blinks, and winks if you hover. Inside is my actual CV. Every line with a small pink number has a story behind it: drag the highlighter across it (or click it, or Tab to it and press Enter) and a note slides out beside it with the story and a small working demo of that piece of work.
+## What you'll find
 
-| Line | Demo |
+The CV arrives in a sealed envelope. Open it and you get my real CV.
+
+Lines with a small pink number have a story behind them. Run the highlighter over one (or just click it) and a note opens next to it. Most notes have a small thing you can try:
+
+| CV line | What you can try |
 | --- | --- |
-| TRIMM, design system | Re-theme the whole page at runtime with design tokens |
-| GoMeddo, SDK examples | A booking flow with an SDK-style request and response |
-| CODHAS, case management | Go offline, queue cases, switch roles and watch fields redact |
-| One2many, chatbot | A small bilingual bot (EN / NL) that knows my CV |
-| Parantion, Scorion viewer | Select text and leave feedback next to a simulated supervisor |
+| TRIMM | Change the colours of the whole page |
+| GoMeddo | Book a room |
+| CODHAS | Go offline, switch roles and see what changes |
+| One2many | Chat with a small bot that knows about me, in English or Dutch |
+| Parantion | Select some text and leave feedback, with a pretend teacher |
 | Front-desk jobs | A receipt of what those jobs taught me |
-| Arduino escape room | The morse module: read the blinks, type the word, beat the clock |
-| Java chat server | Send commands to a toy server that speaks my protocol |
+| Arduino game | Read the blinking light, guess the word, beat the clock |
+| Chat app | Send messages to a tiny chat server |
+
+Click my avatar at the top of the CV for a short hello.
 
 ## The pencil case
 
-The tray on the left (bottom on smaller screens) holds three tools. Keys `1`–`3` switch between them.
+The tray on the left has three tools. Press `1`, `2` or `3` to switch.
 
-- **Highlighter**: reveals the stories.
-- **Rubber stamp**: leave your verdict on my CV. LGTM is always appreciated. Every so often you get a pink CERTIFIED DIVA.
-- **Pen**: doodle on it. It stays on your copy.
+- **Highlighter:** opens the stories.
+- **Stamp:** stamp my CV. Now and then you get a pink CERTIFIED DIVA.
+- **Pen:** draw on it. Only you can see it.
 
-## Other things on the desk
+## Little extras
 
-- Everything in the hero, and the props peeking out from under the CV, can be picked up, dragged and thrown.
-- **A pull-cord light** in the corner: tug it and the room goes dark, spreading out from the bulb (View Transitions API).
-- **EN / NL**: the whole CV and every story also come in Dutch.
-- Skills cross-reference the stories that use them.
-- A clock shows the time in the Netherlands and back home in the UAE, with a guess at what I'm doing.
-- The greeting cycles through hi, marhaba, namaste and hallo.
-- Read every story and you get a gold highlighter. The postcard at the bottom adds a P.S. about your visit.
-- The cursor is a little sparkle that leaves glitter behind it.
-- Printing (`Ctrl/⌘ + P`) gives a plain single-column CV.
-- `?` lists the keyboard shortcuts. Developers: open the console.
+- You can drag and throw everything at the top of the page.
+- Pull the light bulb cord to switch to dark mode.
+- Switch between English and Dutch with the EN / NL button.
+- Click a skill to see which stories use it.
+- A clock shows the time here and in the UAE, and guesses what I'm up to.
+- The "hi" changes language: hi, marhaba, namaste, hallo.
+- Read every story and the highlighter turns gold.
+- Printing gives you a plain, simple CV.
+- Press `?` to see the keyboard shortcuts.
 
-## Stack
+## How it's built
 
-Vanilla TypeScript and CSS, bundled with Vite. No framework. The CV is semantic HTML in `index.html` so it reads, indexes and prints without JavaScript. Each demo is its own chunk, loaded the first time its note opens.
+Plain TypeScript and CSS, built with Vite. No framework. The CV itself is ordinary HTML in `index.html`, so it still works without JavaScript and prints cleanly.
 
 ```
 src/
-  main.ts            wiring
-  highlighter.ts     drag / click / keyboard to ink a line
-  note.ts            the margin note, leader line, lazy demos
-  stories.ts         the story behind each CV line
-  theme.ts           runtime theming (tokens + view transition)
-  i18n.ts, nl.ts     English or Dutch; stories-nl.ts has the stories
-  tools.ts, tray.ts  the pencil case
-  stamp.ts, pen.ts   stamps and doodles
-  desk.ts            draggable, throwable objects and the postcard
-  intro.ts           the envelope (Web Animations API)
-  avatar.ts          the cartoon me on the seal, the CV and the postcard stamp
-  cursor.ts          the sparkly cursor
-  clock.ts, greet.ts two time zones, four hellos
-  demos/             one file per demo, with pure logic split out and tested
-  styles/            tokens, sheet, note, demos, desk, tools, intro, print
+  main.ts            connects everything
+  stories.ts         the stories (stories-nl.ts has them in Dutch)
+  nl.ts, i18n.ts     the Dutch version of the page
+  note.ts            the note that opens beside a line
+  highlighter.ts     the highlighter
+  intro.ts           the envelope
+  avatar.ts          the cartoon me
+  desk.ts            things you can drag, and the postcard
+  demos/             one file per thing to try
+  styles/            all the CSS
 ```
 
-## Run it
+## Run it yourself
 
 ```sh
 npm install
-npm run dev      # local dev server
-npm test         # unit tests (Vitest)
-npm run build    # type-check and build to dist/
+npm run dev      # start it locally
+npm test         # run the tests
+npm run build    # build the site
 ```
 
-Pushes to `main` run the tests, build and deploy to GitHub Pages through `.github/workflows/deploy.yml`.
+Every push to `main` runs the tests and puts the new version online.
