@@ -1,4 +1,5 @@
 import type { Demo } from '../note'
+import { say, tr } from '../i18n'
 
 const lines: [string, string][] = [
   ['== TWIRLS & CURLS · 2018–19 ==', ''],
@@ -18,8 +19,8 @@ const mount: Demo = (root) => {
   root.innerHTML = `
     <div class="rc">
       <div class="rc__slot" aria-hidden="true"></div>
-      <div class="rc__paper" data-paper role="list" aria-label="What three front-desk jobs taught me"></div>
-      <button type="button" class="d-btn rc__again" data-again>Print again</button>
+      <div class="rc__paper" data-paper role="list" aria-label="${tr('What three front-desk jobs taught me', 'Wat drie baantjes aan de balie me leerden')}"></div>
+      <button type="button" class="d-btn rc__again" data-again>${tr('Print again', 'Opnieuw printen')}</button>
     </div>`
 
   const paper = root.querySelector<HTMLElement>('[data-paper]')!
@@ -27,11 +28,11 @@ const mount: Demo = (root) => {
     timers.forEach(clearTimeout)
     paper.innerHTML = ''
     const all: [string, string, string?][] = [
-      ['RECEIPT · RIZEL T.', '', 'rc__head'],
-      ...lines,
+      [tr('RECEIPT · RIZEL T.', 'BON · RIZEL T.'), '', 'rc__head'],
+      ...lines.map(([item, qty]) => [say(item), say(qty)] as [string, string]),
       ['-'.repeat(30), '', 'rc__rule'],
-      ['TOTAL', 'empathy for users', 'rc__total'],
-      ['No refunds. Lessons kept.', '', 'rc__foot'],
+      [tr('TOTAL', 'TOTAAL'), tr('empathy for users', 'begrip voor gebruikers'), 'rc__total'],
+      [tr('No refunds. Lessons kept.', 'Niet ruilen. Lessen houden.'), '', 'rc__foot'],
     ]
     all.forEach(([item, qty, cls], i) => {
       timers.push(

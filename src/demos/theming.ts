@@ -1,5 +1,6 @@
 import { getTheme, onTheme, readToken, setTheme, type Theme, type TokenName, type Tokens } from '../theme'
 import type { Demo } from '../note'
+import { say, tr } from '../i18n'
 
 const SERIF = "'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
 const GROTESK = "'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif"
@@ -50,19 +51,19 @@ const SHOWN: TokenName[] = ['--paper', '--ink', '--marker', '--radius', '--font-
 const mount: Demo = (root) => {
   root.innerHTML = `
     <div class="th">
-      <p class="d-label">Pick a client</p>
+      <p class="d-label">${tr('Pick a client', 'Kies een klant')}</p>
       <div class="d-row" data-presets>
         ${Object.entries(clients)
-          .map(([key, c]) => `<button type="button" class="d-btn" data-preset="${key}">${c.label}</button>`)
+          .map(([key, c]) => `<button type="button" class="d-btn" data-preset="${key}">${say(c.label)}</button>`)
           .join('')}
       </div>
-      <p class="d-label th__gap">Or brand it yourself</p>
+      <p class="d-label th__gap">${tr('Or brand it yourself', 'Of kies zelf je stijl')}</p>
       <div class="th__grid">
-        <label>Marker <input type="color" data-token="--marker" /></label>
-        <label>Ink <input type="color" data-token="--ink" /></label>
-        <label>Paper <input type="color" data-token="--paper" /></label>
-        <label>Corners <input type="range" min="0" max="24" step="1" data-token="--radius" /></label>
-        <label class="th__wide">Headings
+        <label>${say('Marker')} <input type="color" data-token="--marker" /></label>
+        <label>${say('Ink')} <input type="color" data-token="--ink" /></label>
+        <label>${say('Paper')} <input type="color" data-token="--paper" /></label>
+        <label>${say('Corners')} <input type="range" min="0" max="24" step="1" data-token="--radius" /></label>
+        <label class="th__wide">${say('Headings')}
           <select class="d-input" data-token="--font-display">
             <option value="${GROTESK}">Grotesk</option>
             <option value="${SERIF}">Serif</option>
@@ -112,7 +113,7 @@ const mount: Demo = (root) => {
       }
     })
     readout.innerHTML =
-      `<span class="c">/* ${match ? clients[match].label : 'Your brand'} · applied at runtime */</span>\n:root {\n` +
+      `<span class="c">/* ${match ? say(clients[match].label) : tr('Your brand', 'Jouw merk')} · ${tr('applied at runtime', 'live toegepast')} */</span>\n:root {\n` +
       SHOWN.map((n) => `  <span class="k">${n}</span>: <span class="s">${readToken(n).split(',')[0]}</span>;`).join('\n') +
       '\n}'
   }

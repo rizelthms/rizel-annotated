@@ -153,6 +153,41 @@ export const NL: Record<string, string> = {
   'put the note away': 'briefje wegleggen',
   'this sticky note': 'dit plakbriefje',
 
+  // demos: booking
+  'Meeting room 2.14': 'Vergaderruimte 2.14',
+  'Podcast studio': 'Podcaststudio',
+  'Padel court': 'Padelbaan',
+  // demos: theming
+  Paper: 'Papier',
+  Pixels: 'Pixels',
+  'Client: Harbour': 'Klant: Harbour',
+  'Client: Tulip': 'Klant: Tulip',
+  Marker: 'Stift',
+  Ink: 'Inkt',
+  Corners: 'Hoeken',
+  Headings: 'Koppen',
+  // demos: CODHAS cases
+  'Field officer': 'Veldmedewerker',
+  Coordinator: 'Coördinator',
+  Admin: 'Beheerder',
+  'Land dispute': 'Landconflict',
+  Detention: 'Detentie',
+  Threats: 'Bedreiging',
+  'Mediation request': 'Verzoek om bemiddeling',
+  'North Kivu': 'Noord-Kivu',
+  'South Kivu': 'Zuid-Kivu',
+  open: 'open',
+  'in mediation': 'in bemiddeling',
+  closed: 'gesloten',
+  // demos: the receipt
+  'Appointments, juggled': 'Afspraken, gejongleerd',
+  'First impressions, made': 'Eerste indrukken, gemaakt',
+  daily: 'dagelijks',
+  'Rush-hour teamwork': 'Teamwerk in de spits',
+  'Speed, no shortcuts': 'Snel, zonder af te snijden',
+  'Questions answered': 'Vragen beantwoord',
+  'Shelves, kept honest': 'Schappen, netjes gehouden',
+
   // the envelope
   'Open the envelope': 'Open de envelop',
   'hi, come on in': 'hoi, kom binnen',
