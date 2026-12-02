@@ -30,7 +30,8 @@ The tray on the left (bottom on smaller screens) holds three tools. Keys `1`–`
 ## Other things on the desk
 
 - Everything in the hero, and the props peeking out from under the CV, can be picked up, dragged and thrown.
-- **Digitize** compiles the paper into a dark theme, swept in by a scanner bar (View Transitions API).
+- **A pull-cord light** in the corner: tug it and the room goes dark, spreading out from the bulb (View Transitions API).
+- **EN / NL**: the whole CV and every story also come in Dutch.
 - Skills cross-reference the stories that use them.
 - A clock shows the time in the Netherlands and back home in the UAE, with a guess at what I'm doing.
 - The greeting cycles through hi, marhaba, namaste and hallo.
@@ -50,6 +51,7 @@ src/
   note.ts            the margin note, leader line, lazy demos
   stories.ts         the story behind each CV line
   theme.ts           runtime theming (tokens + view transition)
+  i18n.ts, nl.ts     English or Dutch; stories-nl.ts has the stories
   tools.ts, tray.ts  the pencil case
   stamp.ts, pen.ts   stamps and doodles
   desk.ts            draggable, throwable objects and the postcard
