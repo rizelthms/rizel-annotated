@@ -156,7 +156,7 @@ button {
 }
 .lamp__bulb {
   display: block;
-  width: 1.7rem;
+  width: 1.45rem;
   overflow: visible;
 }
 .lamp__glass {
@@ -185,7 +185,7 @@ button {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--marker) 70%, transparent));
 }
 .lamp__label {
-  font: 500 1.12rem/1 var(--font-hand);
+  font: 500 1rem/1 var(--font-hand);
   color: var(--ink);
   white-space: nowrap;
 }
@@ -214,8 +214,8 @@ button {
 .lang__tag {
   position: relative;
   display: block;
-  width: 2.2rem;
-  height: 2.6rem;
+  width: 1.8rem;
+  height: 2.15rem;
   margin-top: 0.4rem;
   perspective: 260px;
   transform-origin: 50% -3rem;
@@ -251,27 +251,27 @@ button {
   inset: 0;
   display: grid;
   place-content: center;
-  padding-top: 0.55rem;
+  padding-top: 0.45rem;
   text-align: center;
   backface-visibility: hidden;
   clip-path: polygon(28% 0, 72% 0, 100% 20%, 100% 100%, 0 100%, 0 20%);
-  background: radial-gradient(circle at 50% 0.42rem, transparent 0.17rem, #fffaf0 0.2rem);
+  background: radial-gradient(circle at 50% 0.36rem, transparent 0.14rem, #fffaf0 0.17rem);
   color: #1d1b22;
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
 }
 .lang__side--nl {
   transform: rotateY(180deg);
-  background: radial-gradient(circle at 50% 0.42rem, transparent 0.17rem, var(--marker) 0.2rem);
+  background: radial-gradient(circle at 50% 0.36rem, transparent 0.14rem, var(--marker) 0.17rem);
   color: #fff;
 }
 .lang__side b {
-  font: 800 0.78rem/1 var(--font-mono);
+  font: 800 0.66rem/1 var(--font-mono);
 }
 .lang__side small {
-  font: 500 0.78rem/1 var(--font-hand);
+  font: 500 0.66rem/1 var(--font-hand);
 }
 .lang__label {
-  font: 500 1.12rem/1 var(--font-hand);
+  font: 500 1rem/1 var(--font-hand);
   color: var(--ink);
   white-space: nowrap;
 }
