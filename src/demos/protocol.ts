@@ -1,4 +1,5 @@
 import type { Demo } from '../note'
+import { tr } from '../i18n'
 import { createServer } from './protocol-server'
 
 const presets = ['ENTER visitor', 'BROADCAST_REQ hello everyone', 'PM_REQ rizel hi Rizel!', 'RPS_REQ ROCK', 'LEAVE']
@@ -8,14 +9,14 @@ const mount: Demo = (root) => {
   root.innerHTML = `
     <div class="pt">
       <ol class="pt__log" data-log aria-live="polite">
-        <li class="pt__sys">connected to chat.rizel.local:1337 · responses simplified</li>
+        <li class="pt__sys">${tr('connected to chat.rizel.local:1337 · responses simplified', 'verbonden met chat.rizel.local:1337 · antwoorden vereenvoudigd')}</li>
       </ol>
       <div class="d-row pt__presets">${presets
         .map((p) => `<button type="button" class="d-btn" data-cmd="${p}">${p.split(' ')[0]}</button>`)
         .join('')}</div>
       <form class="pt__form" data-form>
         <span aria-hidden="true">&gt;</span>
-        <input class="d-input" name="cmd" autocomplete="off" spellcheck="false" aria-label="Protocol command" placeholder="ENTER yourname" />
+        <input class="d-input" name="cmd" autocomplete="off" spellcheck="false" aria-label="${tr('Protocol command', 'Protocolcommando')}" placeholder="${tr('ENTER yourname', 'ENTER jenaam')}" />
       </form>
     </div>`
 

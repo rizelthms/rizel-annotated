@@ -1,6 +1,6 @@
 import type { Demo } from '../note'
 import { intents, reply, suggestions, type Lang } from './chatbot-brain'
-import { getLang } from '../i18n'
+import { getLang, tr } from '../i18n'
 
 const mount: Demo = (root) => {
   let lang: Lang = getLang()
@@ -8,7 +8,7 @@ const mount: Demo = (root) => {
 
   root.innerHTML = `
     <div class="cb">
-      <div class="d-row cb__models" role="group" aria-label="Language model">
+      <div class="d-row cb__models" role="group" aria-label="${tr('Language model', 'Taalmodel')}">
         <span class="d-label">model</span>
         <button type="button" class="d-btn" data-lang="en" aria-pressed="${lang === 'en'}">rizel-en</button>
         <button type="button" class="d-btn" data-lang="nl" aria-pressed="${lang === 'nl'}">rizel-nl</button>
@@ -16,8 +16,8 @@ const mount: Demo = (root) => {
       <ol class="cb__log" data-log aria-live="polite"></ol>
       <div class="d-row cb__sugs" data-sugs></div>
       <form class="cb__form" data-form>
-        <input class="d-input" name="q" autocomplete="off" aria-label="Your question" />
-        <button class="d-btn d-btn--ink" type="submit">Send</button>
+        <input class="d-input" name="q" autocomplete="off" aria-label="${tr('Your question', 'Jouw vraag')}" />
+        <button class="d-btn d-btn--ink" type="submit">${tr('Send', 'Verstuur')}</button>
       </form>
     </div>`
 

@@ -1,4 +1,5 @@
 import type { Demo } from '../note'
+import { tr } from '../i18n'
 
 const MORSE: Record<string, string> = {
   A: '.-', C: '-.-.', D: '-..', E: '.', H: '....', I: '..', K: '-.-', N: '-.', O: '---', P: '.--.',
@@ -14,6 +15,7 @@ const CHAR_GAP = 650
 const WORD_GAP = 1600
 const FREQ = { dot: 4800, dash: 2048 }
 const SECONDS = 45
+const READ = () => tr('Read the blinks. Short = dot, long = dash.', 'Lees het knipperen. Kort = punt, lang = streep.')
 
 const mount: Demo = (root) => {
   let timers: number[] = []
@@ -31,13 +33,13 @@ const mount: Demo = (root) => {
         <span class="df__clock" data-clock aria-live="off">00:${SECONDS}</span>
         <span class="df__wire df__wire--a"></span><span class="df__wire df__wire--b"></span>
       </div>
-      <p class="df__msg" data-msg aria-live="polite">Read the blinks. Short = dot, long = dash.</p>
+      <p class="df__msg" data-msg aria-live="polite">${READ()}</p>
       <form class="d-row df__form" data-form>
-        <input class="d-input" name="guess" maxlength="4" autocomplete="off" aria-label="The four-letter word" placeholder="4 letters" />
-        <button class="d-btn d-btn--ink" type="submit">Defuse</button>
-        <button class="d-btn" type="button" data-sound aria-pressed="false">Sound off</button>
+        <input class="d-input" name="guess" maxlength="4" autocomplete="off" aria-label="${tr('The four-letter word', 'Het woord van vier letters')}" placeholder="4 letters" />
+        <button class="d-btn d-btn--ink" type="submit">${tr('Defuse', 'Ontmantel')}</button>
+        <button class="d-btn" type="button" data-sound aria-pressed="false">${tr('Sound off', 'Geluid uit')}</button>
       </form>
-      <details class="df__key"><summary>Cheat sheet</summary><p>${Object.entries(MORSE)
+      <details class="df__key"><summary>${tr('Cheat sheet', 'Spiekbriefje')}</summary><p>${Object.entries(MORSE)
         .map(([k, v]) => `<span><b>${k}</b> ${v.replace(/\./g, '•').replace(/-/g, '—')}</span>`)
         .join('')}</p></details>
     </div>`
@@ -92,8 +94,14 @@ const mount: Demo = (root) => {
     stop()
     box.classList.add(won ? 'is-won' : 'is-lost')
     msg.innerHTML = won
-      ? `Defused with ${left}s to spare. <button type="button" class="d-btn" data-retry>Again</button>`
-      : `Boom. The word was <b>${word}</b>. <button type="button" class="d-btn" data-retry>Retry</button>`
+      ? tr(
+          `Defused with ${left}s to spare. <button type="button" class="d-btn" data-retry>Again</button>`,
+          `Ontmanteld met nog ${left}s over. <button type="button" class="d-btn" data-retry>Nog eens</button>`,
+        )
+      : tr(
+          `Boom. The word was <b>${word}</b>. <button type="button" class="d-btn" data-retry>Retry</button>`,
+          `Boem. Het woord was <b>${word}</b>. <button type="button" class="d-btn" data-retry>Opnieuw</button>`,
+        )
   }
 
   const start = () => {
@@ -103,7 +111,7 @@ const mount: Demo = (root) => {
     word = WORDS[Math.floor(Math.random() * WORDS.length)]
     left = SECONDS
     clock.textContent = `00:${left}`
-    msg.textContent = 'Read the blinks. Short = dot, long = dash.'
+    msg.textContent = READ()
     tick = window.setInterval(() => {
       left -= 1
       clock.textContent = `00:${String(Math.max(0, left)).padStart(2, '0')}`
@@ -120,7 +128,7 @@ const mount: Demo = (root) => {
     input.value = ''
     if (guess === word) return end(true)
     left = Math.max(1, left - 5)
-    msg.textContent = `“${guess || '…'}” isn’t it. Minus five seconds.`
+    msg.textContent = tr(`“${guess || '…'}” isn’t it. Minus five seconds.`, `“${guess || '…'}” is het niet. Vijf seconden eraf.`)
     box.classList.remove('is-shake')
     void box.offsetWidth
     box.classList.add('is-shake')
@@ -132,7 +140,7 @@ const mount: Demo = (root) => {
       sound = !sound
       audio ??= new AudioContext()
       t.setAttribute('aria-pressed', String(sound))
-      t.textContent = sound ? 'Sound on' : 'Sound off'
+      t.textContent = sound ? tr('Sound on', 'Geluid aan') : tr('Sound off', 'Geluid uit')
     }
   })
 
