@@ -29,7 +29,8 @@ import { setupClock } from './clock'
 import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
-import { getLang, onLang, setLang, tr, translate } from './i18n'
+import { getLang, onLang, tr, translate } from './i18n'
+import { setupPassport } from './passport'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -243,16 +244,6 @@ setupGreeting()
 
 /* ---------- English or Dutch ---------- */
 
-const langButton = document.querySelector<HTMLButtonElement>('[data-action="lang"]')!
-// The label offers the other language, in that language.
-const syncLang = () => {
-  langButton.setAttribute('aria-pressed', String(getLang() === 'nl'))
-  langButton.querySelector('.lang__label')!.textContent = tr('in het Nederlands?', 'in English?')
-}
-langButton.addEventListener('click', () => setLang(getLang() === 'nl' ? 'en' : 'nl'))
-onLang(() => {
-  syncLang()
-  syncLamp()
-})
+setupPassport()
+onLang(syncLamp)
 translate(document.body)
-syncLang()
