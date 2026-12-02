@@ -755,7 +755,8 @@
   }
 }
 
-/* the karak: steam only while there's tea left */
-.prop--karak.is-empty .steam {
+/* the karak: steam and foam only while there's tea left */
+.prop--karak.is-empty .steam,
+.prop--karak.is-empty [data-karak-foam] {
   display: none;
 }

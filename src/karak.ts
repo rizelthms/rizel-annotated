@@ -5,13 +5,13 @@
 import { tr } from './i18n'
 
 const FULL = 62 // y of the tea's surface in the glass SVG
-const EMPTY = 112
-const SIP_EVERY = 4000 // ms
-const SIPS = 45 // about three minutes of reading to finish a glass
+const EMPTY = 114 // the bottom of the glass
+const SIP_EVERY = 1000 // ms
+const SIPS = 100 // one minute forty of reading to finish a glass
 
 // The glass narrows towards the bottom, so the surface does too.
 const edges = (y: number) => {
-  const inset = ((y - FULL) / (114 - FULL)) * 4.6
+  const inset = ((y - FULL) / (EMPTY - FULL)) * 4.6
   return [21 + inset, 69 - inset]
 }
 
