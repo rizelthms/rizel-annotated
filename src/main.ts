@@ -32,6 +32,7 @@ import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupRide } from './ride'
+import { setupWeather } from './weather'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -173,6 +174,8 @@ document.querySelector('[data-action="print"]')!.addEventListener('click', () =>
 greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */
+
+setupWeather()
 
 const fine = matchMedia('(pointer: fine)').matches
 const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], .prop[data-prop-at]')]

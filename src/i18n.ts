@@ -10,7 +10,7 @@ export type Lang = 'en' | 'nl'
 const KEY = 'annotated:lang'
 const ATTRS = ['aria-label', 'title', 'data-label', 'data-toast'] as const
 // Text that code rewrites on its own (and translates with `tr`).
-const LIVE = 'script, style, svg, [data-note-body], .toast, [data-greet], [data-clock-note], [data-visit], .lamp__label, .lang__label, [data-tray-label]'
+const LIVE = 'script, style, svg, [data-note-body], .toast, [data-greet], [data-clock-note], [data-visit], .lamp__label, .lang__label, [data-tray-label], [data-weather-label]'
 
 const listeners = new Set<(lang: Lang) => void>()
 const englishText = new WeakMap<Text, string>()
