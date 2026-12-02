@@ -22,13 +22,13 @@ export const intents: Intent[] = [
   },
   {
     match: /(skill|stack|language|tech|react|flutter|java|vaardig|talen)/i,
-    en: 'Mostly JavaScript, TypeScript, React, HTML and CSS. Also Java, Flutter, SQL, C#, a bit of C++, Mendix and Docker.',
-    nl: 'Vooral JavaScript, TypeScript, React, HTML en CSS. Daarnaast Java, Flutter, SQL, C#, wat C++, Mendix en Docker.',
+    en: 'Mostly JavaScript, TypeScript, React, HTML and CSS. Also Java, Flutter, SQL, C#, a bit of C++, Mendix and Docker. And Rizel learns fast, so a new tool is never a problem for long.',
+    nl: 'Vooral JavaScript, TypeScript, React, HTML en CSS. Daarnaast Java, Flutter, SQL, C#, wat C++, Mendix en Docker. En Rizel leert snel, dus een nieuwe tool is nooit lang een probleem.',
   },
   {
     match: /(project|built|build|codhas|chatbot|gebouwd|bouw)/i,
-    en: 'Rizel’s favourite is probably CODHAS: the first app for a human-rights group in Congo, which works without internet and was built in 8 weeks. Highlight it on the CV for the full story.',
-    nl: 'Rizels favoriet is waarschijnlijk CODHAS: de eerste app voor een mensenrechtengroep in Congo, die zonder internet werkt en in 8 weken is gebouwd. Markeer het op het cv voor het hele verhaal.',
+    en: 'Quite a range! At work: a design system that lets one app look different for every client (TRIMM), and example apps that help other developers get started (GoMeddo). For clients: the first case app for a human-rights group in Congo that works without internet, a feedback tool for medical schools, and a chatbot that speaks more languages. And for fun: an Arduino escape-room game, a chat app and an auction site. Highlight any line on the CV for the full story.',
+    nl: 'Van alles! Op het werk: een design system waarmee één app er per klant anders uitziet (TRIMM), en voorbeeldapps die andere developers op weg helpen (GoMeddo). Voor klanten: de eerste casus-app voor een mensenrechtengroep in Congo die zonder internet werkt, een feedbacktool voor medische opleidingen en een chatbot die meer talen spreekt. En voor de lol: een escape-room-spel op Arduino, een chatapp en een veilingsite. Markeer een regel op het cv voor het hele verhaal.',
   },
   {
     match: /(study|studied|school|education|degree|saxion|studie|opleiding)/i,
