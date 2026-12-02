@@ -57,11 +57,15 @@ export function onTheme(fn: (t: Theme) => void) {
   return () => listeners.delete(fn)
 }
 
-/**
- * Apply a theme. With `scan`, the change sweeps down the screen like a
- * scanner bar, using the View Transitions API where the browser has it.
- */
-export function setTheme(next: Theme, { scan = false } = {}) {
+interface Reveal {
+  /** Sweep the change down the screen like a scanner bar. */
+  scan?: boolean
+  /** Spread the change out in a circle from this point, like a light going out. */
+  from?: { x: number; y: number }
+}
+
+/** Apply a theme, revealed with the View Transitions API where the browser has it. */
+export function setTheme(next: Theme, { scan = false, from }: Reveal = {}) {
   theme = next
   try {
     localStorage.setItem(KEY, JSON.stringify(next))
@@ -73,7 +77,18 @@ export function setTheme(next: Theme, { scan = false } = {}) {
     listeners.forEach((fn) => fn(next))
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (scan && !reduce && 'startViewTransition' in document) {
+  if (reduce || !('startViewTransition' in document)) return apply()
+  if (from) {
+    const t = document.startViewTransition(apply)
+    const { x, y } = from
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    t.ready.then(() =>
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.3,.7,.2,1)', pseudoElement: '::view-transition-new(root)' },
+      ),
+    )
+  } else if (scan) {
     root.classList.add('is-scanning')
     const t = document.startViewTransition(apply)
     t.finished.finally(() => root.classList.remove('is-scanning'))

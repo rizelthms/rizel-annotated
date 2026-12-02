@@ -116,22 +116,34 @@ skillButtons.forEach((btn) => {
 
 /* ---------- desk tools ---------- */
 
-const digitize = document.querySelector<HTMLButtonElement>('[data-action="digitize"]')!
-const syncDigitize = () => {
-  const pixels = getTheme().mode === 'pixels'
-  digitize.setAttribute('aria-pressed', String(pixels))
-  digitize.querySelector('.tool__label')!.textContent = pixels ? 'Back to paper' : 'Digitize'
+// A pull-cord light: tug it and the dark mode spreads out from the bulb.
+const lamp = document.querySelector<HTMLButtonElement>('[data-action="lights"]')!
+const lampCord = lamp.querySelector<HTMLElement>('.lamp__cord')!
+const syncLamp = () => {
+  const dark = getTheme().mode === 'pixels'
+  lamp.classList.toggle('is-off', dark)
+  lamp.setAttribute('aria-label', dark ? 'Turn the lights back on' : 'Turn the lights off (dark mode)')
+  lamp.querySelector('.lamp__label')!.textContent = dark ? 'lights on' : 'lights off'
 }
-digitize.addEventListener('click', () => {
-  const pixels = getTheme().mode === 'pixels'
-  setTheme({ mode: pixels ? 'paper' : 'pixels', tokens: {} }, { scan: true })
+lamp.addEventListener('click', () => {
+  lampCord.getAnimations().forEach((a) => a.cancel())
+  lampCord.animate(
+    [{ translate: '0 0' }, { translate: '0 10px' }, { translate: '0 -3px' }, { translate: '0 0' }],
+    { duration: 520, easing: 'ease-out' },
+  )
+  const bulb = lamp.querySelector('.lamp__bulb')!.getBoundingClientRect()
+  const dark = getTheme().mode === 'pixels'
+  setTheme(
+    { mode: dark ? 'paper' : 'pixels', tokens: {} },
+    { from: { x: bulb.left + bulb.width / 2, y: bulb.top + bulb.height / 2 } },
+  )
 })
 onTheme(() => {
   pen.redraw()
-  syncDigitize()
+  syncLamp()
   note.redraw()
 })
-syncDigitize()
+syncLamp()
 
 document.querySelector('[data-action="print"]')!.addEventListener('click', () => print())
 

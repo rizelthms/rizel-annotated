@@ -101,6 +101,7 @@ button {
 
 .desk-bar__actions {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
@@ -123,6 +124,79 @@ button {
   background: var(--marker);
   border-color: var(--marker);
   color: #fff;
+}
+
+/* ---------- the light switch: a bulb on a pull cord ---------- */
+
+.lamp {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.3rem 0 0;
+  border: 0;
+  background: none;
+  color: var(--desk-ink);
+  cursor: pointer;
+}
+.lamp__cord {
+  position: relative;
+  display: block;
+  transform-origin: 50% -3rem;
+  animation: lamp-sway 5s ease-in-out infinite;
+}
+/* The cord runs up past the top of the screen. */
+.lamp__cord::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 0.75px);
+  bottom: calc(100% - 2px);
+  width: 1.5px;
+  height: 4rem;
+  background: #77716a;
+}
+.lamp__bulb {
+  display: block;
+  width: 1.6rem;
+  overflow: visible;
+}
+.lamp__glass {
+  fill: #ffd25a;
+  stroke: #e0a92a;
+  stroke-width: 0.8;
+  filter: drop-shadow(0 0 5px rgb(255 200 60 / 0.9));
+  transition: fill 0.3s, filter 0.3s;
+}
+.lamp__filament {
+  stroke: #b06a00;
+}
+.lamp:hover .lamp__glass,
+.lamp:focus-visible .lamp__glass {
+  filter: drop-shadow(0 0 9px rgb(255 200 60));
+}
+.lamp.is-off .lamp__glass {
+  fill: #3b3744;
+  stroke: #6e6880;
+  filter: none;
+}
+.lamp.is-off .lamp__filament {
+  stroke: #8a849a;
+}
+.lamp.is-off:hover .lamp__glass {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--marker) 70%, transparent));
+}
+.lamp__label {
+  font: 500 1.05rem/1 var(--font-hand);
+  color: var(--ink);
+  white-space: nowrap;
+}
+@keyframes lamp-sway {
+  0%,
+  100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 2.5deg;
+  }
 }
 
 /* ---------- desk + sheet ---------- */
@@ -500,7 +574,7 @@ kbd {
   }
 }
 
-/* ---------- digitize: a scanner bar sweeps the new theme in ---------- */
+/* ---------- theme changes: a scanner bar sweeps the new theme in ---------- */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
