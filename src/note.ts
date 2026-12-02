@@ -1,4 +1,20 @@
 import { stories, type DemoId, type Story } from './stories'
+import { storiesNl } from './stories-nl'
+import { getLang, onLang, tr } from './i18n'
+
+/** A story in the page's language: the Dutch words over the English facts. */
+function storyFor(id: string): Story | undefined {
+  const en = stories[id]
+  const nl = getLang() === 'nl' ? storiesNl[id] : undefined
+  if (!en || !nl) return en
+  return {
+    ...en,
+    ...nl,
+    facts: nl.facts ?? en.facts,
+    links: en.links?.map((l, i) => ({ ...l, label: nl.links?.[i] ?? l.label })),
+    demo: en.demo && { ...en.demo, caption: nl.demo ?? en.demo.caption },
+  }
+}
 
 /** A demo mounts into a container and returns its own teardown. */
 export type Demo = (root: HTMLElement) => () => void
@@ -44,7 +60,7 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
         story.demo
           ? `<figure class="demo" data-demo="${story.demo.id}">
                <figcaption class="demo__caption">${story.demo.caption}</figcaption>
-               <div class="demo__stage" data-demo-stage><p class="demo__loading">Loading…</p></div>
+               <div class="demo__stage" data-demo-stage><p class="demo__loading">${tr('Loading…', 'Laden…')}</p></div>
              </figure>`
           : ''
       }
@@ -60,9 +76,11 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
               .join('')}</ul>`
           : ''
       }
-      <nav class="note__nav" aria-label="More stories">
+      <nav class="note__nav" aria-label="${tr('More stories', 'Meer verhalen')}">
         <button type="button" class="note__next" data-next="${next}">
-          ${unread.length ? `Next unread story <span>(${unread.length} left)</span>` : 'You’ve read them all. Next story'} →
+          ${unread.length
+            ? tr(`Next unread story <span>(${unread.length} left)</span>`, `Volgend ongelezen verhaal <span>(nog ${unread.length})</span>`)
+            : tr('You’ve read them all. Next story', 'Je hebt ze allemaal gelezen. Volgend verhaal')} →
         </button>
       </nav>`
     body.querySelector<HTMLButtonElement>('[data-next]')!.addEventListener('click', (e) => {
@@ -108,7 +126,7 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
   }
 
   function open(id: string, mark: HTMLElement) {
-    const story = stories[id]
+    const story = storyFor(id)
     if (!story) return
     if (current?.id === id) return note.querySelector<HTMLElement>('.note__title')?.focus()
     close({ restoreFocus: false })
@@ -143,6 +161,14 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
   }
 
   note.querySelector('[data-action="close-note"]')!.addEventListener('click', () => close())
+
+  // Switching language rewrites an open note in place.
+  onLang(() => {
+    if (!current) return
+    const { id, mark } = current
+    close({ restoreFocus: false })
+    open(id, mark)
+  })
 
   // On phones the note is a bottom sheet: pull it down from the top to dismiss.
   let pull: { y: number; dy: number } | null = null

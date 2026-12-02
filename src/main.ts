@@ -29,8 +29,10 @@ import { setupClock } from './clock'
 import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
+import { getLang, onLang, setLang, tr, translate } from './i18n'
 
-const marks = [...document.querySelectorAll<HTMLElement>('.mark[data-story]')]
+// Every story has a line on the CV to anchor it; the intro's is my avatar.
+const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
 const order = marks.map((m) => m.dataset.story!)
 
@@ -76,7 +78,13 @@ function openStory(id: string) {
     // The reward: a gold highlighter, applied as a token override like any theme.
     const { mode, tokens } = getTheme()
     setTheme({ mode, tokens: { ...tokens, '--marker': '#f2b705', '--marker-ink': '#b07d00' } }, { scan: true })
-    toast('You read every story. Thank you! Here’s a gold highlighter. Say hi: rizel.a@icloud.com', 8000)
+    toast(
+      tr(
+        'You read every story. Thank you! Here’s a gold highlighter. Say hi: rizel.a@icloud.com',
+        'Je hebt elk verhaal gelezen. Dankjewel! Hier is een gouden markeerstift. Zeg hoi: rizel.a@icloud.com',
+      ),
+      8000,
+    )
   }
 }
 
@@ -107,10 +115,20 @@ skillButtons.forEach((btn) => {
     marks.forEach((m) => m.classList.remove('is-related'))
     if (!on) return
     btn.setAttribute('aria-pressed', 'true')
-    if (!ids.length) return toast(`No story about ${btn.textContent} on this page yet. Ask me about it.`)
+    if (!ids.length) return toast(
+        tr(
+          `No story about ${btn.textContent} on this page yet. Ask me about it.`,
+          `Nog geen verhaal over ${btn.textContent} op deze pagina. Vraag me ernaar.`,
+        ),
+      )
     ids.forEach((id) => markFor(id).classList.add('is-related'))
     markFor(ids[0]).scrollIntoView({ block: 'center', behavior: 'smooth' })
-    toast(`${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} lit up on the CV.`)
+    toast(
+      tr(
+        `${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} lit up on the CV.`,
+        `${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'verhaal' : 'verhalen'} oplichten op het cv.`,
+      ),
+    )
   })
 })
 
@@ -122,8 +140,11 @@ const lampCord = lamp.querySelector<HTMLElement>('.lamp__cord')!
 const syncLamp = () => {
   const dark = getTheme().mode === 'pixels'
   lamp.classList.toggle('is-off', dark)
-  lamp.setAttribute('aria-label', dark ? 'Turn the lights back on' : 'Turn the lights off (dark mode)')
-  lamp.querySelector('.lamp__label')!.textContent = dark ? 'lights on' : 'lights off'
+  lamp.setAttribute(
+    'aria-label',
+    dark ? tr('Turn the lights back on', 'Doe het licht weer aan') : tr('Turn the lights off (dark mode)', 'Doe het licht uit (donkere modus)'),
+  )
+  lamp.querySelector('.lamp__label')!.textContent = dark ? tr('lights on', 'licht aan') : tr('lights off', 'licht uit')
 }
 lamp.addEventListener('click', () => {
   lampCord.getAnimations().forEach((a) => a.cancel())
@@ -156,8 +177,9 @@ const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], 
 document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
   const storyId = el.dataset.propFor
   if (!fine && !storyId && !el.dataset.toast) return // let touch visitors scroll past the hero scraps
-  const message = el.dataset.toast
-  makeDraggable(el, { onTap: storyId ? () => openStory(storyId) : message ? () => toast(message) : undefined })
+  makeDraggable(el, {
+    onTap: storyId ? () => openStory(storyId) : el.dataset.toast ? () => toast(el.dataset.toast!) : undefined,
+  })
 })
 placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 
@@ -182,9 +204,13 @@ playIntro()
 
 /* ---------- first-use hints for each tool ---------- */
 
-const toolHints: Partial<Record<string, string>> = {
-  stamp: 'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps.',
-  pen: 'Pen: draw on my CV, I don’t mind. Only you can see it.',
+const toolHints: Partial<Record<string, () => string>> = {
+  stamp: () =>
+    tr(
+      'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps.',
+      'Stempel: klik ergens op het cv om te stempelen. Alleen jij ziet je stempels.',
+    ),
+  pen: () => tr('Pen: draw on my CV, I don’t mind. Only you can see it.', 'Pen: teken gerust op mijn cv. Alleen jij ziet het.'),
 }
 const hinted = new Set<string>(JSON.parse(localStorage.getItem('annotated:hints') ?? '[]') as string[])
 onTool((tool) => {
@@ -192,7 +218,7 @@ onTool((tool) => {
   if (!hint || hinted.has(tool)) return
   hinted.add(tool)
   localStorage.setItem('annotated:hints', JSON.stringify([...hinted]))
-  toast(hint, 4500)
+  toast(hint(), 4500)
 })
 
 setupShortcuts({
@@ -202,11 +228,27 @@ setupShortcuts({
 setupPostcard(
   (text) => toast(text),
   () => {
-    const found = `${progress.size} of ${order.length} stories`
-    const stamped = stamps.count ? `, and you stamped my CV ${stamps.count} time${stamps.count === 1 ? '' : 's'}` : ''
-    return `P.S. You found ${found}${stamped}.`
+    const n = stamps.count
+    if (getLang() === 'nl') {
+      const stamped = n ? ` en je stempelde mijn cv ${n} keer` : ''
+      return `P.S. Je vond ${progress.size} van de ${order.length} verhalen${stamped}.`
+    }
+    const stamped = n ? `, and you stamped my CV ${n} time${n === 1 ? '' : 's'}` : ''
+    return `P.S. You found ${progress.size} of ${order.length} stories${stamped}.`
   },
 )
 
 setupClock()
 setupGreeting()
+
+/* ---------- English or Dutch ---------- */
+
+const langButton = document.querySelector<HTMLButtonElement>('[data-action="lang"]')!
+const syncLang = () => langButton.setAttribute('aria-pressed', String(getLang() === 'nl'))
+langButton.addEventListener('click', () => setLang(getLang() === 'nl' ? 'en' : 'nl'))
+onLang(() => {
+  syncLang()
+  syncLamp()
+})
+translate(document.body)
+syncLang()

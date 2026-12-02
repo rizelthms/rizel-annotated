@@ -1,16 +1,17 @@
 import type { Demo } from '../note'
 import { intents, reply, suggestions, type Lang } from './chatbot-brain'
+import { getLang } from '../i18n'
 
 const mount: Demo = (root) => {
-  let lang: Lang = 'en'
+  let lang: Lang = getLang()
   let timer = 0
 
   root.innerHTML = `
     <div class="cb">
       <div class="d-row cb__models" role="group" aria-label="Language model">
         <span class="d-label">model</span>
-        <button type="button" class="d-btn" data-lang="en" aria-pressed="true">rizel-en</button>
-        <button type="button" class="d-btn" data-lang="nl" aria-pressed="false">rizel-nl</button>
+        <button type="button" class="d-btn" data-lang="en" aria-pressed="${lang === 'en'}">rizel-en</button>
+        <button type="button" class="d-btn" data-lang="nl" aria-pressed="${lang === 'nl'}">rizel-nl</button>
       </div>
       <ol class="cb__log" data-log aria-live="polite"></ol>
       <div class="d-row cb__sugs" data-sugs></div>
@@ -69,7 +70,7 @@ const mount: Demo = (root) => {
     }
   })
 
-  say('bot', intents[0].en)
+  say('bot', intents[0][lang])
   renderSugs()
   return () => clearTimeout(timer)
 }

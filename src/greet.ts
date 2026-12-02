@@ -1,3 +1,5 @@
+import { say } from './i18n'
+
 /** Hello in the languages that shaped me: English, Arabic, Hindi, Dutch. */
 const GREETINGS: [word: string, language: string][] = [
   ['hi', 'English'],
@@ -17,7 +19,7 @@ export function setupGreeting() {
       i = (i + 1) % GREETINGS.length
       const [word, language] = GREETINGS[i]
       el.textContent = word
-      el.title = language
+      el.title = say(language)
       el.classList.remove('is-out')
     }, 380)
   }, 2800)

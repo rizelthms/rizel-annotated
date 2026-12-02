@@ -1,3 +1,5 @@
+import { onLang, say } from './i18n'
+
 const fmt = (timeZone: string) => new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' })
 const here = fmt('Europe/Amsterdam')
 const home = fmt('Asia/Dubai')
@@ -22,8 +24,9 @@ export function setupClock() {
     const d = new Date()
     now.textContent = here.format(d)
     if (away) away.textContent = home.format(d)
-    note.textContent = guess(dayOf.format(d), Number(hourOf.format(d)))
+    note.textContent = say(guess(dayOf.format(d), Number(hourOf.format(d))))
   }
   tick()
+  onLang(tick)
   window.setInterval(tick, 20_000)
 }

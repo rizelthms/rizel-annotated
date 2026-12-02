@@ -199,6 +199,45 @@ button {
   }
 }
 
+/* ---------- EN / NL: a little sliding switch ---------- */
+
+.lang {
+  position: relative;
+  display: flex;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--desk-ink) 40%, transparent);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  backdrop-filter: blur(6px);
+  font: 700 0.72rem/1 var(--font-mono);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.lang::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 99px;
+  background: var(--marker);
+  transition: translate 0.35s var(--ease-out);
+}
+.lang[aria-pressed='true']::before {
+  translate: 100% 0;
+}
+.lang span {
+  position: relative;
+  padding: 0.38rem 0.55rem;
+  transition: color 0.25s;
+}
+.lang[aria-pressed='false'] [data-lang-opt='en'],
+.lang[aria-pressed='true'] [data-lang-opt='nl'] {
+  color: #fff;
+}
+.lang:hover {
+  border-color: var(--marker-ink);
+}
+
 /* ---------- desk + sheet ---------- */
 
 .desk {

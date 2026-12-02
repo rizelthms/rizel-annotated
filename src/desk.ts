@@ -4,6 +4,7 @@
  * a tap on a desk prop opens the story it belongs to.
  */
 import { AVATAR_WAVE } from './avatar'
+import { tr } from './i18n'
 
 interface DragOptions {
   onTap?: () => void
@@ -134,7 +135,7 @@ export function setupPostcard(onCopy: (text: string) => void, summary: () => str
   document.querySelector('[data-action="copy-email"]')?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText('rizel.a@icloud.com')
-      onCopy('Copied rizel.a@icloud.com')
+      onCopy(tr('Copied rizel.a@icloud.com', 'rizel.a@icloud.com gekopieerd'))
     } catch {
       onCopy('rizel.a@icloud.com')
     }

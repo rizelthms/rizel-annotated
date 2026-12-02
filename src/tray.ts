@@ -1,5 +1,6 @@
 import { TOOLS, currentTool, onTool, setTool, type Tool } from './tools'
 import { isTyping } from './keys'
+import { onLang, say } from './i18n'
 
 const LABELS: Record<Tool, string> = {
   highlighter: 'Highlighter',
@@ -20,7 +21,7 @@ export function setupTray(onClear: (tool: Tool) => void) {
       b.setAttribute('aria-checked', String(on))
       b.tabIndex = on ? 0 : -1
     })
-    label.textContent = LABELS[tool]
+    label.textContent = say(LABELS[tool])
     clear.hidden = tool !== 'stamp' && tool !== 'pen'
   }
 
@@ -44,4 +45,5 @@ export function setupTray(onClear: (tool: Tool) => void) {
   document.body.dataset.tool = 'highlighter'
   sync('highlighter')
   onTool(sync)
+  onLang(() => sync(currentTool()))
 }
