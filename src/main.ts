@@ -244,7 +244,11 @@ setupGreeting()
 /* ---------- English or Dutch ---------- */
 
 const langButton = document.querySelector<HTMLButtonElement>('[data-action="lang"]')!
-const syncLang = () => langButton.setAttribute('aria-pressed', String(getLang() === 'nl'))
+// The label offers the other language, in that language.
+const syncLang = () => {
+  langButton.setAttribute('aria-pressed', String(getLang() === 'nl'))
+  langButton.querySelector('.lang__label')!.textContent = tr('in het Nederlands?', 'in English?')
+}
 langButton.addEventListener('click', () => setLang(getLang() === 'nl' ? 'en' : 'nl'))
 onLang(() => {
   syncLang()

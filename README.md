@@ -37,7 +37,7 @@ The tray on the left has three tools. Press `1`, `2` or `3` to switch.
 
 - You can drag and throw everything at the top of the page.
 - Pull the light bulb cord to switch to dark mode.
-- Switch between English and Dutch with the EN / NL button.
+- Flip the little EN / NL tag to read everything in Dutch.
 - Click a skill to see which stories use it.
 - A clock shows the time here and in the UAE, and guesses what I'm up to.
 - The "hi" changes language: hi, marhaba, namaste, hallo.

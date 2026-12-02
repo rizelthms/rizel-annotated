@@ -199,43 +199,90 @@ button {
   }
 }
 
-/* ---------- EN / NL: a little sliding switch ---------- */
+/* ---------- EN / NL: a two-sided tag on a string; flip it to switch ---------- */
 
 .lang {
-  position: relative;
   display: flex;
-  padding: 3px;
-  border: 1px solid color-mix(in srgb, var(--desk-ink) 40%, transparent);
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--paper) 70%, transparent);
-  backdrop-filter: blur(6px);
-  font: 700 0.72rem/1 var(--font-mono);
-  color: var(--ink-soft);
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--desk-ink);
   cursor: pointer;
 }
-.lang::before {
+.lang__tag {
+  position: relative;
+  display: block;
+  width: 2.2rem;
+  height: 2.6rem;
+  margin-top: 0.4rem;
+  perspective: 260px;
+  transform-origin: 50% -3rem;
+  animation: lamp-sway 6s ease-in-out -2s infinite;
+}
+/* The string runs up past the top of the screen, like the light's cord. */
+.lang__tag::before {
   content: '';
   position: absolute;
-  inset: 3px auto 3px 3px;
-  width: calc(50% - 3px);
-  border-radius: 99px;
-  background: var(--marker);
-  transition: translate 0.35s var(--ease-out);
+  left: calc(50% - 0.75px);
+  bottom: calc(100% - 0.5rem);
+  width: 1.5px;
+  height: 4rem;
+  background: #77716a;
 }
-.lang[aria-pressed='true']::before {
-  translate: 100% 0;
+.lang__card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.lang span {
-  position: relative;
-  padding: 0.38rem 0.55rem;
-  transition: color 0.25s;
+.lang[aria-pressed='true'] .lang__card {
+  transform: rotateY(180deg);
 }
-.lang[aria-pressed='false'] [data-lang-opt='en'],
-.lang[aria-pressed='true'] [data-lang-opt='nl'] {
+.lang:hover .lang__card {
+  transform: rotateY(-22deg);
+}
+.lang[aria-pressed='true']:hover .lang__card {
+  transform: rotateY(158deg);
+}
+.lang__side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding-top: 0.55rem;
+  text-align: center;
+  backface-visibility: hidden;
+  clip-path: polygon(28% 0, 72% 0, 100% 20%, 100% 100%, 0 100%, 0 20%);
+  background: radial-gradient(circle at 50% 0.42rem, transparent 0.17rem, #fffaf0 0.2rem);
+  color: #1d1b22;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+.lang__side--nl {
+  transform: rotateY(180deg);
+  background: radial-gradient(circle at 50% 0.42rem, transparent 0.17rem, var(--marker) 0.2rem);
   color: #fff;
 }
-.lang:hover {
-  border-color: var(--marker-ink);
+.lang__side b {
+  font: 800 0.78rem/1 var(--font-mono);
+}
+.lang__side small {
+  font: 500 0.78rem/1 var(--font-hand);
+}
+.lang__label {
+  font: 500 1.2rem/1 var(--font-hand);
+  color: var(--ink);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .lang__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* ---------- desk + sheet ---------- */

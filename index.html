@@ -28,7 +28,13 @@
       </p>
       <div class="desk-bar__actions">
         <button class="lang" type="button" data-action="lang" aria-label="Nederlands" aria-pressed="false">
-          <span data-lang-opt="en">EN</span><span data-lang-opt="nl">NL</span>
+          <span class="lang__tag" aria-hidden="true">
+            <span class="lang__card">
+              <span class="lang__side lang__side--en"><b>EN</b><small>hello</small></span>
+              <span class="lang__side lang__side--nl"><b>NL</b><small>hallo</small></span>
+            </span>
+          </span>
+          <span class="lang__label">in het Nederlands?</span>
         </button>
         <button class="lamp" type="button" data-action="lights" aria-label="Turn the lights off (dark mode)">
           <span class="lamp__cord" aria-hidden="true">
