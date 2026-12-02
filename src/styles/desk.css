@@ -956,3 +956,8 @@
     margin: 1.6rem 0 0 2rem;
   }
 }
+
+/* the karak: steam only while there's tea left */
+.prop--karak.is-empty .steam {
+  display: none;
+}
