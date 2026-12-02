@@ -8,7 +8,7 @@ const attr = (selector: string, name: string) =>
   [...doc.querySelectorAll(selector)].map((el) => el.getAttribute(name)!)
 
 describe('CV content', () => {
-  const marked = attr('.mark[data-story]', 'data-story')
+  const marked = attr('[data-story]', 'data-story')
 
   it('has a story for every highlighted line', () => {
     for (const id of marked) expect(stories, `story "${id}"`).toHaveProperty(id)

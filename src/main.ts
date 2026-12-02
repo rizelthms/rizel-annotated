@@ -86,7 +86,7 @@ const inView = (el: HTMLElement) => {
 }
 
 const note = createNote({ order, isFound: progress.has, openStory })
-setupHighlighter(marks, progress.has, (id) => openStory(id))
+setupHighlighter(marks.filter((m) => m.classList.contains('mark')), progress.has, (id) => openStory(id))
 
 /* ---------- skills: where did I use this? ---------- */
 
@@ -161,7 +161,7 @@ setupTray((tool) => {
 
 /* ---------- the avatar on the CV: a short introduction ---------- */
 
-const cvAvatar = document.querySelector<HTMLButtonElement>('[data-cv-avatar]')!
+const cvAvatar = markFor('roots')
 cvAvatar.querySelector('[data-avatar]')!.innerHTML = AVATAR
 cvAvatar.addEventListener('click', () => openStory('roots'))
 
