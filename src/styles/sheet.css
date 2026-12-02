@@ -156,7 +156,7 @@ button {
 }
 .lamp__bulb {
   display: block;
-  width: 1.6rem;
+  width: 1.85rem;
   overflow: visible;
 }
 .lamp__glass {
@@ -185,7 +185,7 @@ button {
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--marker) 70%, transparent));
 }
 .lamp__label {
-  font: 500 1.05rem/1 var(--font-hand);
+  font: 500 1.2rem/1 var(--font-hand);
   color: var(--ink);
   white-space: nowrap;
 }
