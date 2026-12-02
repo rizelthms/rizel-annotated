@@ -304,3 +304,24 @@
 .envelope:disabled {
   cursor: default;
 }
+/* Hello from the envelope, goodbye from the postcard. */
+.av-wave {
+  transform-box: view-box;
+  transform-origin: 74px 96px;
+  animation: av-wave 2.8s ease-in-out infinite;
+}
+@keyframes av-wave {
+  0%,
+  55%,
+  100% {
+    rotate: 0deg;
+  }
+  12%,
+  36% {
+    rotate: -10deg;
+  }
+  24%,
+  46% {
+    rotate: 8deg;
+  }
+}

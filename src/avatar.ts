@@ -41,3 +41,16 @@ export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
   <circle cx="69" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
   <path class="av-spark" fill="#fff" d="M81 17l1.5 4.5L87 23l-4.5 1.5L81 29l-1.5-4.5L75 23l4.5-1.5Z"/>
 </svg>`
+
+/** The same me, waving goodbye from the stamp on the back of the postcard. */
+const ARM = `<g class="av-wave">
+    <path fill="none" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round" d="M70 102l9-18"/>
+    <path fill="none" stroke="${SKIN}" stroke-width="6.5" stroke-linecap="round" d="M79 84l6-20"/>
+    <g fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round">
+      <path d="M82.5 57l-1.5-7"/><path d="M85.5 55.5v-7.5"/><path d="M88.5 56l1.2-7"/><path d="M91 58.5l2.6-5.5"/><path d="M82 62l-4-3.5"/>
+    </g>
+    <ellipse cx="87" cy="60" rx="5.6" ry="6" fill="${SKIN}"/>
+    <path fill="none" stroke="#9b5f3f" stroke-width=".8" stroke-linecap="round" opacity=".6" d="M84 60.5c1.5 1.2 4.5 1.2 6 0"/>
+  </g>`
+
+export const AVATAR_WAVE = AVATAR.replace('</svg>', `${ARM}\n</svg>`)
