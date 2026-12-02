@@ -9,7 +9,7 @@ export const NL: Record<string, string> = {
   of: 'van',
   'stories read': 'verhalen gelezen',
   'lights off': 'licht uit',
-  'Print CV': 'Cv printen',
+  'Print a clean copy': 'Print een nette versie',
   Highlighter: 'Markeerstift',
   'Rubber stamp': 'Stempel',
   Pen: 'Pen',
