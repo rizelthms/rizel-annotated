@@ -30,6 +30,7 @@ import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
+import { setupKarak } from './karak'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -172,13 +173,18 @@ greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */
 
+const taps: Record<string, () => void> = { refill: setupKarak((text) => toast(text)) }
+
 const fine = matchMedia('(pointer: fine)').matches
 const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], .prop[data-prop-at]')]
 document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
   const storyId = el.dataset.propFor
-  if (!fine && !storyId && !el.dataset.toast) return // let touch visitors scroll past the hero scraps
+  const tap = el.dataset.tap && taps[el.dataset.tap]
+  if (!fine && !storyId && !el.dataset.toast && !tap) return // let touch visitors scroll past the hero scraps
   makeDraggable(el, {
-    onTap: storyId ? () => openStory(storyId) : el.dataset.toast ? () => toast(el.dataset.toast!) : undefined,
+    onTap: storyId
+      ? () => openStory(storyId)
+      : tap || (el.dataset.toast ? () => toast(el.dataset.toast!) : undefined),
   })
 })
 placeProps(props, (id) => marks.find((m) => m.dataset.story === id))

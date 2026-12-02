@@ -53,7 +53,6 @@ export const NL: Record<string, string> = {
   'a chatbot': 'een chatbot',
   'the bomb (defused?)': 'de bom (onschadelijk?)',
   'student card': 'studentenpas',
-  'Karak: sweet, milky tea with cardamom. A taste of home.': 'Karak: zoete thee met melk en kardemom. Een beetje thuis.',
 
   // CV
   'Curriculum vitae of Rizel Thomas': 'Curriculum vitae van Rizel Thomas',
