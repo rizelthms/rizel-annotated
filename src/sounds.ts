@@ -1,7 +1,7 @@
 /**
  * Real recorded clicks for the things on the desk, from Josh Comeau's
  * button-sounds. Each press plays a random take, so no two clicks sound the
- * same. Quiet by default, and the speaker in the pencil case mutes it all.
+ * same. Quiet by default; lift the needle on the record player in the corner to hush it all.
  */
 import { load, press, release, setPath } from 'button-sounds'
 import { currentTool } from './tools'
@@ -36,9 +36,25 @@ let muted = (() => {
 
 const pitch = () => 0.95 + Math.random() * 0.1
 
+const deck = document.querySelector<HTMLButtonElement>('[data-action="sound"]')
+const notes = deck?.querySelector<HTMLElement>('.deck__notes')
+
+/** A note floats up off the record whenever the page makes a sound. */
+function ring() {
+  if (!notes || notes.childElementCount > 6) return
+  const note = document.createElement('span')
+  note.className = 'deck__note'
+  note.textContent = Math.random() < 0.5 ? '♪' : '♫'
+  note.style.setProperty('--drift', `${Math.round(Math.random() * 24 - 12)}px`)
+  note.style.setProperty('--tilt', `${Math.round(Math.random() * 40 - 20)}deg`)
+  note.addEventListener('animationend', () => note.remove())
+  notes.append(note)
+}
+
 /** One press sound now, its release when the pointer comes back up anywhere. */
 function click(name: Sound) {
   if (muted) return
+  ring()
   press(name, { volume: VOLUME, playbackRate: pitch() })
   addEventListener('pointerup', () => release(name, { volume: VOLUME, playbackRate: pitch() }), { once: true })
 }
@@ -66,19 +82,23 @@ export function setupSounds() {
   if (!muted) load(SOUNDS.stamp)
   document.querySelector('.sheet')?.addEventListener('pointerdown', (e) => {
     const ev = e as PointerEvent
-    if (!muted && currentTool() === 'stamp' && ev.button === 0) press(SOUNDS.stamp, { volume: VOLUME, playbackRate: pitch() })
+    if (muted || currentTool() !== 'stamp' || ev.button !== 0) return
+    ring()
+    press(SOUNDS.stamp, { volume: VOLUME, playbackRate: pitch() })
   })
 
-  // The speaker in the pencil case.
-  const toggle = document.querySelector<HTMLButtonElement>('[data-sound]')
-  if (!toggle) return
+  // The record player: lift the needle to hush the page, drop it to play.
+  if (!deck) return
   const sync = () => {
-    toggle.setAttribute('aria-pressed', String(!muted))
-    toggle.title = muted ? tr('Sound off', 'Geluid uit') : tr('Sound on', 'Geluid aan')
-    toggle.setAttribute('aria-label', muted ? tr('Turn sound on', 'Zet geluid aan') : tr('Turn sound off', 'Zet geluid uit'))
+    deck.setAttribute('aria-pressed', String(!muted))
+    deck.setAttribute(
+      'aria-label',
+      muted ? tr('Turn the button sounds on', 'Zet de knopgeluiden aan') : tr('Turn the button sounds off', 'Zet de knopgeluiden uit'),
+    )
+    // The hint offers what a click will do.
+    deck.dataset.label = muted ? tr('drop the needle', 'zet de naald erop') : tr('lift the needle', 'til de naald op')
   }
-  toggle.addEventListener('click', () => {
-    // The switch itself clicks on the way off, and on the way back on.
+  deck.addEventListener('click', () => {
     if (!muted) press(SOUNDS.off, { volume: VOLUME })
     muted = !muted
     try {
@@ -89,6 +109,7 @@ export function setupSounds() {
     if (!muted) {
       Object.values(SOUNDS).forEach(load)
       press(SOUNDS.on, { volume: VOLUME })
+      ring()
     }
     sync()
   })

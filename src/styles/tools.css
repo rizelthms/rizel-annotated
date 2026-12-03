@@ -92,32 +92,6 @@
   border-color: var(--marker);
 }
 
-/* the speaker: real button clicks, or quiet */
-.tray__sound {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #a7a1b3;
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-}
-.tray__sound:hover {
-  background: rgb(255 255 255 / 0.08);
-  color: #f4f1ea;
-}
-.tray__sound svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-.tray__sound[aria-pressed='true'] .tray__mute,
-.tray__sound[aria-pressed='false'] .tray__waves {
-  display: none;
-}
-
 @media (max-width: 1100px) {
   .tray {
     top: auto;
@@ -283,3 +257,178 @@ body:not([data-tool='highlighter']) .mark {
   border-color: rgb(0 0 0 / 0.25);
 }
 
+
+/* ---------- sound: a little record player in the corner ---------- */
+
+.deck {
+  --rest: -4deg;
+  position: fixed;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  z-index: 31;
+  width: 4.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  rotate: var(--rest);
+  filter: drop-shadow(0 10px 12px rgb(40 30 20 / 0.35));
+  transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out);
+}
+.deck:hover {
+  rotate: -1deg;
+  translate: 0 -2px;
+}
+.deck svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.deck__base {
+  fill: #c98f5c;
+}
+.deck__top {
+  fill: #f4efe4;
+}
+.deck__vinyl {
+  fill: #1d1b22;
+}
+.deck__groove {
+  fill: none;
+  stroke: #3a3642;
+  stroke-width: 0.5;
+}
+.deck__shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.25);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.deck__label {
+  fill: var(--marker);
+}
+.deck__knob {
+  fill: var(--marker);
+}
+.deck__rest {
+  fill: #b8b2a6;
+}
+.deck__rod {
+  fill: none;
+  stroke: #9aa0a7;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deck__head {
+  fill: #5d5866;
+}
+.deck__pivot {
+  fill: #d7dadd;
+  stroke: #9aa0a7;
+  stroke-width: 0.8;
+}
+
+/* Playing: the record turns and the needle sits in the groove. */
+.deck__record {
+  transform-origin: 25px 25.5px;
+  animation: deck-spin 1.8s linear infinite;
+}
+@keyframes deck-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.deck__arm {
+  transform-origin: 54px 12px;
+  transition: rotate 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* Hushed: the needle swings back onto its rest and the record stops. */
+.deck[aria-pressed='false'] .deck__arm {
+  rotate: -34deg;
+}
+.deck[aria-pressed='false'] .deck__record {
+  animation-play-state: paused;
+}
+.deck[aria-pressed='false'] .deck__label {
+  fill: #b8b2a6;
+}
+
+/* A hand-written hint, like the desk props. */
+.deck::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  padding-bottom: 0.35rem;
+  white-space: nowrap;
+  font: 500 1.1rem/1 var(--font-hand);
+  color: var(--marker-ink);
+  opacity: 0;
+  rotate: 4deg;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.deck:hover::after,
+.deck:focus-visible::after {
+  opacity: 1;
+}
+
+/* Every click on the page lets a note float up off the record. */
+.deck__notes {
+  position: absolute;
+  left: 30%;
+  top: 10%;
+  pointer-events: none;
+}
+.deck__note {
+  position: absolute;
+  font: 700 1rem/1 var(--font-body);
+  color: var(--marker-ink);
+  animation: deck-note 1.2s ease-out forwards;
+}
+@keyframes deck-note {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.6;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--drift) -2.6rem;
+    scale: 1.1;
+    rotate: var(--tilt);
+  }
+}
+
+[data-theme='pixels'] .deck {
+  filter: drop-shadow(0 0 1px #3a3654) drop-shadow(0 10px 12px rgb(0 0 0 / 0.5));
+}
+[data-theme='pixels'] .deck__top {
+  fill: #26233a;
+}
+[data-theme='pixels'] .deck__base {
+  fill: #3a3654;
+}
+
+@media (max-width: 1100px) {
+  .deck {
+    width: 3.6rem;
+  }
+  .has-note .deck {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck__record {
+    animation: none;
+  }
+}
+@media print {
+  .deck {
+    display: none;
+  }
+}
