@@ -4,8 +4,7 @@
  * <body data-tool> so CSS and every interaction can read it.
  */
 
-export const TOOLS = ['stamp', 'pen'] as const
-export type Tool = (typeof TOOLS)[number] | 'hand'
+export type Tool = 'stamp' | 'pen' | 'hand'
 
 const listeners = new Set<(tool: Tool) => void>()
 

@@ -14,13 +14,6 @@
   background:
     radial-gradient(900px 500px at 50% 40%, rgb(255 255 255 / 0.55), transparent 70%),
     var(--desk);
-  transition:
-    opacity 0.6s var(--ease-out),
-    visibility 0.6s;
-}
-.intro.is-leaving {
-  opacity: 0;
-  visibility: hidden;
 }
 .intro__hint {
   margin: 0;

@@ -43,7 +43,7 @@ const blend = (a: Pose, b: Pose, k: number): Pose => ({
   press: a.press + (b.press - a.press) * k,
 })
 
-export const toTransform = (p: Pose) =>
+const toTransform = (p: Pose) =>
   `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${p.tilt.toFixed(2)}deg) scale(${p.press.toFixed(3)})`
 
 export interface Scrub {
