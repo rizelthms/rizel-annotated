@@ -10,7 +10,6 @@ import './styles/desk.css'
 import './styles/tools.css'
 import './styles/intro.css'
 import './styles/cursor.css'
-import './styles/ride.css'
 import './styles/print.css'
 
 import { setupHighlighter } from './highlighter'
@@ -34,8 +33,6 @@ import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
 import { setupSounds } from './sounds'
-import { setupRide } from './ride'
-import { setupWeather } from './weather'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -178,7 +175,6 @@ greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */
 
-setupWeather()
 const taps: Record<string, () => void> = { refill: setupKarak((text) => toast(text)) }
 
 const fine = matchMedia('(pointer: fine)').matches
@@ -285,7 +281,6 @@ setupPostcard(
 
 setupClock()
 setupGreeting()
-setupRide()
 
 /* ---------- English or Dutch ---------- */
 
