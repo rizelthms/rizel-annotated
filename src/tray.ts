@@ -1,4 +1,4 @@
-import { TOOLS, currentTool, onTool, setTool, type Tool } from './tools'
+import { currentTool, onTool, setTool, type Tool } from './tools'
 import { isTyping } from './keys'
 import { onLang, say, tr } from './i18n'
 
@@ -16,13 +16,15 @@ interface Tray {
 /**
  * The pencil case starts zipped shut. Unzip it to get at the stamp, the pen
  * and the sponge; zip it up again to put everything away. Inside, tap a tool
- * (or press 1–2) to pick it up and again to put it down; 3 wipes the CV clean.
+ * to pick it up and again to put it down, or tap the sponge to wipe the CV
+ * clean. The number keys press the buttons in the order they sit in the case.
  */
 export function setupTray({ onWipe }: { onWipe: () => void }): Tray {
   const tray = document.querySelector<HTMLElement>('.tray')!
   const zip = tray.querySelector<HTMLButtonElement>('.tray__zip')!
   const inside = tray.querySelector<HTMLElement>('.tray__inside')!
-  const buttons = [...tray.querySelectorAll<HTMLButtonElement>('[data-tool]')]
+  const slots = [...tray.querySelectorAll<HTMLButtonElement>('.tray__tools button')]
+  const buttons = slots.filter((b) => b.dataset.tool)
   const wipe = tray.querySelector<HTMLButtonElement>('[data-action="wipe"]')!
   const count = tray.querySelector<HTMLElement>('[data-stamp-count]')!
   const label = tray.querySelector<HTMLElement>('[data-tray-label]')!
@@ -62,13 +64,13 @@ export function setupTray({ onWipe }: { onWipe: () => void }): Tray {
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return
-    const index = Number(e.key) - 1
-    if (index >= 0 && index < TOOLS.length) toggle(TOOLS[index])
-    else if (index === TOOLS.length) {
-      setOpen(true)
-      onWipe()
-    }
+    const slot = /^[1-9]$/.test(e.key) ? slots[Number(e.key) - 1] : undefined
+    if (!slot) return
+    setOpen(true)
+    slot.click()
   })
+  // each tool pops out of the case in turn
+  slots.forEach((b, i) => b.style.setProperty('--i', String(i)))
 
   document.body.dataset.tool = 'hand'
   sync('hand')
