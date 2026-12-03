@@ -19,6 +19,9 @@ export const NL: Record<string, string> = {
   'Pick up a tool': 'Pak iets op',
   'Rubber stamp (1)': 'Stempel (1)',
   'Pen (2)': 'Pen (2)',
+  'Wipe off the stamps (3)': 'Stempels wegpoetsen (3)',
+  'Wipe off the stamps': 'Stempels wegpoetsen',
+  'Unzip the pencil case': 'Rits het etui open',
   'Close note': 'Briefje sluiten',
 
   // hero
@@ -148,6 +151,7 @@ export const NL: Record<string, string> = {
   'highlight the focused line': 'markeer de geselecteerde regel',
   'next story you haven’t read': 'volgend verhaal dat je nog niet las',
   'pick up (or put down) the stamp or pen': 'pak de stempel of pen op (of leg weg)',
+  'wipe the stamps off': 'poets de stempels weg',
   'put the note away': 'briefje wegleggen',
   'this sticky note': 'dit plakbriefje',
 

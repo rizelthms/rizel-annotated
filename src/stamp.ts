@@ -13,10 +13,13 @@ const WORDS = ['LGTM', 'SHIP IT', 'NICE!', 'TOP PICK', 'APPROVED']
 const DIVA = 'CERTIFIED DIVA'
 const DIVA_ODDS = 0.25
 const KEY = 'annotated:stamps'
-const MAX = 40
+export const MAX_STAMPS = 40
 
-/** The rubber stamp: press anywhere on the CV to leave your verdict on it. */
-export function setupStamp() {
+/**
+ * The rubber stamp: press anywhere on the CV to leave your verdict on it.
+ * Up to 40 stamps stay between visits; `onCount` hears each new stamp and each wipe.
+ */
+export function setupStamp(onCount: (n: number) => void = () => {}) {
   const sheet = document.querySelector<HTMLElement>('.sheet')!
   const layer = document.createElement('div')
   layer.className = 'stamp-layer'
@@ -47,10 +50,11 @@ export function setupStamp() {
       tilt: Math.round(Math.random() * 28 - 14),
       word: Math.random() < DIVA_ODDS ? DIVA : WORDS[next++ % WORDS.length],
     }
-    stamps = [...stamps, stamp].slice(-MAX)
-    if (layer.children.length >= MAX) layer.firstElementChild?.remove()
+    stamps = [...stamps, stamp].slice(-MAX_STAMPS)
+    if (layer.children.length >= MAX_STAMPS) layer.firstElementChild?.remove()
     draw(stamp, true)
     save(stamps)
+    onCount(stamps.length)
   })
 
   return {
@@ -58,6 +62,11 @@ export function setupStamp() {
       stamps = []
       layer.replaceChildren()
       save(stamps)
+      onCount(0)
+    },
+    /** The stamps on the page right now, for the wiper to scrub. */
+    elements() {
+      return [...layer.children] as HTMLElement[]
     },
     get count() {
       return stamps.length

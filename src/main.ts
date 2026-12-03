@@ -21,7 +21,8 @@ import { getTheme, onTheme, setTheme } from './theme'
 import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
-import { setupStamp } from './stamp'
+import { MAX_STAMPS, setupStamp } from './stamp'
+import { wipeStamps } from './wipe'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
 import { onTool } from './tools'
@@ -196,13 +197,41 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 
 /* ---------- the pencil case ---------- */
 
-const stamps = setupStamp()
+let stampCount = 0
+const stamps = setupStamp((n) => {
+  tray.setStampCount(n)
+  if (n === MAX_STAMPS && stampCount < MAX_STAMPS)
+    toast(
+      tr(
+        `That’s ${MAX_STAMPS} stamps! New ones push out the oldest. The sponge in the pencil case wipes them all off.`,
+        `Dat zijn er ${MAX_STAMPS}! Nieuwe stempels duwen de oudste eruit. De spons in het etui poetst ze allemaal weg.`,
+      ),
+      5000,
+    )
+  stampCount = n
+})
 const pen = setupPen()
 
-setupTray((tool) => {
-  if (tool === 'stamp') stamps.clear()
-  if (tool === 'pen') pen.clear()
+let wiping = false
+const tray = setupTray({
+  onClear: (tool) => {
+    if (tool === 'stamp') stamps.clear()
+    if (tool === 'pen') pen.clear()
+  },
+  onWipe: () => {
+    if (wiping) return
+    const marks = stamps.elements()
+    if (!marks.length) return toast(tr('Nothing to wipe yet. Stamp my CV first!', 'Nog niks om weg te poetsen. Stempel eerst mijn cv!'))
+    wiping = true
+    wipeStamps(marks, () => {
+      stamps.clear()
+      wiping = false
+      toast(tr('Squeaky clean.', 'Brandschoon.'))
+    })
+  },
 })
+stampCount = stamps.count
+tray.setStampCount(stampCount)
 
 /* ---------- the avatar on the CV: a short introduction ---------- */
 

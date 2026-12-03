@@ -4,6 +4,7 @@ const KEYS: [string, string][] = [
   ['Tab / Enter', 'highlight the focused line'],
   ['n', 'next story you haven’t read'],
   ['1 / 2', 'pick up (or put down) the stamp or pen'],
+  ['3', 'wipe the stamps off'],
   ['Esc', 'put the note away'],
   ['?', 'this sticky note'],
 ]

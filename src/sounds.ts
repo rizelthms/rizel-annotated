@@ -73,7 +73,7 @@ function wire(selector: string, name: Sound) {
 export function setupSounds() {
   wire('[data-action="lights"]', SOUNDS.lamp)
   wire('[data-action="lang"]', SOUNDS.tag)
-  wire('.tray__tools button, .tray__clear', SOUNDS.tool)
+  wire('.tray__tools button, .tray__clear, .tray__zip', SOUNDS.tool)
   wire('[data-skill], .tool', SOUNDS.chip)
   wire('[data-postcard]', SOUNDS.card)
   wire('.envelope, .intro__skip', SOUNDS.envelope)
