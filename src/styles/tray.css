@@ -2,7 +2,9 @@
 
 /* A zipped pouch in the avatar's pink knit, with a gold zip and a sparkle
    charm on the pull. Unzipping it slides the pull along the zip, splits the
-   teeth open on the lining and lets the tools pop out one by one. */
+   teeth open on the lining and lets the tools pop out one by one.
+   It's a thing on the desk, not part of the CV, so it keeps its own colours
+   and font and doesn't follow the TRIMM note's theme switcher. */
 .tray {
   --zip-ms: 0.6s;
   --pouch: #ff4fa3;
@@ -11,6 +13,9 @@
   --gold: #f2b705;
   --gold-light: #ffe27a;
   --gold-deep: #b98a00;
+  --stamp-ink: #d8283f;
+  color-scheme: light;
+  font-family: var(--font-mono);
   position: fixed;
   z-index: 31;
   inset-inline-start: var(--space-tray);
@@ -134,7 +139,7 @@
   border-radius: 0.6rem;
 }
 .tray__zip:focus-visible {
-  outline: 2px solid var(--marker);
+  outline: 2px solid var(--pouch-deep);
   outline-offset: 3px;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -227,7 +232,7 @@
   translate: 4px 0;
 }
 .tray__tools button:focus-visible {
-  outline: 2px solid var(--marker);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 .tray__tools svg {
