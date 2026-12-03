@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { planScrub } from './scrub-path'
+import { aim, planScrub } from './scrub-path'
 
 const box = { left: 100, top: 100, right: 900, bottom: 700 }
 const away = { x: 1400, y: 1200 }
-const plan = planScrub(box, away, 12)
+const shoulder = { x: 1600, y: 1800 }
+const plan = planScrub(box, away, shoulder, 12)
 
 const posesWhileScrubbing = () => {
   const poses = []
@@ -31,6 +32,16 @@ describe('planScrub', () => {
     const poses = posesWhileScrubbing()
     const steps = poses.slice(1).map((p, i) => Math.hypot(p.x - poses[i].x, p.y - poses[i].y))
     expect(Math.max(...steps)).toBeLessThan(12)
+  })
+
+  it('keeps the arm pointing back at the shoulder, give or take a wrist rock', () => {
+    for (let t = 0; t <= plan.duration; t += 50) {
+      const p = plan.poseAt(t)
+      expect(Math.abs(p.tilt - aim(p, shoulder))).toBeLessThanOrEqual(3)
+    }
+    // straight down when the shoulder is straight below, leaning left when it's to the right
+    expect(aim({ x: 0, y: 0 }, { x: 0, y: 10 })).toBeCloseTo(0)
+    expect(aim({ x: 0, y: 0 }, { x: 10, y: 10 })).toBeCloseTo(-45)
   })
 
   it('knows when the sponge first gets to a point', () => {

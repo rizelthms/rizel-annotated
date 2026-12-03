@@ -93,7 +93,9 @@ async function scrubAway(stamps: HTMLElement[], scrub: Scrub | null) {
   const radius = (size * SPONGE.radius) / VIEW.width
   const plan = planScrub(
     { left: area.left + size * 0.22, right: area.right - size * 0.22, top: area.top + size * 0.16, bottom: area.bottom - size * 0.16 },
-    { x: innerWidth + size * 0.4, y: innerHeight + size },
+    { x: innerWidth + size * 0.4, y: innerHeight + size * 0.7 },
+    // someone sitting just past the bottom right corner, reaching over the page
+    { x: innerWidth + size * 1.2, y: innerHeight + size * 2.6 },
     size * 0.05,
   )
   stamps.forEach((el) => smear(el, plan.reach(centre(el), radius * 0.85)))

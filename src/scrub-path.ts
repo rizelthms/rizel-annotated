@@ -10,7 +10,7 @@ export interface Point {
   y: number
 }
 export interface Pose extends Point {
-  /** Degrees the arm is turned. */
+  /** Degrees the arm is turned from pointing straight down. */
   tilt: number
   /** Below 1 while the hand bears down at the bottom of each circle. */
   press: number
@@ -27,15 +27,19 @@ const ROW_MS = 820
 const CIRCLES_PER_ROW = 4.5
 const ENTER_MS = 620
 const EXIT_MS = 560
-const TILT = -28 // the arm reaches in from the bottom right
+const WOBBLE = 3 // degrees the wrist rocks with each circle
 const FRAME_MS = 1000 / 60
+
+/** How far to turn an arm drawn pointing down so it runs from `p` back to the shoulder. */
+export const aim = (p: Point, shoulder: Point) =>
+  (Math.atan2(-(shoulder.x - p.x), shoulder.y - p.y) * 180) / Math.PI
 
 const easeOut = (k: number) => 1 - (1 - k) ** 3
 const easeIn = (k: number) => k ** 3
 const blend = (a: Pose, b: Pose, k: number): Pose => ({
   x: a.x + (b.x - a.x) * k,
   y: a.y + (b.y - a.y) * k,
-  tilt: a.tilt + (b.tilt - a.tilt) * k,
+  tilt: 0,
   press: a.press + (b.press - a.press) * k,
 })
 
@@ -54,10 +58,11 @@ export interface Scrub {
 }
 
 /**
- * Plans a wipe over `box`, reaching in from and back out to `away`.
- * `circle` is the radius of the little circles the hand makes as it goes.
+ * Plans a wipe over `box`, reaching in from and back out to `away`. The arm
+ * always runs back to `shoulder`, somewhere off screen, the way a real one
+ * pivots. `circle` is the radius of the little circles the hand makes as it goes.
  */
-export function planScrub(box: Box, away: Point, circle: number): Scrub {
+export function planScrub(box: Box, away: Point, shoulder: Point, circle: number): Scrub {
   const from = ENTER_MS
   const to = from + ROWS * ROW_MS
   const duration = to + EXIT_MS
@@ -73,20 +78,24 @@ export function planScrub(box: Box, away: Point, circle: number): Scrub {
       x: box.left + width * (0.5 - 0.5 * Math.cos(sweep)) + circle * Math.cos(spin),
       // Drops to the next row around the turns and stays level in between.
       y: box.top + row * (u + Math.sin(2 * sweep) / (2 * Math.PI)) + circle * 0.6 * Math.sin(spin),
-      // The wrist trails the stroke and rocks a little with each circle.
-      tilt: TILT - 8 * Math.sin(sweep) + 3 * Math.sin(spin),
+      tilt: WOBBLE * Math.sin(spin),
       press: 1 - 0.02 * (1 + Math.sin(spin)),
     }
   }
 
-  const rest: Pose = { ...away, tilt: TILT + 12, press: 1 }
+  const rest: Pose = { ...away, tilt: 0, press: 1 }
   const first = along(0)
   const last = along(ROWS)
 
-  const poseAt = (ms: number): Pose => {
+  /** Where the sponge is, with the arm still to be pointed at the shoulder. */
+  const place = (ms: number): Pose => {
     if (ms <= from) return blend(rest, first, easeOut(Math.max(0, ms) / ENTER_MS))
     if (ms >= to) return blend(last, rest, easeIn(Math.min(1, (ms - to) / EXIT_MS)))
     return along(((ms - from) / (to - from)) * ROWS)
+  }
+  const poseAt = (ms: number): Pose => {
+    const p = place(ms)
+    return { ...p, tilt: aim(p, shoulder) + p.tilt }
   }
 
   const times = Array.from({ length: Math.ceil(duration / FRAME_MS) + 1 }, (_, i) => Math.min(duration, i * FRAME_MS))
