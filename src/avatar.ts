@@ -2,6 +2,10 @@
  * A cartoon me, fashion-doll style: big hair, big lashes, glossy lips.
  * The `av-*` classes are hooks for the blink, wink, hair sway and sparkle
  * animations in intro.css.
+ *
+ * It's a stack of drawings rather than one: the parts that move all the time
+ * (the hair, the sparkle, the waving arm) each get a box of their own, which
+ * the GPU can move without the browser redrawing the face every frame.
  */
 const SKIN = '#c88a62'
 const HAIR = '#2a1712'
@@ -9,12 +13,20 @@ const HAIR = '#2a1712'
 /** The four-point sparkle the avatar wears, centred on 0,0 and 12 across. */
 export const SPARK = 'M0-6l1.5 4.5L6 0l-4.5 1.5L0 6l-1.5-4.5L-6 0l4.5-1.5Z'
 
-export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
-  <circle cx="50" cy="50" r="50" fill="#ffd3e8"/>
-  <g class="av-hair">
-    <path fill="${HAIR}" d="M22 52C18 28 32 12 50 12s34 16 30 42c2 16 6 30 12 42H8c6-12 12-26 14-44Z"/>
-    <path fill="none" stroke="#5c3526" stroke-width="1.4" stroke-linecap="round" d="M24 60c-1 10-4 20-8 28M77 60c1 10 4 20 8 28"/>
-  </g>
+const layer = (body: string, moving?: string) =>
+  moving
+    ? `<span class="${moving}"><svg viewBox="0 0 100 100">${body}</svg></span>`
+    : `<svg viewBox="0 0 100 100">${body}</svg>`
+
+const BACKDROP = layer('<circle cx="50" cy="50" r="50" fill="#ffd3e8"/>')
+
+const HAIR_BACK = layer(
+  `<path fill="${HAIR}" d="M22 52C18 28 32 12 50 12s34 16 30 42c2 16 6 30 12 42H8c6-12 12-26 14-44Z"/>
+  <path fill="none" stroke="#5c3526" stroke-width="1.4" stroke-linecap="round" d="M24 60c-1 10-4 20-8 28M77 60c1 10 4 20 8 28"/>`,
+  'av-hair',
+)
+
+const FACE = layer(`
   <path fill="#ff4fa3" d="M16 100c2-16 16-22 34-22s32 6 34 22Z"/>
   <path fill="#b5774f" d="M43 66h14l1 14c-5 3-11 3-16 0Z"/>
   <path fill="${SKIN}" d="M30 44c0-16 9-24 20-24s20 8 20 24c0 14-8 26-20 28-12-2-20-14-20-28Z"/>
@@ -41,19 +53,36 @@ export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
   <path fill="${HAIR}" d="M29 44c-1-18 11-28 25-26 12 1 19 12 17 24-5-10-13-16-25-15-6 4-12 10-17 17Z"/>
   <path fill="none" stroke="#6b3d2b" stroke-width="1.6" stroke-linecap="round" opacity=".8" d="M52 21c8 1 14 6 16 13"/>
   <circle cx="31" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
-  <circle cx="69" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
-  <g transform="translate(81 23)"><path class="av-spark" fill="#fff" d="${SPARK}"/></g>
-</svg>`
+  <circle cx="69" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>`)
+
+const SPARKLE = layer(`<path transform="translate(81 23)" fill="#fff" d="${SPARK}"/>`, 'av-spark')
+
+export const AVATAR = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${SPARKLE}</span>`
 
 /** The same me, waving goodbye from the stamp on the back of the postcard. */
-const ARM = `<g class="av-wave">
-    <path fill="none" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round" d="M70 102l9-18"/>
+const ARM = layer(
+  `<path fill="none" stroke="#ff4fa3" stroke-width="10" stroke-linecap="round" d="M70 102l9-18"/>
     <path fill="none" stroke="${SKIN}" stroke-width="6.5" stroke-linecap="round" d="M79 84l6-20"/>
     <g fill="none" stroke="${SKIN}" stroke-width="3" stroke-linecap="round">
       <path d="M82.5 57l-1.5-7"/><path d="M85.5 55.5v-7.5"/><path d="M88.5 56l1.2-7"/><path d="M91 58.5l2.6-5.5"/><path d="M82 62l-4-3.5"/>
     </g>
     <ellipse cx="87" cy="60" rx="5.6" ry="6" fill="${SKIN}"/>
-    <path fill="none" stroke="#9b5f3f" stroke-width=".8" stroke-linecap="round" opacity=".6" d="M84 60.5c1.5 1.2 4.5 1.2 6 0"/>
-  </g>`
+    <path fill="none" stroke="#9b5f3f" stroke-width=".8" stroke-linecap="round" opacity=".6" d="M84 60.5c1.5 1.2 4.5 1.2 6 0"/>`,
+  'av-wave',
+)
 
-export const AVATAR_WAVE = AVATAR.replace('</svg>', `${ARM}\n</svg>`)
+export const AVATAR_WAVE = `<span class="av">${BACKDROP}${HAIR_BACK}${FACE}${SPARKLE}${ARM}</span>`
+
+/**
+ * Every avatar on screen blinks now and then. A looping CSS blink would keep
+ * the browser redrawing the face every frame in between, so this starts a
+ * short one each time instead.
+ */
+export function blinkNowAndThen() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  setInterval(() => {
+    for (const lid of document.querySelectorAll<SVGElement>('.av-lid')) {
+      if (!lid.closest('.is-asleep')) lid.animate([{ scale: '1 0' }, { scale: '1 1', offset: 0.4 }, { scale: '1 0' }], { duration: 370 })
+    }
+  }, 4600)
+}

@@ -30,6 +30,10 @@
   display: none;
   transition: scale 0.18s var(--ease-out);
 }
+.cursor__icon svg {
+  display: block;
+  width: 100%;
+}
 .cursor__icon--sparkle {
   display: block;
   width: 22px;

@@ -179,16 +179,25 @@
   box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.5);
 }
 .tag i {
+  position: relative;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
   background: #33d17a;
-  box-shadow: 0 0 0 3px rgb(51 209 122 / 0.25);
+}
+/* a ring that swells and fades, moved by scale and opacity so the GPU does it */
+.tag i::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgb(51 209 122 / 0.25);
   animation: pulse 2s infinite;
 }
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 6px rgb(51 209 122 / 0);
+    scale: 1.4;
+    opacity: 0;
   }
 }
 
@@ -268,12 +277,23 @@
   border: 0;
   background: none;
   pointer-events: auto;
-  filter: drop-shadow(0 14px 12px rgb(40 30 20 / 0.28));
+  display: grid;
 }
 .prop svg {
   display: block;
   width: 100%;
   height: auto;
+}
+/* A prop is its drawing plus, for some, moving bits stacked on top (the
+   bomb's LED, the karak's steam) as boxes of their own the GPU can animate.
+   The shadow goes on the drawing alone: around the moving bits it would have
+   to be redrawn every frame. */
+.prop > * {
+  grid-area: 1 / 1;
+  position: relative;
+}
+.prop > svg {
+  filter: drop-shadow(0 14px 12px rgb(40 30 20 / 0.28));
 }
 .prop[data-side='left'] {
   right: calc(50% + 25rem - 1.5rem);
@@ -281,7 +301,7 @@
 .prop[data-side='right'] {
   left: calc(50% + 25rem - 1.5rem);
 }
-.prop:hover {
+.prop:hover > svg {
   filter: drop-shadow(0 18px 14px rgb(40 30 20 / 0.32)) drop-shadow(0 0 0 var(--marker));
 }
 .prop--marker {
@@ -382,7 +402,6 @@
   place-items: center;
   width: var(--size-postcard-stamp);
   background: #fffdf8;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
   /* Perforated edge: holes centred on the border, solid inside. */
   padding: 4px;
   -webkit-mask:
@@ -397,10 +416,17 @@
   display: block;
   width: 100%;
 }
-/* The windmill's sails turn, slowly. */
+/* The front stamp is three drawings stacked up, so the sails are a box of
+   their own the GPU can turn without redrawing the card. Positioned, so they
+   stay between the windmill and its hub. */
+.postcard__front .postcard__stamp > * {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+}
+/* The windmill's sails turn slowly, around the hub at 19, 17 of 40 by 50. */
 .pc-sails {
-  transform-box: view-box;
-  transform-origin: 19px 17px;
+  transform-origin: 47.5% 34%;
   animation: pc-spin 9s linear infinite;
 }
 @keyframes pc-spin {
@@ -421,8 +447,7 @@
   display: block;
   background: #ffd3e8;
 }
-.pc-portrait svg {
-  display: block;
+.pc-portrait .av {
   width: 100%;
 }
 .pc-caption {
@@ -688,27 +713,33 @@
   width: 4.6rem;
 }
 /* steam curls up and fades, each wisp a beat behind the last */
-.steam path {
+.steam {
   animation: steam 3.2s ease-in-out infinite;
   opacity: 0;
 }
-.steam path:nth-child(2) {
+.steam path {
+  fill: none;
+  stroke: #b9ad98;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.steam--2 {
   animation-delay: 1s;
 }
-.steam path:nth-child(3) {
+.steam--3 {
   animation-delay: 2s;
 }
 @keyframes steam {
   0% {
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 6%; /* 8 of the drawing's 130 */
   }
   40% {
     opacity: 0.8;
   }
   100% {
     opacity: 0;
-    translate: 0 -10px;
+    translate: 0 -7.7%;
   }
 }
 

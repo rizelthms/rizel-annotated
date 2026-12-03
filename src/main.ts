@@ -31,10 +31,11 @@ import { setupShortcuts } from './shortcuts'
 import { setupClock } from './clock'
 import { setupGreeting } from './greet'
 import { setupCursor } from './cursor'
-import { AVATAR } from './avatar'
+import { AVATAR, blinkNowAndThen } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
 import { setupSounds, thump } from './sounds'
+import { sleepOffscreen } from './offscreen'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -218,6 +219,8 @@ cvAvatar.querySelector('[data-avatar]')!.innerHTML = AVATAR
 cvAvatar.addEventListener('click', () => openStory('roots'))
 
 setupCursor()
+sleepOffscreen()
+blinkNowAndThen()
 playIntro()
 setupSounds()
 

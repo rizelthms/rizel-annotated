@@ -231,43 +231,47 @@
   clip-path: polygon(0 0, 52% 0, 44% 30%, 56% 52%, 46% 76%, 52% 100%, 0 100%);
 }
 /* The avatar sits inside a wax ring. */
-.envelope__seal svg {
+.envelope__seal .av {
   width: 84%;
   border-radius: 50%;
+  overflow: hidden;
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
 }
+/* The avatar's layers (see avatar.ts), stacked on one square. */
+.av {
+  display: grid;
+}
+/* positioned, so the moving layers stay in drawing order instead of rising
+   above the still ones */
+.av > * {
+  grid-area: 1 / 1;
+  position: relative;
+}
+.av svg {
+  display: block;
+  width: 100%;
+}
+/* the top of the hair, at 50, 12 in the drawing */
 .av-hair {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
+  transform-origin: 50% 12%;
   animation: av-sway 3.2s ease-in-out infinite;
 }
+/* blinks are started now and then by avatar.ts */
 .av-lid {
   transform-box: fill-box;
   transform-origin: 50% 0;
   scale: 1 0;
-  animation: av-blink 4.6s infinite;
 }
 .envelope:hover .av-lid--r {
   animation: av-wink 0.9s ease-in-out;
 }
 .av-spark {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 81% 23%;
   animation: av-twinkle 2.4s ease-in-out infinite;
 }
 @keyframes av-sway {
   50% {
     rotate: 1.6deg;
-  }
-}
-@keyframes av-blink {
-  0%,
-  92%,
-  100% {
-    scale: 1 0;
-  }
-  95% {
-    scale: 1 1;
   }
 }
 @keyframes av-wink {
@@ -299,8 +303,7 @@
 }
 /* Hello from the envelope, goodbye from the postcard. */
 .av-wave {
-  transform-box: view-box;
-  transform-origin: 74px 96px;
+  transform-origin: 74% 96%;
   animation: av-wave 2.8s ease-in-out infinite;
 }
 @keyframes av-wave {

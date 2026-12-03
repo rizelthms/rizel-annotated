@@ -164,18 +164,32 @@ body:not([data-tool='hand']) .mark {
   border: 0;
   background: none;
   cursor: pointer;
+  display: grid;
   rotate: var(--rest);
-  filter: drop-shadow(0 10px 12px rgb(40 30 20 / 0.35));
   transition: rotate 0.3s var(--ease-out), translate 0.3s var(--ease-out);
 }
 .deck:hover {
   rotate: -1deg;
   translate: 0 -2px;
 }
+/* The base, the record and the arm are three drawings stacked up, so the
+   record is a box of its own the GPU can spin without redrawing the page.
+   (It spins a span, not the svg: Chromium only does that for HTML boxes.) */
+.deck > svg,
+.deck__record {
+  grid-area: 1 / 1;
+  /* positioned, so the spinning record stays under the arm */
+  position: relative;
+}
 .deck svg {
   display: block;
   width: 100%;
   overflow: visible;
+}
+/* The shadow goes on the base alone: a shadow around the spinning record
+   would have to be redrawn every frame. */
+.deck > svg:first-child {
+  filter: drop-shadow(0 10px 12px rgb(40 30 20 / 0.35));
 }
 .deck__base {
   fill: #c98f5c;
@@ -224,7 +238,8 @@ body:not([data-tool='hand']) .mark {
 
 /* Playing: the record turns and the needle sits in the groove. */
 .deck__record {
-  transform-origin: 25px 25.5px;
+  /* the spindle at 25, 25.5 in the 64 by 48 drawing */
+  transform-origin: 39.0625% 53.125%;
   animation: deck-spin 1.8s linear infinite;
 }
 @keyframes deck-spin {
@@ -297,7 +312,7 @@ body:not([data-tool='hand']) .mark {
   }
 }
 
-[data-theme='pixels'] .deck {
+[data-theme='pixels'] .deck > svg:first-child {
   filter: drop-shadow(0 0 1px #3a3654) drop-shadow(0 10px 12px rgb(0 0 0 / 0.5));
 }
 [data-theme='pixels'] .deck__top {
