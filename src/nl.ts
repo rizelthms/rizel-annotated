@@ -44,7 +44,7 @@ export const NL: Record<string, string> = {
   'my CV is just below ↓': 'mijn cv staat hieronder ↓',
   'This is my CV.': 'Dit is mijn cv.',
   'Lines with a small pink number have a story.': 'Regels met een klein roze nummer hebben een verhaal.',
-  'Drag the highlighter over one to read it →': 'Haal de markeerstift erover om het te lezen →',
+  'Swipe across one to read it →': 'Veeg erover om het te lezen →',
 
   // desk props
   'my highlighter': 'mijn markeerstift',
