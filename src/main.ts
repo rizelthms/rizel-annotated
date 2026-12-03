@@ -37,6 +37,7 @@ import { setupKarak } from './karak'
 import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
 import { setupToast } from './toast'
+import { setupSong } from './song'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -168,7 +169,10 @@ greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */
 
-const taps: Record<string, () => void> = { refill: setupKarak((text) => toast(text, { doodle: 'karak' })) }
+const taps: Record<string, () => void> = {
+  refill: setupKarak((text) => toast(text, { doodle: 'karak' })),
+  song: setupSong(),
+}
 
 const fine = matchMedia('(pointer: fine)').matches
 const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], .prop[data-prop-at]')]
