@@ -1,9 +1,16 @@
 /* ---------- the pencil case ---------- */
 
-/* A zipped pouch. Unzipping it slides the pull along the zip, splits the
-   teeth open on a pink lining and lets the tools pop out one by one. */
+/* A zipped pouch in the avatar's pink knit, with a gold zip and a sparkle
+   charm on the pull. Unzipping it slides the pull along the zip, splits the
+   teeth open on the lining and lets the tools pop out one by one. */
 .tray {
   --zip-ms: 0.6s;
+  --pouch: #ff4fa3;
+  --pouch-deep: #d42f6e;
+  --lining: #ffd3e8;
+  --gold: #f2b705;
+  --gold-light: #ffe27a;
+  --gold-deep: #b98a00;
   position: fixed;
   z-index: 31;
   inset-inline-start: var(--space-tray);
@@ -14,13 +21,26 @@
   min-inline-size: 3.5rem;
   padding: 0.9rem 0.45rem;
   border-radius: 1.4rem;
+  /* a soft weave, light from the top left like the avatar */
   background:
-    repeating-linear-gradient(0deg, transparent 0 3px, oklch(1 0 none / 0.04) 3px 4px),
-    #24212b;
+    radial-gradient(120% 60% at 25% 0%, oklch(1 0 none / 0.22), transparent 60%),
+    repeating-linear-gradient(45deg, transparent 0 3px, oklch(1 0 none / 0.07) 3px 4px),
+    repeating-linear-gradient(-45deg, transparent 0 3px, oklch(0.4 0.15 0 / 0.08) 3px 4px),
+    var(--pouch);
   box-shadow:
-    0 18px 30px -14px oklch(0 0 none / 0.55),
-    inset 0 1px 0 oklch(1 0 none / 0.08);
-  color: #f4f1ea;
+    0 18px 30px -14px oklch(0.35 0.12 0 / 0.55),
+    inset 0 -6px 0 oklch(0.45 0.18 0 / 0.25),
+    inset 0 2px 0 oklch(1 0 none / 0.3);
+  color: #fff;
+}
+/* the stitched seam just inside the edge */
+.tray::before {
+  content: '';
+  position: absolute;
+  inset: 0.3rem;
+  border: 1.5px dashed oklch(1 0 none / 0.55);
+  border-radius: calc(1.4rem - 0.3rem);
+  pointer-events: none;
 }
 .tray__label {
   margin: 0;
@@ -29,7 +49,7 @@
   font: 600 0.62rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #a7a1b3;
+  color: var(--lining);
 }
 
 /* the zip down the side, the opened part of it, and the pull */
@@ -43,15 +63,15 @@
   inset-block-end: 0.9rem;
   inset-inline-end: -0.25rem;
   inline-size: 0.35rem;
-  background: repeating-linear-gradient(#c9c2b4 0 2px, #8a8478 2px 4px);
+  background: repeating-linear-gradient(var(--gold-light) 0 2px, var(--gold-deep) 2px 4px);
 }
 .tray__slit {
   inset-inline-end: -0.34rem;
   inline-size: 0.55rem;
   block-size: 0;
   background:
-    linear-gradient(90deg, #8a8478 0 2px, transparent 2px calc(100% - 2px), #8a8478 calc(100% - 2px)),
-    linear-gradient(90deg, #c23b7d, #ff7dbd 50%, #c23b7d);
+    linear-gradient(90deg, var(--gold) 0 2px, transparent 2px calc(100% - 2px), var(--gold) calc(100% - 2px)),
+    linear-gradient(90deg, #f7a8cf, var(--lining) 50%, #f7a8cf);
   transition: block-size var(--zip-ms) var(--ease-out);
 }
 .tray__pull {
@@ -61,11 +81,25 @@
   inline-size: 1.15rem;
   block-size: 1.75rem;
   border-radius: 0.35rem 0.35rem 0.6rem 0.6rem;
-  background: linear-gradient(90deg, #a9a39a, #f4f1ea 45%, #bdb6ab);
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-light) 40%, var(--gold) 70%, var(--gold-deep));
   box-shadow:
-    0 3px 6px oklch(0 0 none / 0.35),
-    inset 0 0 0 1px oklch(0 0 none / 0.2);
+    0 3px 6px oklch(0.35 0.12 0 / 0.4),
+    inset 0 0 0 1px oklch(0.45 0.1 80 / 0.4);
   transition: inset-block-start var(--zip-ms) var(--ease-out);
+}
+/* the avatar's white sparkle, hanging off the pull as a charm */
+.tray__pull::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(100% - 0.2rem);
+  inset-inline-start: 50%;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  margin-inline-start: -0.475rem;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transform-origin: 50% -0.3rem;
+  filter: drop-shadow(0 1px 0 var(--pouch-deep));
 }
 /* the hole in the pull */
 .tray__pull::after {
@@ -74,7 +108,7 @@
   inset: auto 0.3rem 0.3rem;
   block-size: 0.5rem;
   border-radius: 99px;
-  background: #24212b;
+  background: var(--pouch-deep);
 }
 .tray[data-open='true'] .tray__slit {
   block-size: calc(100% - 2.6rem);
@@ -107,6 +141,9 @@
   .tray[data-open='false']:hover .tray__pull {
     animation: tug 0.5s var(--ease-out);
   }
+  .tray:hover .tray__pull::before {
+    animation: swing 0.9s var(--ease-out);
+  }
 }
 .tray__zip:active ~ .tray__pull {
   scale: 0.92;
@@ -114,6 +151,17 @@
 @keyframes tug {
   40% {
     translate: 0 4px;
+  }
+}
+@keyframes swing {
+  25% {
+    rotate: 18deg;
+  }
+  55% {
+    rotate: -10deg;
+  }
+  80% {
+    rotate: 4deg;
   }
 }
 
@@ -147,7 +195,7 @@
   border: 0;
   border-radius: 0.9rem;
   background: transparent;
-  color: #f4f1ea;
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   scale: 0.3;
@@ -165,7 +213,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .tray__tools button:hover {
-    background: oklch(1 0 none / 0.08);
+    background: oklch(1 0 none / 0.18);
     translate: 2px 0;
   }
 }
@@ -173,8 +221,9 @@
   scale: 0.9;
 }
 .tray__tools button[aria-pressed='true'] {
-  background: #f4f1ea;
-  color: #24212b;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--pouch-deep);
+  color: var(--pouch-deep);
   translate: 4px 0;
 }
 .tray__tools button:focus-visible {
@@ -194,9 +243,9 @@
   block-size: 1.15rem;
   padding-inline: 0.2rem;
   border-radius: 99px;
-  background: var(--marker);
-  box-shadow: 0 0 0 2px #24212b;
-  color: #fff;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--pouch);
+  color: #3a2a00;
   font: 700 0.6rem/1.15rem var(--font-mono);
   text-align: center;
 }
@@ -211,6 +260,9 @@
     align-items: center;
     min-inline-size: 0;
     padding: 0.55rem 0.9rem;
+    border-radius: 99px;
+  }
+  .tray::before {
     border-radius: 99px;
   }
   .tray__label {
@@ -229,15 +281,15 @@
   .tray__teeth {
     inset-inline-end: 1.2rem;
     inline-size: auto;
-    background: repeating-linear-gradient(90deg, #c9c2b4 0 2px, #8a8478 2px 4px);
+    background: repeating-linear-gradient(90deg, var(--gold-light) 0 2px, var(--gold-deep) 2px 4px);
   }
   .tray__slit {
     inset-block-start: -0.3rem;
     inline-size: 0;
     block-size: 0.55rem;
     background:
-      linear-gradient(#8a8478 0 2px, transparent 2px calc(100% - 2px), #8a8478 calc(100% - 2px)),
-      linear-gradient(#c23b7d, #ff7dbd 50%, #c23b7d);
+      linear-gradient(var(--gold) 0 2px, transparent 2px calc(100% - 2px), var(--gold) calc(100% - 2px)),
+      linear-gradient(#f7a8cf, var(--lining) 50%, #f7a8cf);
     transition: inline-size var(--zip-ms) var(--ease-out);
   }
   .tray__pull {
@@ -246,7 +298,7 @@
     inline-size: 1.75rem;
     block-size: 1.15rem;
     border-radius: 0.35rem 0.6rem 0.6rem 0.35rem;
-    background: linear-gradient(#bdb6ab, #f4f1ea 45%, #a9a39a);
+    background: linear-gradient(var(--gold-deep), var(--gold-light) 40%, var(--gold) 70%, var(--gold-deep));
     transition: inset-inline-start var(--zip-ms) var(--ease-out);
   }
   .tray__pull::after {
