@@ -39,13 +39,19 @@ export function setupPen() {
     const pts = stroke.map(([x, y]) => [x * w, y * h] as const)
     let [fx, fy] = pts[0]
     let travelled = 0
+    const hue = (d: number) => `hsl(${n * HUE_STEP + d * HUE_PER_PX} 85% ${l})`
     const piece = (cx: number, cy: number, tx: number, ty: number) => {
-      ctx.strokeStyle = `hsl(${(n * HUE_STEP + travelled * HUE_PER_PX) % 360} 85% ${l})`
+      const len = Math.hypot(tx - fx, ty - fy)
+      // Blend across the piece so even one long, fast segment fades through colours.
+      const paint = ctx.createLinearGradient(fx, fy, tx, ty)
+      paint.addColorStop(0, hue(travelled))
+      paint.addColorStop(1, hue(travelled + len))
+      ctx.strokeStyle = paint
       ctx.beginPath()
       ctx.moveTo(fx, fy)
       ctx.quadraticCurveTo(cx, cy, tx, ty)
       ctx.stroke()
-      travelled += Math.hypot(tx - fx, ty - fy)
+      travelled += len
       fx = tx
       fy = ty
     }
