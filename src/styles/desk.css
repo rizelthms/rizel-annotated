@@ -74,7 +74,7 @@
 .scrap--ruled p {
   margin: 0;
   white-space: nowrap;
-  font: 500 clamp(1.9rem, 6vw, 3.6rem) / 1 var(--font-hand);
+  font: 500 var(--text-hello) / 1 var(--font-hand);
   color: #2b2a8c;
 }
 .scrap--ruled b {
@@ -95,7 +95,7 @@
   --rest: 1.2deg;
   grid-column: 2 / span 9;
   grid-row: 2;
-  padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.25rem, 4vw, 2.8rem);
+  padding: var(--space-scrap-block) var(--space-scrap-inline);
   background:
     linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
     linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 1.4rem 1.4rem,
@@ -104,7 +104,7 @@
 }
 .scrap--grid h2 {
   margin: 0;
-  font: 800 clamp(2.3rem, 6.4vw, 5rem) / 0.95 var(--font-display);
+  font: 800 var(--text-headline) / 0.95 var(--font-display);
   text-wrap: balance;
   letter-spacing: -0.04em;
 }
@@ -121,7 +121,7 @@
 .hero__sub {
   max-width: 34rem;
   margin: 1.1rem 0 0;
-  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-size: var(--text-lede);
   color: var(--ink-soft);
 }
 
@@ -139,10 +139,10 @@
 .sticky {
   display: grid;
   place-items: center;
-  width: 8.2rem;
+  width: var(--size-sticky);
   aspect-ratio: 1;
-  padding: 0.9rem;
-  font: 500 1.45rem/1.05 var(--font-hand);
+  padding: var(--space-sticky);
+  font: 500 var(--text-sticky) / 1.05 var(--font-hand);
   color: #2a2418;
   text-align: center;
   box-shadow: 0 14px 18px -12px rgb(40 30 20 / 0.5);
@@ -223,11 +223,6 @@
   .hero__notes {
     margin: 0;
     justify-content: center;
-  }
-  .sticky {
-    width: 6.2rem;
-    font-size: 1.15rem;
-    padding: 0.6rem;
   }
   .tag {
     align-self: center;
@@ -357,7 +352,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  padding: clamp(1rem, 4vw, 2rem);
+  padding: var(--space-postcard);
   border-radius: 6px;
   backface-visibility: hidden;
   box-shadow: 0 30px 50px -30px rgb(40 30 20 / 0.55), 0 2px 6px rgb(40 30 20 / 0.1);
@@ -372,7 +367,7 @@
   color: #fff;
 }
 .postcard__greet {
-  font: 800 clamp(3rem, 11vw, 6rem) / 0.9 var(--font-display);
+  font: 800 var(--text-postcard-greet) / 0.9 var(--font-display);
   letter-spacing: -0.04em;
 }
 .postcard__small {
@@ -385,7 +380,7 @@
   right: 1.2rem;
   display: grid;
   place-items: center;
-  width: clamp(3.2rem, 11vw, 4.6rem);
+  width: var(--size-postcard-stamp);
   background: #fffdf8;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25));
   /* Perforated edge: holes centred on the border, solid inside. */
@@ -417,7 +412,7 @@
 .postcard__stamp--back {
   display: grid;
   gap: 2px;
-  width: clamp(3rem, 10vw, 4.4rem);
+  width: var(--size-postcard-stamp-back);
   top: 0.9rem;
   right: 0.9rem;
   rotate: -4deg;
@@ -434,19 +429,19 @@
   padding: 1px 0 2px;
   background: #e0158a;
   color: #fff;
-  font: 800 clamp(0.45rem, 1.4vw, 0.62rem) / 1 var(--font-mono);
+  font: 800 var(--text-postcard-caption) / 1 var(--font-mono);
   letter-spacing: 0.2em;
   text-align: center;
 }
 .postcard__postmark {
   position: absolute;
-  top: clamp(2.2rem, 7vw, 3.4rem);
-  right: clamp(2.4rem, 8vw, 3.6rem);
+  top: var(--space-postmark-block);
+  right: var(--space-postmark-inline);
   padding: 0.55rem 0.5rem;
   border: 2px solid rgb(43 42 140 / 0.45);
   border-radius: 50%;
   color: rgb(43 42 140 / 0.6);
-  font: 700 clamp(0.42rem, 1.3vw, 0.55rem) / 1 var(--font-mono);
+  font: 700 var(--text-postmark) / 1 var(--font-mono);
   letter-spacing: 0.08em;
   rotate: -14deg;
   pointer-events: none;
@@ -462,7 +457,7 @@
   align-self: center;
   padding-right: 1.2rem;
   border-right: 1px solid #d9d2c4;
-  font: 500 clamp(1.05rem, 2.6vw, 1.45rem) / 1.2 var(--font-hand);
+  font: 500 var(--text-postcard-msg) / 1.2 var(--font-hand);
 }
 .postcard__sig {
   display: block;
@@ -471,10 +466,10 @@
 }
 .postcard__addr {
   display: grid;
-  padding-top: clamp(2.4rem, 9vw, 4.2rem);
+  padding-top: var(--space-postcard-addr);
   align-content: center;
   gap: 0.6rem;
-  font: 500 clamp(0.62rem, 1.6vw, 0.8rem) / 1.2 var(--font-mono);
+  font: 500 var(--text-postcard-addr) / 1.2 var(--font-mono);
 }
 .postcard__addr span {
   padding-bottom: 0.35rem;
@@ -588,7 +583,7 @@
 .postcard__ask {
   margin-bottom: 0.35rem;
   padding-right: 4.5rem;
-  font: 500 clamp(1.3rem, 4vw, 1.9rem) / 1.05 var(--font-hand);
+  font: 500 var(--text-postcard-ask) / 1.05 var(--font-hand);
   opacity: 0.92;
 }
 .clock__home {

@@ -26,6 +26,54 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
 
+  /*
+    Fluid sizes. Each ramp runs from 0 at its narrow width to 1rem at its wide
+    width (plain numbers, in rem), so every size below is its phone value plus
+    a share of the difference, and still follows the reader's font size.
+    The page ramp spans a phone to a laptop; the card ramp tops out on a
+    tablet, where the envelope, postcard and sticky notes are already full size.
+  */
+  --narrow: 22.5;
+  --wide: 75;
+  --card-wide: 45;
+  --fluid: clamp(0rem, (100vw - var(--narrow) * 1rem) / (var(--wide) - var(--narrow)), 1rem);
+  --fluid-card: clamp(0rem, (100vw - var(--narrow) * 1rem) / (var(--card-wide) - var(--narrow)), 1rem);
+
+  --text-hello: calc(1.9rem + 1.7 * var(--fluid));
+  --text-headline: calc(2.3rem + 2.7 * var(--fluid));
+  --text-lede: calc(1rem + 0.15 * var(--fluid));
+  --text-cv-name: calc(2.4rem + 1.8 * var(--fluid));
+  --space-scrap-block: calc(1.5rem + 1.1 * var(--fluid));
+  --space-scrap-inline: calc(1.25rem + 1.55 * var(--fluid));
+  --space-sheet-start: calc(1.75rem + 2.75 * var(--fluid));
+  --space-sheet-inline: calc(1.25rem + 3.5 * var(--fluid));
+  --space-sheet-end: calc(2rem + 2 * var(--fluid));
+  --space-desk-inline: calc(0.75rem + 1.25 * var(--fluid));
+  --space-edge: calc(1rem + 1 * var(--fluid));
+  --space-tray: calc(0.75rem + 0.75 * var(--fluid));
+
+  --size-sticky: calc(6.2rem + 2 * var(--fluid-card));
+  --text-sticky: calc(1.15rem + 0.3 * var(--fluid-card));
+  --space-sticky: calc(0.6rem + 0.3 * var(--fluid-card));
+  --size-avatar: calc(4.2rem + 2.4 * var(--fluid-card));
+  --space-postcard: calc(1rem + 1 * var(--fluid-card));
+  --text-postcard-greet: calc(3rem + 3 * var(--fluid-card));
+  --size-postcard-stamp: calc(3.2rem + 1.4 * var(--fluid-card));
+  --size-postcard-stamp-back: calc(3rem + 1.4 * var(--fluid-card));
+  --text-postcard-caption: calc(0.45rem + 0.17 * var(--fluid-card));
+  --space-postmark-block: calc(2.2rem + 1.2 * var(--fluid-card));
+  --space-postmark-inline: calc(2.4rem + 1.2 * var(--fluid-card));
+  --text-postmark: calc(0.42rem + 0.13 * var(--fluid-card));
+  --text-postcard-msg: calc(1.05rem + 0.4 * var(--fluid-card));
+  --space-postcard-addr: calc(2.4rem + 1.8 * var(--fluid-card));
+  --text-postcard-addr: calc(0.62rem + 0.18 * var(--fluid-card));
+  --text-postcard-ask: calc(1.3rem + 0.6 * var(--fluid-card));
+  --text-envelope-name: calc(1.1rem + 0.3 * var(--fluid-card));
+  --text-envelope-to: calc(1.3rem + 0.7 * var(--fluid-card));
+  --size-envelope-stamp: calc(2rem + 0.7 * var(--fluid-card));
+  --space-envelope-postmark: calc(5.4rem + 2 * var(--fluid-card));
+  --size-envelope-seal: calc(4.4rem + 1.4 * var(--fluid-card));
+
   color-scheme: light;
 }
 

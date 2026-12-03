@@ -87,7 +87,7 @@
   transform-origin: 50% 30%;
 }
 .envelope__letter-name {
-  font: 800 clamp(1.1rem, 4.5vw, 1.4rem) / 1 var(--font-display);
+  font: 800 var(--text-envelope-name) / 1 var(--font-display);
   text-transform: uppercase;
   letter-spacing: -0.02em;
   color: #1d1b22;
@@ -126,7 +126,7 @@
   opacity: 0.75;
 }
 .envelope__to {
-  font: 500 clamp(1.3rem, 5vw, 2rem) / 1 var(--font-hand);
+  font: 500 var(--text-envelope-to) / 1 var(--font-hand);
   color: #2b2a8c;
 }
 .envelope__from {
@@ -141,7 +141,7 @@
   display: flex;
 }
 .envelope__stamp {
-  --s: clamp(2rem, 8vw, 2.7rem);
+  --s: var(--size-envelope-stamp);
   display: grid;
   place-items: center;
   width: var(--s);
@@ -183,7 +183,7 @@
 .envelope__postmark {
   position: absolute;
   top: 52%;
-  right: clamp(5.4rem, 21vw, 7.4rem);
+  right: var(--space-envelope-postmark);
   padding: 0.6rem 0.55rem;
   border: 2px solid rgb(43 42 140 / 0.45);
   border-radius: 50%;
@@ -214,8 +214,8 @@
 .envelope__seal {
   inset: 50% auto auto 50% !important;
   z-index: 3;
-  width: clamp(4.4rem, 16vw, 5.8rem);
-  height: clamp(4.4rem, 16vw, 5.8rem);
+  width: var(--size-envelope-seal);
+  height: var(--size-envelope-seal);
   translate: -50% -50%;
   transition: scale 0.3s var(--ease-out);
 }

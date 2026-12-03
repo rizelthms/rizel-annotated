@@ -12,7 +12,7 @@
 .tray {
   position: fixed;
   z-index: 31;
-  left: clamp(0.75rem, 2vw, 1.5rem);
+  left: var(--space-tray);
   top: 50%;
   translate: 0 -50%;
   display: grid;

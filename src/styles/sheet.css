@@ -69,7 +69,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  padding: 0.9rem var(--space-edge);
   font: 500 0.8rem/1 var(--font-mono);
   color: var(--desk-ink);
   pointer-events: none;
@@ -290,7 +290,7 @@ button {
 .desk {
   position: relative;
   z-index: 1;
-  padding: clamp(4.5rem, 10vh, 7rem) clamp(0.75rem, 3vw, 2rem) 6rem;
+  padding: clamp(4.5rem, 10vh, 7rem) var(--space-desk-inline) 6rem;
 }
 
 .desk-hint {
@@ -309,7 +309,7 @@ button {
   position: relative;
   margin: 0 auto;
   max-width: 50rem;
-  padding: clamp(1.75rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 4.75rem) clamp(2rem, 6vw, 4rem);
+  padding: var(--space-sheet-start) var(--space-sheet-inline) var(--space-sheet-end);
   background: var(--paper);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -358,7 +358,7 @@ button {
   scale: 1.06;
 }
 .cv-avatar__face {
-  width: clamp(4.2rem, 14vw, 6.6rem);
+  width: var(--size-avatar);
   border-radius: 50%;
   overflow: hidden;
   box-shadow:
@@ -378,7 +378,7 @@ button {
 }
 .cv-name {
   margin: 0;
-  font: 800 clamp(2.4rem, 7vw, 4.2rem) / 0.95 var(--font-display);
+  font: 800 var(--text-cv-name) / 0.95 var(--font-display);
   letter-spacing: -0.035em;
   text-transform: uppercase;
 }
