@@ -213,10 +213,14 @@ playIntro()
 const toolHints: Partial<Record<string, () => string>> = {
   stamp: () =>
     tr(
-      'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps.',
-      'Stempel: klik ergens op het cv om te stempelen. Alleen jij ziet je stempels.',
+      'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps. Tap it again to put it down.',
+      'Stempel: klik ergens op het cv om te stempelen. Alleen jij ziet je stempels. Tik nog eens om hem weg te leggen.',
     ),
-  pen: () => tr('Pen: draw on my CV, I don’t mind. Only you can see it.', 'Pen: teken gerust op mijn cv. Alleen jij ziet het.'),
+  pen: () =>
+    tr(
+      'Pen: draw on my CV, I don’t mind. Only you can see it. Tap it again to put it down.',
+      'Pen: teken gerust op mijn cv. Alleen jij ziet het. Tik nog eens om hem weg te leggen.',
+    ),
 }
 const hinted = new Set<string>(JSON.parse(localStorage.getItem('annotated:hints') ?? '[]') as string[])
 onTool((tool) => {
