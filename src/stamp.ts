@@ -17,9 +17,10 @@ export const MAX_STAMPS = 40
 
 /**
  * The rubber stamp: press anywhere on the CV to leave your verdict on it.
- * Up to 40 stamps stay between visits; `onCount` hears each new stamp and each wipe.
+ * Up to 40 stamps stay between visits; `onCount` hears each new stamp and each
+ * wipe, and `onFull` hears the one that fills the CV up.
  */
-export function setupStamp(onCount: (n: number) => void = () => {}) {
+export function setupStamp({ onCount, onFull }: { onCount: (n: number) => void; onFull: () => void }) {
   const sheet = document.querySelector<HTMLElement>('.sheet')!
   const layer = document.createElement('div')
   layer.className = 'stamp-layer'
@@ -50,11 +51,13 @@ export function setupStamp(onCount: (n: number) => void = () => {}) {
       tilt: Math.round(Math.random() * 28 - 14),
       word: Math.random() < DIVA_ODDS ? DIVA : WORDS[next++ % WORDS.length],
     }
+    const before = stamps.length
     stamps = [...stamps, stamp].slice(-MAX_STAMPS)
     if (layer.children.length >= MAX_STAMPS) layer.firstElementChild?.remove()
     draw(stamp, true)
     save(stamps)
     onCount(stamps.length)
+    if (before === MAX_STAMPS - 1) onFull()
   })
 
   return {

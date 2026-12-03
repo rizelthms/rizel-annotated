@@ -109,18 +109,20 @@ export function setupPen() {
     get isEmpty() {
       return strokes.length === 0
     },
-    /** Rubs the ink out under a point on screen; the strokes go for good on clear(). */
+    /** Drops the strokes but leaves the ink showing, for the sponge to rub out. */
+    forget() {
+      strokes = []
+      save(strokes)
+    },
+    /** Rubs the ink out around a point on the sheet. */
     scrub(x: number, y: number, radius: number) {
-      const r = sheet.getBoundingClientRect()
-      const cx = x - r.left
-      const cy = y - r.top
-      const soft = ctx.createRadialGradient(cx, cy, radius * 0.4, cx, cy, radius)
+      const soft = ctx.createRadialGradient(x, y, radius * 0.4, x, y, radius)
       soft.addColorStop(0, '#000')
       soft.addColorStop(1, 'transparent')
       ctx.save()
       ctx.globalCompositeOperation = 'destination-out'
       ctx.fillStyle = soft
-      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2)
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2)
       ctx.restore()
     },
     clear() {

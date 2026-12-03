@@ -7,7 +7,9 @@ import './styles/sheet.css'
 import './styles/note.css'
 import './styles/demos.css'
 import './styles/desk.css'
+import './styles/tray.css'
 import './styles/tools.css'
+import './styles/wipe.css'
 import './styles/intro.css'
 import './styles/cursor.css'
 import './styles/print.css'
@@ -21,7 +23,7 @@ import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
 import { MAX_STAMPS, setupStamp } from './stamp'
-import { wipeClean } from './wipe'
+import { setupWiper } from './wipe'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
 import { onTool } from './tools'
@@ -193,43 +195,20 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 
 /* ---------- the pencil case ---------- */
 
-let stampCount = 0
-const stamps = setupStamp((n) => {
-  tray.setStampCount(n)
-  if (n === MAX_STAMPS && stampCount < MAX_STAMPS)
+const stamps = setupStamp({
+  onCount: (n) => tray.setStampCount(n),
+  onFull: () =>
     toast(
       tr(
         `That’s ${MAX_STAMPS} stamps! New ones push out the oldest. The sponge in the pencil case wipes them all off.`,
         `Dat zijn er ${MAX_STAMPS}! Nieuwe stempels duwen de oudste eruit. De spons in het etui poetst ze allemaal weg.`,
       ),
       5000,
-    )
-  stampCount = n
+    ),
 })
 const pen = setupPen()
-
-let wiping = false
-const tray = setupTray({
-  onWipe: () => {
-    if (wiping) return
-    const marks = stamps.elements()
-    if (!marks.length && pen.isEmpty)
-      return toast(tr('Nothing to wipe yet. Stamp or doodle on my CV first!', 'Nog niks om weg te poetsen. Stempel of krabbel eerst op mijn cv!'))
-    wiping = true
-    wipeClean({
-      stamps: marks,
-      scrub: pen.scrub,
-      done: () => {
-        stamps.clear()
-        pen.clear()
-        wiping = false
-        toast(tr('Squeaky clean!', 'Brandschoon!'))
-      },
-    })
-  },
-})
-stampCount = stamps.count
-tray.setStampCount(stampCount)
+const tray = setupTray({ onWipe: setupWiper({ stamps, pen, say: toast }) })
+tray.setStampCount(stamps.count)
 
 /* ---------- the avatar on the CV: a short introduction ---------- */
 
