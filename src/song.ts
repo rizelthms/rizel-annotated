@@ -5,9 +5,11 @@
  *
  * To change the song, edit SONG below: paste the link from Spotify
  * (Share → Copy song link), the title, the artist, the month and a line about
- * why. Nothing loads from Spotify until a visitor taps the sleeve.
+ * why. Nothing loads from Spotify until a visitor taps the sleeve. Lifting the
+ * needle on the record player in the corner stops the song and puts it away.
  */
 import { getLang, onLang, tr } from './i18n'
+import { onMute } from './sounds'
 
 export const SONG = {
   month: '2026-12',
@@ -115,9 +117,21 @@ export function setupSong(): () => void {
     song.classList.toggle('is-open', open)
     sleeve.setAttribute('aria-expanded', String(open))
     if (open) load()
-    else controller?.pause()
+    else stop()
     label()
   }
+
+  const stop = () => {
+    song.classList.remove('is-playing')
+    if (controller) return controller.pause()
+    // the plain player can't be told to pause; reloading it stops the sound
+    const frame = song.querySelector<HTMLIFrameElement>('.song__frame')
+    if (frame) frame.src = frame.src
+  }
+
+  onMute((muted) => {
+    if (muted && song.classList.contains('is-open')) toggle()
+  })
 
   sleeve.addEventListener('keydown', (e) => {
     if ((e.key !== 'Enter' && e.key !== ' ')) return

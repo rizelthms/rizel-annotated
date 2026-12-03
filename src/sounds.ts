@@ -1,10 +1,13 @@
 /**
  * Real recorded clicks for the things on the desk, from Josh Comeau's
  * button-sounds. Each press plays a random take, so no two clicks sound the
- * same. Quiet by default; lift the needle on the record player in the corner to hush it all.
+ * same. The pen, stamp and sponge make their sounds live (see foley.ts).
+ * Lift the needle on the record player in the corner to hush it all,
+ * the song of the month included.
  */
 import { load, press, release, setPath } from 'button-sounds'
 import { onLang, tr } from './i18n'
+import { penScratch, spongeSwish, squeak, stampSound, type Rub } from './foley'
 
 // Only the files below are copied into public/sounds.
 const SOUNDS = {
@@ -14,7 +17,6 @@ const SOUNDS = {
   chip: 'uhk-soft',
   card: 'camera-latch',
   envelope: 'lock-open',
-  stamp: 'low-thumps',
   on: 'tonal-on',
   off: 'tonal-off',
 } as const
@@ -73,7 +75,31 @@ function wire(selector: string, name: Sound) {
 export function thump() {
   if (muted) return
   ring()
-  press(SOUNDS.stamp, { volume: VOLUME, playbackRate: pitch() })
+  stampSound()
+}
+
+/* Sounds that last as long as a stroke. Lifting the needle cuts them off. */
+const silent: Rub = { move() {}, stop() {} }
+const live = new Set<Rub>()
+function held(make: () => Rub): Rub {
+  if (muted) return silent
+  const r = make()
+  live.add(r)
+  return { move: r.move, stop: () => (r.stop(), live.delete(r)) }
+}
+/** The pen scratching across the paper, for one stroke. */
+export const scratch = () => held(penScratch)
+/** The sponge scrubbing, for one wipe. */
+export const swish = () => held(spongeSwish)
+/** The clean sheet squeaks. */
+export function squeaky() {
+  if (!muted) squeak()
+}
+
+const muteListeners: ((muted: boolean) => void)[] = []
+/** Hears the needle lift (true) and drop (false). */
+export function onMute(fn: (muted: boolean) => void) {
+  muteListeners.push(fn)
 }
 
 export function setupSounds() {
@@ -83,8 +109,6 @@ export function setupSounds() {
   wire('[data-skill], .tool', SOUNDS.chip)
   wire('[data-postcard]', SOUNDS.card)
   wire('.envelope, .intro__skip', SOUNDS.envelope)
-
-  if (!muted) load(SOUNDS.stamp)
 
   // The record player: lift the needle to hush the page, drop it to play.
   if (!deck) return
@@ -105,12 +129,16 @@ export function setupSounds() {
     } catch {
       /* still toggled for this visit */
     }
-    if (!muted) {
+    if (muted) {
+      live.forEach((r) => r.stop())
+      live.clear()
+    } else {
       Object.values(SOUNDS).forEach(load)
       press(SOUNDS.on, { volume: VOLUME })
       ring()
     }
     sync()
+    muteListeners.forEach((fn) => fn(muted))
   })
   onLang(sync)
   sync()

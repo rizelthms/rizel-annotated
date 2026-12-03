@@ -10,6 +10,7 @@ import { bubble, lather } from './suds'
 import { sparkle } from './sparkle'
 import { HAND, SPONGE, VIEW } from './wipe-hand'
 import type { Toast } from './toast'
+import { squeaky, swish } from './sounds'
 
 interface Stamps {
   elements(): HTMLElement[]
@@ -40,6 +41,7 @@ export function setupWiper({ stamps, pen, say }: { stamps: Stamps; pen: Pen; say
       stamps.clear()
       pen.clear()
       busy = false
+      squeaky()
       say(tr('Squeaky clean!', 'Brandschoon!'), { doodle: 'sparkles' })
     })
   }
@@ -106,10 +108,14 @@ async function scrubAway(stamps: HTMLElement[], scrub: Scrub | null) {
   // Each frame, rub out the ink under the sponge and leave soap where it's been.
   let trail: Point | null = null
   let puffs = 0
+  let was: { p: Point; t: number } | null = null
+  const sound = swish()
   const frame = () => {
     const t = Number(motion.currentTime)
     if (t >= plan.from && t <= plan.to) {
       const p = plan.poseAt(t)
+      if (was && t > was.t) sound.move((Math.hypot(p.x - was.p.x, p.y - was.p.y) / (t - was.t)) * 1000)
+      was = { p, t }
       scrub?.(p.x - page.left, p.y - page.top, radius)
       if (!trail || Math.hypot(p.x - trail.x, p.y - trail.y) > size * 0.05) {
         trail = p
@@ -121,11 +127,13 @@ async function scrubAway(stamps: HTMLElement[], scrub: Scrub | null) {
         else lather(suds, x, y, size * (0.08 + Math.random() * 0.08))
       }
     }
+    else sound.move(0)
     if (motion.playState === 'running') requestAnimationFrame(frame)
   }
   requestAnimationFrame(frame)
 
   await motion.finished
+  sound.stop()
   hand.remove()
   sparkle(area, false)
   setTimeout(() => suds.remove(), 2000) // the last of the lather is still fading

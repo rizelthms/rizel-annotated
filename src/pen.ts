@@ -1,4 +1,5 @@
 import { currentTool, onTool } from './tools'
+import { scratch } from './sounds'
 
 /** A stroke is a list of points as fractions of the sheet's size. */
 type Stroke = [x: number, y: number][]
@@ -19,6 +20,8 @@ export function setupPen() {
 
   let strokes: Stroke[] = load()
   let live: Stroke | null = null
+  let sound: ReturnType<typeof scratch> | null = null
+  let last = { x: 0, y: 0, t: 0 }
 
   // How light the rainbow is, so it reads on both cream paper and the dark theme.
   const light = () => getComputedStyle(document.documentElement).getPropertyValue('--pen-light').trim() || '45%'
@@ -83,15 +86,21 @@ export function setupPen() {
     if (currentTool() !== 'pen' || e.button !== 0) return
     canvas.setPointerCapture(e.pointerId)
     live = [point(e)]
+    sound = scratch()
+    last = { x: e.clientX, y: e.clientY, t: e.timeStamp }
   })
   canvas.addEventListener('pointermove', (e) => {
     if (!live) return
     const batch = e.getCoalescedEvents?.() ?? []
     for (const ev of batch.length ? batch : [e]) live.push(point(ev))
+    const dt = Math.max(e.timeStamp - last.t, 8)
+    sound?.move((Math.hypot(e.clientX - last.x, e.clientY - last.y) / dt) * 1000)
+    last = { x: e.clientX, y: e.clientY, t: e.timeStamp }
     redraw()
   })
   const end = () => {
     if (!live) return
+    sound?.stop()
     if (live.length > 1) strokes.push(live)
     live = null
     // Drop the oldest strokes once the page holds too much ink.
