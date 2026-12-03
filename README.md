@@ -27,11 +27,10 @@ Click my avatar at the top of the CV for a short hello.
 
 ## The pencil case
 
-The tray on the left has three tools. Press `1`, `2` or `3` to switch.
+Swipe across a line with a pink number to open its story. The tray on the left holds two tools: tap one (or press `1` or `2`) to pick it up, and again to put it down.
 
-- **Highlighter:** opens the stories.
 - **Stamp:** stamp my CV. Now and then you get a pink CERTIFIED DIVA.
-- **Pen:** draw on it. Only you can see it.
+- **Pen:** draw on it in rainbow. Only you can see it.
 
 ## Little extras
 
