@@ -15,10 +15,10 @@ interface Tray {
 
 /**
  * The pencil case starts zipped shut. Unzip it to get at the stamp, the pen
- * and the wiper; zip it up again to put everything away. Inside, tap a tool
- * (or press 1–2) to pick it up and again to put it down; 3 wipes the stamps.
+ * and the sponge; zip it up again to put everything away. Inside, tap a tool
+ * (or press 1–2) to pick it up and again to put it down; 3 wipes the CV clean.
  */
-export function setupTray({ onClear, onWipe }: { onClear: (tool: Tool) => void; onWipe: () => void }): Tray {
+export function setupTray({ onWipe }: { onWipe: () => void }): Tray {
   const tray = document.querySelector<HTMLElement>('.tray')!
   const zip = tray.querySelector<HTMLButtonElement>('.tray__zip')!
   const inside = tray.querySelector<HTMLElement>('.tray__inside')!
@@ -26,7 +26,6 @@ export function setupTray({ onClear, onWipe }: { onClear: (tool: Tool) => void; 
   const wipe = tray.querySelector<HTMLButtonElement>('[data-action="wipe"]')!
   const count = tray.querySelector<HTMLElement>('[data-stamp-count]')!
   const label = tray.querySelector<HTMLElement>('[data-tray-label]')!
-  const clear = tray.querySelector<HTMLButtonElement>('[data-tray-clear]')!
 
   const isOpen = () => tray.dataset.open === 'true'
 
@@ -50,7 +49,6 @@ export function setupTray({ onClear, onWipe }: { onClear: (tool: Tool) => void; 
   const sync = (tool: Tool) => {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)))
     label.textContent = say(LABELS[tool])
-    clear.hidden = tool === 'hand'
   }
 
   const toggle = (tool: Tool) => {
@@ -61,7 +59,6 @@ export function setupTray({ onClear, onWipe }: { onClear: (tool: Tool) => void; 
   zip.addEventListener('click', () => setOpen(!isOpen()))
   buttons.forEach((b) => b.addEventListener('click', () => toggle(b.dataset.tool as Tool)))
   wipe.addEventListener('click', onWipe)
-  clear.addEventListener('click', () => onClear(currentTool()))
 
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return

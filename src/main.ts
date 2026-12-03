@@ -21,7 +21,7 @@ import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
 import { MAX_STAMPS, setupStamp } from './stamp'
-import { wipeStamps } from './wipe'
+import { wipeClean } from './wipe'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
 import { onTool } from './tools'
@@ -210,19 +210,21 @@ const pen = setupPen()
 
 let wiping = false
 const tray = setupTray({
-  onClear: (tool) => {
-    if (tool === 'stamp') stamps.clear()
-    if (tool === 'pen') pen.clear()
-  },
   onWipe: () => {
     if (wiping) return
     const marks = stamps.elements()
-    if (!marks.length) return toast(tr('Nothing to wipe yet. Stamp my CV first!', 'Nog niks om weg te poetsen. Stempel eerst mijn cv!'))
+    if (!marks.length && pen.isEmpty)
+      return toast(tr('Nothing to wipe yet. Stamp or doodle on my CV first!', 'Nog niks om weg te poetsen. Stempel of krabbel eerst op mijn cv!'))
     wiping = true
-    wipeStamps(marks, () => {
-      stamps.clear()
-      wiping = false
-      toast(tr('Squeaky clean.', 'Brandschoon.'))
+    wipeClean({
+      stamps: marks,
+      scrub: pen.scrub,
+      done: () => {
+        stamps.clear()
+        pen.clear()
+        wiping = false
+        toast(tr('Squeaky clean!', 'Brandschoon!'))
+      },
     })
   },
 })
