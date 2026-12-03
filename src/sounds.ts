@@ -1,0 +1,118 @@
+/**
+ * Real recorded clicks for the things on the desk, from Josh Comeau's
+ * button-sounds. Each press plays a random take, so no two clicks sound the
+ * same. Quiet by default; lift the needle on the record player in the corner to hush it all.
+ */
+import { load, press, release, setPath } from 'button-sounds'
+import { currentTool } from './tools'
+import { onLang, tr } from './i18n'
+
+// Only the files below are copied into public/sounds.
+export const SOUNDS = {
+  lamp: 'led-blacklight',
+  tag: 'carson-microflip',
+  tool: 'hi75-soft',
+  chip: 'uhk-soft',
+  card: 'camera-latch',
+  envelope: 'lock-open',
+  stamp: 'low-thumps',
+  on: 'tonal-on',
+  off: 'tonal-off',
+} as const
+type Sound = (typeof SOUNDS)[keyof typeof SOUNDS]
+
+const KEY = 'annotated:muted'
+const VOLUME = 0.35
+
+setPath(`${import.meta.env.BASE_URL}sounds`)
+
+let muted = (() => {
+  try {
+    return localStorage.getItem(KEY) === '1'
+  } catch {
+    return false
+  }
+})()
+
+const pitch = () => 0.95 + Math.random() * 0.1
+
+const deck = document.querySelector<HTMLButtonElement>('[data-action="sound"]')
+const notes = deck?.querySelector<HTMLElement>('.deck__notes')
+
+/** A note floats up off the record whenever the page makes a sound. */
+function ring() {
+  if (!notes || notes.childElementCount > 6) return
+  const note = document.createElement('span')
+  note.className = 'deck__note'
+  note.textContent = Math.random() < 0.5 ? '♪' : '♫'
+  note.style.setProperty('--drift', `${Math.round(Math.random() * 24 - 12)}px`)
+  note.style.setProperty('--tilt', `${Math.round(Math.random() * 40 - 20)}deg`)
+  note.addEventListener('animationend', () => note.remove())
+  notes.append(note)
+}
+
+/** One press sound now, its release when the pointer comes back up anywhere. */
+function click(name: Sound) {
+  if (muted) return
+  ring()
+  press(name, { volume: VOLUME, playbackRate: pitch() })
+  addEventListener('pointerup', () => release(name, { volume: VOLUME, playbackRate: pitch() }), { once: true })
+}
+
+function wire(selector: string, name: Sound) {
+  const els = document.querySelectorAll<HTMLElement>(selector)
+  if (!els.length) return
+  if (!muted) load(name)
+  els.forEach((el) =>
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button === 0) click(name)
+    }),
+  )
+}
+
+export function setupSounds() {
+  wire('[data-action="lights"]', SOUNDS.lamp)
+  wire('[data-action="lang"]', SOUNDS.tag)
+  wire('.tray__tools button, .tray__clear', SOUNDS.tool)
+  wire('[data-skill], .tool', SOUNDS.chip)
+  wire('[data-postcard]', SOUNDS.card)
+  wire('.envelope, .intro__skip', SOUNDS.envelope)
+
+  // A rubber stamp lands with a thump.
+  if (!muted) load(SOUNDS.stamp)
+  document.querySelector('.sheet')?.addEventListener('pointerdown', (e) => {
+    const ev = e as PointerEvent
+    if (muted || currentTool() !== 'stamp' || ev.button !== 0) return
+    ring()
+    press(SOUNDS.stamp, { volume: VOLUME, playbackRate: pitch() })
+  })
+
+  // The record player: lift the needle to hush the page, drop it to play.
+  if (!deck) return
+  const sync = () => {
+    deck.setAttribute('aria-pressed', String(!muted))
+    deck.setAttribute(
+      'aria-label',
+      muted ? tr('Turn the button sounds on', 'Zet de knopgeluiden aan') : tr('Turn the button sounds off', 'Zet de knopgeluiden uit'),
+    )
+    // The hint offers what a click will do.
+    deck.dataset.label = muted ? tr('drop the needle', 'zet de naald erop') : tr('lift the needle', 'til de naald op')
+  }
+  deck.addEventListener('click', () => {
+    if (!muted) press(SOUNDS.off, { volume: VOLUME })
+    muted = !muted
+    try {
+      localStorage.setItem(KEY, muted ? '1' : '0')
+    } catch {
+      /* still toggled for this visit */
+    }
+    if (!muted) {
+      Object.values(SOUNDS).forEach(load)
+      press(SOUNDS.on, { volume: VOLUME })
+      ring()
+    }
+    sync()
+  })
+  onLang(sync)
+  sync()
+}

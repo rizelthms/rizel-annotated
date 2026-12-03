@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/caveat": "^5.3.0",
-    "@fontsource/lilex": "^5.3.0"
+    "@fontsource/lilex": "^5.3.0",
+    "button-sounds": "1.0.0"
   }
 }

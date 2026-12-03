@@ -49,6 +49,8 @@ The tray on the left has three tools. Press `1`, `2` or `3` to switch.
 
 Plain TypeScript and CSS, built with Vite. No framework. The CV itself is ordinary HTML in `index.html`, so it still works without JavaScript and prints cleanly.
 
+The button clicks are real recordings from [button-sounds](https://buttons.joshwcomeau.com) by Josh W. Comeau (MIT). Lift the needle on the record player in the corner to turn them off.
+
 ```
 src/
   main.ts            connects everything
