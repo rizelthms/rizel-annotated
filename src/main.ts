@@ -36,22 +36,14 @@ import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
 import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
+import { setupToast } from './toast'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
 const markFor = (id: string) => marks.find((m) => m.dataset.story === id)!
 const order = marks.map((m) => m.dataset.story!)
 
-/* ---------- toast ---------- */
-
-const toastEl = document.querySelector<HTMLElement>('.toast')!
-let toastTimer = 0
-function toast(text: string, ms = 3200) {
-  toastEl.textContent = text
-  toastEl.hidden = false
-  clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => (toastEl.hidden = true), ms)
-}
+const toast = setupToast()
 
 /* ---------- progress ---------- */
 
@@ -86,7 +78,7 @@ function openStory(id: string) {
         'You read every story. Thank you! Here’s a gold highlighter. Say hi: rizel.a@icloud.com',
         'Je hebt elk verhaal gelezen. Dankjewel! Hier is een gouden markeerstift. Zeg hoi: rizel.a@icloud.com',
       ),
-      8000,
+      { doodle: 'star', ms: 8000 },
     )
   }
 }
@@ -123,6 +115,7 @@ skillButtons.forEach((btn) => {
           `No story about ${btn.textContent} on this page yet. Ask me about it.`,
           `Nog geen verhaal over ${btn.textContent} op deze pagina. Vraag me ernaar.`,
         ),
+        { doodle: 'highlighter' },
       )
     ids.forEach((id) => markFor(id).classList.add('is-related'))
     markFor(ids[0]).scrollIntoView({ block: 'center', behavior: 'smooth' })
@@ -175,7 +168,7 @@ greetDevelopers(order.length)
 
 /* ---------- the desk ---------- */
 
-const taps: Record<string, () => void> = { refill: setupKarak((text) => toast(text)) }
+const taps: Record<string, () => void> = { refill: setupKarak((text) => toast(text, { doodle: 'karak' })) }
 
 const fine = matchMedia('(pointer: fine)').matches
 const props = [...document.querySelectorAll<HTMLElement>('.prop[data-prop-for], .prop[data-prop-at]')]
@@ -202,7 +195,7 @@ const stamps = setupStamp({
         `That’s ${MAX_STAMPS} stamps! New ones push out the oldest. The sponge in the pencil case wipes them all off.`,
         `Dat zijn er ${MAX_STAMPS}! Nieuwe stempels duwen de oudste eruit. De spons in het etui poetst ze allemaal weg.`,
       ),
-      5000,
+      { doodle: 'stamp', ms: 5000 },
     ),
 })
 const pen = setupPen()
@@ -241,7 +234,7 @@ onTool((tool) => {
   if (!hint || hinted.has(tool)) return
   hinted.add(tool)
   localStorage.setItem('annotated:hints', JSON.stringify([...hinted]))
-  toast(hint(), 4500)
+  toast(hint(), { doodle: tool as 'stamp' | 'pen', ms: 4500 })
 })
 
 setupShortcuts({
@@ -249,7 +242,7 @@ setupShortcuts({
 })
 
 setupPostcard(
-  (text) => toast(text),
+  (text) => toast(text, { doodle: 'mail' }),
   () => {
     const n = stamps.count
     if (getLang() === 'nl') {

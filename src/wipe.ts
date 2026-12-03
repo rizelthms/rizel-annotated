@@ -9,6 +9,7 @@ import { planScrub, type Point } from './scrub-path'
 import { bubble, lather } from './suds'
 import { sparkle } from './sparkle'
 import { HAND, SPONGE, VIEW } from './wipe-hand'
+import type { Toast } from './toast'
 
 interface Stamps {
   elements(): HTMLElement[]
@@ -22,14 +23,14 @@ interface Pen {
 }
 
 /** Returns what the sponge button (and key 3) does. */
-export function setupWiper({ stamps, pen, say }: { stamps: Stamps; pen: Pen; say: (text: string) => void }) {
+export function setupWiper({ stamps, pen, say }: { stamps: Stamps; pen: Pen; say: Toast }) {
   let busy = false
   return () => {
     if (busy) return
     const marks = stamps.elements()
     const inky = !pen.isEmpty
     if (!marks.length && !inky)
-      return say(tr('Nothing to wipe yet. Stamp or doodle on my CV first!', 'Nog niks om weg te poetsen. Stempel of krabbel eerst op mijn cv!'))
+      return say(tr('Nothing to wipe yet. Stamp or doodle on my CV first!', 'Nog niks om weg te poetsen. Stempel of krabbel eerst op mijn cv!'), { doodle: 'sponge' })
 
     busy = true
     // Put the tool down and let go of the ink in one go; what's on screen is the sponge's now.
@@ -39,7 +40,7 @@ export function setupWiper({ stamps, pen, say }: { stamps: Stamps; pen: Pen; say
       stamps.clear()
       pen.clear()
       busy = false
-      say(tr('Squeaky clean!', 'Brandschoon!'))
+      say(tr('Squeaky clean!', 'Brandschoon!'), { doodle: 'sparkles' })
     })
   }
 }

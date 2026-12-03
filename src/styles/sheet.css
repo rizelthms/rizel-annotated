@@ -651,28 +651,167 @@ kbd {
   stroke-dashoffset: 0;
 }
 
-/* ---------- toast ---------- */
+/* ---------- messages: a torn slip of paper, taped on (see toast.ts) ---------- */
 
 .toast {
+  --rest: -1.5deg;
   position: fixed;
-  left: 50%;
+  inset-inline: 0;
   bottom: 1.5rem;
   z-index: 40;
+  width: fit-content;
+  max-width: min(30rem, calc(100vw - 2rem));
+  margin: 0 auto;
+  rotate: var(--rest);
+  /* the shadow lives out here, so the torn edge inside doesn't clip it */
+  filter: drop-shadow(0 10px 12px rgb(40 30 20 / 0.3)) drop-shadow(0 1px 1px rgb(40 30 20 / 0.15));
+  color: #2b2a8c;
+  font: 500 1.3rem/1.6rem var(--font-hand);
+  text-wrap: pretty;
+  /* it's a note, not a control: clicks go through to the page */
+  pointer-events: none;
+  user-select: none;
+  animation: toast-in 0.6s var(--ease-out) both;
+}
+.toast[hidden] {
+  display: none;
+}
+.toast.is-leaving {
+  animation: toast-out 0.32s ease-in both;
+}
+/* Ruled paper with a margin line, the writing on the lines, torn along the right. */
+.toast__paper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 1.8rem 0.65rem 0.8rem;
+  background:
+    linear-gradient(90deg, transparent 3.75rem, rgb(230 80 90 / 0.45) 3.75rem 3.85rem, transparent 3.85rem),
+    repeating-linear-gradient(transparent 0 calc(1.6rem - 1px), rgb(80 120 200 / 0.25) calc(1.6rem - 1px) 1.6rem) 0 calc(0.75rem + 0.2rem),
+    #fffdf6;
+  clip-path: polygon(0 0, 97% 0, 100% 14%, 97.5% 30%, 100% 47%, 97% 63%, 99.5% 80%, 97% 100%, 0 100%);
+}
+.toast .tape {
+  top: -0.55rem;
+  left: 50%;
+  width: 4rem;
+  height: 1.1rem;
   translate: -50% 0;
-  margin: 0;
-  max-width: min(32rem, calc(100vw - 2rem));
-  padding: 0.8rem 1.1rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 10px;
-  font: 500 0.88rem/1.4 var(--font-mono);
-  box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.4);
-  animation: toast-in 0.5s var(--ease-out);
+  rotate: 3deg;
 }
 @keyframes toast-in {
   from {
     opacity: 0;
-    translate: -50% 12px;
+    translate: 0 1.5rem;
+    rotate: 4deg;
+  }
+  60% {
+    opacity: 1;
+    rotate: -3deg;
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    translate: 2rem 1rem;
+    rotate: 6deg;
+  }
+}
+
+.toast__doodle {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.toast__doodle .t-hi {
+  fill: color-mix(in srgb, var(--marker) 55%, transparent);
+  stroke: none;
+}
+.toast__doodle .t-hi.t-swipe {
+  fill: none;
+  stroke: color-mix(in srgb, var(--marker) 60%, transparent);
+  stroke-width: 5;
+}
+.toast__text {
+  min-width: 0;
+}
+
+/* The doodles act out the message, once, as the slip lands. */
+.toast__doodle * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.t-shrug {
+  transform-origin: 50% 100%;
+  animation: t-shrug 0.9s 0.35s ease-in-out 2;
+}
+@keyframes t-shrug {
+  25% { rotate: -8deg; translate: 0 -1px; }
+  75% { rotate: 8deg; translate: 0 -1px; }
+}
+.t-float {
+  animation: t-float 1.2s 0.4s ease-out both;
+}
+@keyframes t-float {
+  from { opacity: 0; translate: -3px 4px; }
+}
+.t-twinkle {
+  animation: t-twinkle 0.8s 0.3s var(--ease-out) both;
+}
+.t-late { animation-delay: 0.5s; }
+.t-later { animation-delay: 0.7s; }
+@keyframes t-twinkle {
+  from { scale: 0; rotate: -90deg; }
+}
+.t-dash {
+  stroke-dasharray: 4 3;
+}
+.t-scribble,
+.t-swipe {
+  stroke-dasharray: 40;
+  animation: t-draw 0.8s 0.35s var(--ease-ink) both;
+}
+@keyframes t-draw {
+  from { stroke-dashoffset: 40; }
+}
+.t-steam {
+  animation: t-steam 1.6s 0.2s ease-in-out 2;
+}
+@keyframes t-steam {
+  50% { translate: 0 -2px; opacity: 0.5; }
+}
+.t-beat {
+  animation: t-beat 0.7s 0.4s ease-in-out 2;
+}
+@keyframes t-beat {
+  50% { scale: 1.3; }
+}
+.t-spin {
+  animation: t-twinkle 0.9s 0.3s var(--ease-out) both;
+}
+
+[data-theme='pixels'] .toast {
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.6));
+  color: var(--accent);
+}
+[data-theme='pixels'] .toast__paper {
+  background:
+    linear-gradient(90deg, transparent 3.75rem, rgb(255 79 163 / 0.45) 3.75rem 3.85rem, transparent 3.85rem),
+    repeating-linear-gradient(transparent 0 calc(1.6rem - 1px), rgb(142 240 209 / 0.16) calc(1.6rem - 1px) 1.6rem) 0 calc(0.75rem + 0.2rem),
+    var(--paper-edge);
+}
+
+@media (max-width: 1100px) {
+  /* clear of the pencil case along the bottom */
+  .toast {
+    bottom: 5.5rem;
+    font-size: 1.2rem;
   }
 }
 
