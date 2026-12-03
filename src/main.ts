@@ -14,7 +14,7 @@ import './styles/intro.css'
 import './styles/cursor.css'
 import './styles/print.css'
 
-import { setupHighlighter } from './highlighter'
+import { highlight, setupHighlighter } from './highlighter'
 import { createNote } from './note'
 import { createProgress } from './progress'
 import { stories, type SkillId } from './stories'
@@ -70,10 +70,7 @@ const progress = createProgress(order.length, (found, total) => {
 function openStory(id: string) {
   const mark = markFor(id)
   const fresh = progress.add(id)
-  if (!mark.classList.contains('is-done')) {
-    mark.style.setProperty('--p', '1')
-    mark.classList.add('is-done')
-  }
+  void highlight(mark)
   if (!matchMedia('(min-width: 1180px)').matches || !inView(mark)) {
     const wide = matchMedia('(min-width: 1180px)').matches
     // On phones the note is a bottom sheet, so keep the line near the top, above it.

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { setupHighlighter } from './highlighter'
 
 function line(id: string) {
-  document.body.innerHTML = `<p><span class="mark" data-story="${id}">Software Engineer Intern</span></p>`
+  document.body.innerHTML = `<article class="sheet"><p><span class="mark" data-story="${id}">Software Engineer Intern</span></p></article>`
   document.body.dataset.tool = 'hand'
   return document.querySelector<HTMLElement>('.mark')!
 }
@@ -20,14 +20,15 @@ describe('highlighter', () => {
     expect(mark.dataset.n).toBe('1')
   })
 
-  it('sweeps and opens the story from the keyboard', () => {
+  it('sweeps and opens the story from the keyboard', async () => {
     const mark = line('trimm')
     const open = vi.fn()
     setupHighlighter([mark], () => false, open)
     press(mark, 'Enter')
     expect(open).not.toHaveBeenCalled()
-    vi.runAllTimers()
+    await vi.runAllTimersAsync()
     expect(open).toHaveBeenCalledWith('trimm', mark)
+    expect(document.querySelector('.ink')).toBeNull()
     expect(mark.classList.contains('is-done')).toBe(true)
   })
 

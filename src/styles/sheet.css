@@ -313,6 +313,9 @@ button {
 
 .sheet {
   position: relative;
+  /* its own stacking context, so the highlighter's ink strips can sit
+     above the paper and below the words */
+  isolation: isolate;
   margin: 0 auto;
   max-width: 50rem;
   padding: var(--space-sheet-start) var(--space-sheet-inline) var(--space-sheet-end);
@@ -549,30 +552,23 @@ kbd {
 
 /* ---------- the highlighter ---------- */
 
-/* Registered so the sweep can transition smoothly when it isn't hand-driven. */
-@property --p {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 0;
-}
-
-.mark {
-  --p: 0;
-  position: relative;
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(40 16 16)'%3E%3Crect x='11' y='1' width='10' height='20' rx='2' fill='%231d1b22'/%3E%3Crect x='11' y='14' width='10' height='3' fill='%23ff4fa3'/%3E%3Cpath d='M12 21h8l-2 6h-4z' fill='%23ff4fa3'/%3E%3C/g%3E%3C/svg%3E")
-      4 28,
-    pointer;
-  border-radius: 0.35em 0.9em 0.4em 0.8em;
-  background-image: linear-gradient(
+:root {
+  --ink-stroke: linear-gradient(
     100deg,
     transparent 0.1em,
     color-mix(in srgb, var(--marker) calc(var(--marker-alpha) * 100%), transparent) 0.35em,
     color-mix(in srgb, var(--marker) calc(var(--marker-alpha) * 100%), transparent) calc(100% - 0.3em),
     transparent
   );
-  background-repeat: no-repeat;
-  background-position: 0 62%;
-  background-size: calc(var(--p) * 100%) 0.95em;
+}
+
+.mark {
+  position: relative;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(40 16 16)'%3E%3Crect x='11' y='1' width='10' height='20' rx='2' fill='%231d1b22'/%3E%3Crect x='11' y='14' width='10' height='3' fill='%23ff4fa3'/%3E%3Cpath d='M12 21h8l-2 6h-4z' fill='%23ff4fa3'/%3E%3C/g%3E%3C/svg%3E")
+      4 28,
+    pointer;
+  border-radius: 0.35em 0.9em 0.4em 0.8em;
+  background: var(--ink-stroke) 0 62% / 0 0.95em no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding: 0 0.12em;
@@ -597,14 +593,24 @@ kbd {
   text-decoration: none;
   display: inline-block;
 }
-.mark {
-  transition: --p 0.6s var(--ease-ink);
-}
-.mark.is-sweeping {
-  transition: none;
-}
 .mark.is-done {
+  background-size: 100% 0.95em;
   text-decoration: none;
+}
+/* The ink while the pen is still moving (see highlighter.ts): a strip under
+   the line, laid on the sheet beneath the text and stretched by the GPU. */
+.ink {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 0.35em 0.9em 0.4em 0.8em;
+  background: var(--ink-stroke) 0 62% / 100% 0.95em no-repeat;
+  transform-origin: left;
+  scale: 0 1;
+  will-change: scale;
+}
+.ink.is-gliding {
+  transition: scale 0.52s var(--ease-ink);
 }
 .mark.is-open {
   outline: 1.5px solid var(--marker-ink);
