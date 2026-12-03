@@ -29,6 +29,7 @@
   .hint-inline,
   .tray,
   .intro,
+  .stamp-layer,
   .pen-layer,
   .cv-foot {
     display: none !important;

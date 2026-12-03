@@ -7,121 +7,77 @@
   white-space: nowrap;
 }
 
-/* ---------- the pencil case ---------- */
-
-.tray {
-  position: fixed;
-  z-index: 31;
-  left: var(--space-tray);
-  top: 50%;
-  translate: 0 -50%;
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.45rem 0.7rem;
-  border-radius: 1.4rem;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 0.04) 3px 4px),
-    #24212b;
-  box-shadow:
-    0 18px 30px -14px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
-  color: #f4f1ea;
-}
-/* the zip */
-.tray::before {
-  content: '';
-  position: absolute;
-  top: 0.9rem;
-  bottom: 0.9rem;
-  right: -0.25rem;
-  width: 0.35rem;
-  border-radius: 99px;
-  background: repeating-linear-gradient(#c9c2b4 0 2px, #8a8478 2px 4px);
-}
-.tray__label {
-  margin: 0;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  font: 600 0.62rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #a7a1b3;
-}
-.tray__tools {
-  display: grid;
-  gap: 0.3rem;
-}
-.tray__tools button {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border: 0;
-  border-radius: 0.9rem;
-  background: transparent;
-  color: #f4f1ea;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    translate 0.25s var(--ease-out);
-}
-.tray__tools button:hover {
-  background: rgb(255 255 255 / 0.08);
-  translate: 2px 0;
-}
-.tray__tools button[aria-pressed='true'] {
-  background: #f4f1ea;
-  color: #24212b;
-  translate: 4px 0;
-}
-.tray__tools svg {
-  width: 1.35rem;
-  height: 1.35rem;
-}
-.tray__clear {
-  border: 1px solid rgb(255 255 255 / 0.25);
-  border-radius: 99px;
-  padding: 0.25rem 0.5rem;
-  background: none;
-  color: inherit;
-  font: 600 0.62rem/1 var(--font-mono);
-  cursor: pointer;
-}
-.tray__clear:hover {
-  border-color: var(--marker);
-}
-
-@media (max-width: 1100px) {
-  .tray {
-    top: auto;
-    bottom: 0.75rem;
-    left: 50%;
-    translate: -50% 0;
-    grid-auto-flow: column;
-    align-items: center;
-    padding: 0.35rem 0.5rem;
-    border-radius: 99px;
-  }
-  .tray::before,
-  .tray__label {
-    display: none;
-  }
-  .tray__tools {
-    grid-auto-flow: column;
-  }
-  .tray__tools button[aria-pressed='true'],
-  .tray__tools button:hover {
-    translate: 0 -2px;
-  }
-  .has-note .tray {
-    display: none;
-  }
-}
-
 /* Lines only sweep open while the hand is empty. */
 body:not([data-tool='hand']) .mark {
   cursor: inherit;
+}
+
+/* ---------- rubber stamp ---------- */
+
+.stamp-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.stamp {
+  --stamp: #d8283f;
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--tilt);
+  padding: 0.3rem 0.7rem;
+  border: 3px double var(--stamp);
+  border-radius: 6px;
+  color: var(--stamp);
+  font: 800 1.4rem/1 var(--font-display);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  /* worn rubber: knock random holes out of the ink */
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+[data-theme='pixels'] .stamp {
+  --stamp: #ff5577;
+  mix-blend-mode: screen;
+}
+.stamp--diva {
+  --stamp: #e0158a;
+  border-radius: 999px;
+  padding-inline: 1rem;
+  font-size: 1.25rem;
+}
+.stamp--diva::before,
+.stamp--diva::after {
+  content: '✦';
+  margin-inline: 0.4rem;
+  font-size: 0.8em;
+}
+[data-theme='pixels'] .stamp--diva {
+  --stamp: #ff4fbf;
+}
+.stamp.is-fresh {
+  animation: thunk 0.32s var(--ease-out);
+}
+@keyframes thunk {
+  from {
+    scale: 1.7;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.94;
+    opacity: 0.95;
+  }
+}
+[data-tool='stamp'] .sheet {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect x='12' y='2' width='8' height='12' rx='4' fill='%231d1b22'/%3E%3Crect x='6' y='14' width='20' height='7' rx='1' fill='%231d1b22'/%3E%3Crect x='5' y='23' width='22' height='4' rx='1' fill='%23d8283f'/%3E%3C/svg%3E")
+      16 27,
+    crosshair;
+}
+[data-tool='stamp'] .sheet * {
+  cursor: inherit !important;
 }
 
 /* ---------- pen ---------- */

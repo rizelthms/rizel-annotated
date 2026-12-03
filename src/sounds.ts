@@ -4,6 +4,7 @@
  * same. Quiet by default; lift the needle on the record player in the corner to hush it all.
  */
 import { load, press, release, setPath } from 'button-sounds'
+import { currentTool } from './tools'
 import { onLang, tr } from './i18n'
 
 // Only the files below are copied into public/sounds.
@@ -14,6 +15,7 @@ export const SOUNDS = {
   chip: 'uhk-soft',
   card: 'camera-latch',
   envelope: 'lock-open',
+  stamp: 'low-thumps',
   on: 'tonal-on',
   off: 'tonal-off',
 } as const
@@ -71,10 +73,19 @@ function wire(selector: string, name: Sound) {
 export function setupSounds() {
   wire('[data-action="lights"]', SOUNDS.lamp)
   wire('[data-action="lang"]', SOUNDS.tag)
-  wire('.tray__tools button, .tray__clear', SOUNDS.tool)
+  wire('.tray__tools button, .tray__zip', SOUNDS.tool)
   wire('[data-skill], .tool', SOUNDS.chip)
   wire('[data-postcard]', SOUNDS.card)
   wire('.envelope, .intro__skip', SOUNDS.envelope)
+
+  // A rubber stamp lands with a thump.
+  if (!muted) load(SOUNDS.stamp)
+  document.querySelector('.sheet')?.addEventListener('pointerdown', (e) => {
+    const ev = e as PointerEvent
+    if (muted || currentTool() !== 'stamp' || ev.button !== 0) return
+    ring()
+    press(SOUNDS.stamp, { volume: VOLUME, playbackRate: pitch() })
+  })
 
   // The record player: lift the needle to hush the page, drop it to play.
   if (!deck) return

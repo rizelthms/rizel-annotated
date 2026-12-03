@@ -6,6 +6,9 @@
 const SKIN = '#c88a62'
 const HAIR = '#2a1712'
 
+/** The four-point sparkle the avatar wears, centred on 0,0 and 12 across. */
+export const SPARK = 'M0-6l1.5 4.5L6 0l-4.5 1.5L0 6l-1.5-4.5L-6 0l4.5-1.5Z'
+
 export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
   <circle cx="50" cy="50" r="50" fill="#ffd3e8"/>
   <g class="av-hair">
@@ -39,7 +42,7 @@ export const AVATAR = `<svg viewBox="0 0 100 100" class="av">
   <path fill="none" stroke="#6b3d2b" stroke-width="1.6" stroke-linecap="round" opacity=".8" d="M52 21c8 1 14 6 16 13"/>
   <circle cx="31" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
   <circle cx="69" cy="58" r="4" fill="none" stroke="#f2b705" stroke-width="1.4"/>
-  <path class="av-spark" fill="#fff" d="M81 17l1.5 4.5L87 23l-4.5 1.5L81 29l-1.5-4.5L75 23l4.5-1.5Z"/>
+  <g transform="translate(81 23)"><path class="av-spark" fill="#fff" d="${SPARK}"/></g>
 </svg>`
 
 /** The same me, waving goodbye from the stamp on the back of the postcard. */
