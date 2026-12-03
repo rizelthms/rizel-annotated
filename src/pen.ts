@@ -5,8 +5,10 @@ type Stroke = [x: number, y: number][]
 
 const KEY = 'annotated:doodles'
 const MAX_POINTS = 6000
+const HUE_PER_PX = 0.9 // a full rainbow every 400px of ink
+const HUE_STEP = 47 // each new stroke starts on a different colour
 
-/** The pen: doodle straight onto the CV. Strokes are kept between visits. */
+/** The pen: rainbow doodles straight onto the CV. Strokes are kept between visits. */
 export function setupPen() {
   const sheet = document.querySelector<HTMLElement>('.sheet')!
   const canvas = document.createElement('canvas')
@@ -18,7 +20,8 @@ export function setupPen() {
   let strokes: Stroke[] = load()
   let live: Stroke | null = null
 
-  const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--pen').trim() || '#2b2a8c'
+  // How light the rainbow is, so it reads on both cream paper and the dark theme.
+  const light = () => getComputedStyle(document.documentElement).getPropertyValue('--pen-light').trim() || '45%'
 
   const size = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2)
@@ -28,31 +31,41 @@ export function setupPen() {
     redraw()
   }
 
-  const line = (stroke: Stroke) => {
+  // Each piece of the stroke is its own colour, so the hue shifts along the line.
+  const line = (stroke: Stroke, n: number, l: string) => {
     if (stroke.length < 2) return
     const w = sheet.clientWidth
     const h = sheet.clientHeight
-    ctx.beginPath()
-    ctx.moveTo(stroke[0][0] * w, stroke[0][1] * h)
-    // Smooth through midpoints so fast strokes don't look polygonal.
-    for (let i = 1; i < stroke.length - 1; i++) {
-      const mx = ((stroke[i][0] + stroke[i + 1][0]) / 2) * w
-      const my = ((stroke[i][1] + stroke[i + 1][1]) / 2) * h
-      ctx.quadraticCurveTo(stroke[i][0] * w, stroke[i][1] * h, mx, my)
+    const pts = stroke.map(([x, y]) => [x * w, y * h] as const)
+    let [fx, fy] = pts[0]
+    let travelled = 0
+    const piece = (cx: number, cy: number, tx: number, ty: number) => {
+      ctx.strokeStyle = `hsl(${(n * HUE_STEP + travelled * HUE_PER_PX) % 360} 85% ${l})`
+      ctx.beginPath()
+      ctx.moveTo(fx, fy)
+      ctx.quadraticCurveTo(cx, cy, tx, ty)
+      ctx.stroke()
+      travelled += Math.hypot(tx - fx, ty - fy)
+      fx = tx
+      fy = ty
     }
-    const last = stroke[stroke.length - 1]
-    ctx.lineTo(last[0] * w, last[1] * h)
-    ctx.stroke()
+    // Smooth through midpoints so fast strokes don't look polygonal.
+    for (let i = 1; i < pts.length - 1; i++) {
+      const [px, py] = pts[i]
+      piece(px, py, (px + pts[i + 1][0]) / 2, (py + pts[i + 1][1]) / 2)
+    }
+    const [lx, ly] = pts[pts.length - 1]
+    piece(lx, ly, lx, ly)
   }
 
   function redraw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
-    ctx.strokeStyle = ink()
-    ctx.lineWidth = 2.2
+    ctx.lineWidth = 2.6
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    strokes.forEach(line)
-    if (live) line(live)
+    const l = light()
+    strokes.forEach((s, n) => line(s, n, l))
+    if (live) line(live, strokes.length, l)
   }
 
   const point = (e: PointerEvent): [number, number] => {
