@@ -3,7 +3,7 @@ import { isTyping } from './keys'
 const KEYS: [string, string][] = [
   ['Tab / Enter', 'highlight the focused line'],
   ['n', 'next story you haven’t read'],
-  ['1 – 3', 'highlighter, stamp, pen'],
+  ['1 / 2', 'pick up (or put down) the stamp or pen'],
   ['Esc', 'put the note away'],
   ['?', 'this sticky note'],
 ]

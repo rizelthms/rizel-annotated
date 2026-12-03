@@ -3,7 +3,7 @@ import { setupHighlighter } from './highlighter'
 
 function line(id: string) {
   document.body.innerHTML = `<p><span class="mark" data-story="${id}">Software Engineer Intern</span></p>`
-  document.body.dataset.tool = 'highlighter'
+  document.body.dataset.tool = 'hand'
   return document.querySelector<HTMLElement>('.mark')!
 }
 

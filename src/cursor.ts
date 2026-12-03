@@ -3,7 +3,7 @@
  * grows over anything clickable and leaves a little glitter as it moves.
  * Mouse and trackpad only; touch screens and text fields keep the normal one.
  */
-const CLICKABLE = 'a, button, label, summary, select, [role="radio"], [data-drag], .mark'
+const CLICKABLE = 'a, button, label, summary, select, [data-drag], .mark'
 const TYPING = 'input, textarea, [contenteditable="true"]'
 const TRAIL_EVERY = 46 // px of travel between glitter specks
 const MAX_SPECKS = 24

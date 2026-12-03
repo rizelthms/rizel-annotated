@@ -31,7 +31,7 @@ export function setupHighlighter(marks: HTMLElement[], isDone: (id: string) => b
     let drag: Drag | null = null
 
     mark.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 || document.body.dataset.tool !== 'highlighter') return
+      if (e.button !== 0 || document.body.dataset.tool !== 'hand') return
       const wasDone = mark.classList.contains('is-done')
       drag = { pointerId: e.pointerId, startX: e.clientX, progress: 0, wasDone }
       mark.setPointerCapture(e.pointerId)

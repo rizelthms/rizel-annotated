@@ -70,7 +70,7 @@
   background: rgb(255 255 255 / 0.08);
   translate: 2px 0;
 }
-.tray__tools button[aria-checked='true'] {
+.tray__tools button[aria-pressed='true'] {
   background: #f4f1ea;
   color: #24212b;
   translate: 4px 0;
@@ -110,7 +110,7 @@
   .tray__tools {
     grid-auto-flow: column;
   }
-  .tray__tools button[aria-checked='true'],
+  .tray__tools button[aria-pressed='true'],
   .tray__tools button:hover {
     translate: 0 -2px;
   }
@@ -119,8 +119,8 @@
   }
 }
 
-/* Lines only take ink while the highlighter is in hand. */
-body:not([data-tool='highlighter']) .mark {
+/* Lines only sweep open while the hand is empty. */
+body:not([data-tool='hand']) .mark {
   cursor: inherit;
 }
 
