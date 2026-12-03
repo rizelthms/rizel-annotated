@@ -21,6 +21,13 @@ body:not([data-tool='hand']) .mark {
   pointer-events: none;
   overflow: hidden;
   border-radius: inherit;
+  /* the ink soaks into the paper; blended once for the whole layer, so a stamp
+     moving on its own (the thunk, the sponge's smear) doesn't need its own
+     page-sized backdrop to blend with */
+  mix-blend-mode: multiply;
+}
+[data-theme='pixels'] .stamp-layer {
+  mix-blend-mode: screen;
 }
 .stamp {
   --stamp: #d8283f;
@@ -35,13 +42,11 @@ body:not([data-tool='hand']) .mark {
   letter-spacing: 0.08em;
   white-space: nowrap;
   opacity: 0.82;
-  mix-blend-mode: multiply;
   /* worn rubber: knock random holes out of the ink */
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.8'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 [data-theme='pixels'] .stamp {
   --stamp: #ff5577;
-  mix-blend-mode: screen;
 }
 .stamp--diva {
   --stamp: #e0158a;
