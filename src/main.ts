@@ -31,6 +31,7 @@ import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
+import { setupSounds } from './sounds'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -207,6 +208,7 @@ cvAvatar.addEventListener('click', () => openStory('roots'))
 
 setupCursor()
 playIntro()
+setupSounds()
 
 /* ---------- first-use hints for each tool ---------- */
 

@@ -92,6 +92,32 @@
   border-color: var(--marker);
 }
 
+/* the speaker: real button clicks, or quiet */
+.tray__sound {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a7a1b3;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.tray__sound:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #f4f1ea;
+}
+.tray__sound svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.tray__sound[aria-pressed='true'] .tray__mute,
+.tray__sound[aria-pressed='false'] .tray__waves {
+  display: none;
+}
+
 @media (max-width: 1100px) {
   .tray {
     top: auto;
