@@ -34,7 +34,7 @@ import { setupCursor } from './cursor'
 import { AVATAR } from './avatar'
 import { getLang, onLang, setLang, tr, translate } from './i18n'
 import { setupKarak } from './karak'
-import { setupSounds } from './sounds'
+import { setupSounds, thump } from './sounds'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -196,6 +196,7 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 /* ---------- the pencil case ---------- */
 
 const stamps = setupStamp({
+  onStamp: thump,
   onCount: (n) => tray.setStampCount(n),
   onFull: () =>
     toast(
