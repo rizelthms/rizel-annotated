@@ -37,15 +37,9 @@
   filter: drop-shadow(0 1px 2px rgb(120 0 60 / 0.35));
   animation: cursor-wobble 2.2s ease-in-out infinite;
 }
-/* Holding a stamp or a pen: show that instead, with its tip on the pointer. */
-[data-tool='stamp'] .cursor__icon--sparkle,
+/* Holding the pen: show that instead, with its tip on the pointer. */
 [data-tool='pen'] .cursor__icon--sparkle {
   display: none;
-}
-[data-tool='stamp'] .cursor__icon--stamp {
-  display: block;
-  width: 28px;
-  translate: -50% -100%;
 }
 [data-tool='pen'] .cursor__icon--pen {
   display: block;

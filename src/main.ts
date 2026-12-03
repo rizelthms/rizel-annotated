@@ -20,7 +20,6 @@ import { getTheme, onTheme, setTheme } from './theme'
 import { greetDevelopers } from './console'
 import { makeDraggable, placeProps, setupPostcard } from './desk'
 import { setupTray } from './tray'
-import { setupStamp } from './stamp'
 import { setupPen } from './pen'
 import { playIntro } from './intro'
 import { onTool } from './tools'
@@ -192,13 +191,9 @@ placeProps(props, (id) => marks.find((m) => m.dataset.story === id))
 
 /* ---------- the pencil case ---------- */
 
-const stamps = setupStamp()
 const pen = setupPen()
 
-setupTray((tool) => {
-  if (tool === 'stamp') stamps.clear()
-  if (tool === 'pen') pen.clear()
-})
+setupTray(() => pen.clear())
 
 /* ---------- the avatar on the CV: a short introduction ---------- */
 
@@ -213,11 +208,6 @@ setupSounds()
 /* ---------- first-use hints for each tool ---------- */
 
 const toolHints: Partial<Record<string, () => string>> = {
-  stamp: () =>
-    tr(
-      'Stamp: click anywhere on the CV to stamp it. Only you can see your stamps. Tap it again to put it down.',
-      'Stempel: klik ergens op het cv om te stempelen. Alleen jij ziet je stempels. Tik nog eens om hem weg te leggen.',
-    ),
   pen: () =>
     tr(
       'Pen: draw on my CV, I don’t mind. Only you can see it. Tap it again to put it down.',
@@ -239,15 +229,10 @@ setupShortcuts({
 
 setupPostcard(
   (text) => toast(text),
-  () => {
-    const n = stamps.count
-    if (getLang() === 'nl') {
-      const stamped = n ? ` en je stempelde mijn cv ${n} keer` : ''
-      return `P.S. Je vond ${progress.size} van de ${order.length} verhalen${stamped}.`
-    }
-    const stamped = n ? `, and you stamped my CV ${n} time${n === 1 ? '' : 's'}` : ''
-    return `P.S. You found ${progress.size} of ${order.length} stories${stamped}.`
-  },
+  () =>
+    getLang() === 'nl'
+      ? `P.S. Je vond ${progress.size} van de ${order.length} verhalen.`
+      : `P.S. You found ${progress.size} of ${order.length} stories.`,
 )
 
 setupClock()

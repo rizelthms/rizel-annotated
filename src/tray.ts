@@ -4,11 +4,10 @@ import { onLang, say } from './i18n'
 
 const LABELS: Record<Tool, string> = {
   hand: 'Pencil case',
-  stamp: 'Stamp',
   pen: 'Pen',
 }
 
-/** Wires the pencil case: tap a tool (or press 1–2) to pick it up, again to put it down. */
+/** Wires the pencil case: tap a tool (or press its number) to pick it up, again to put it down. */
 export function setupTray(onClear: (tool: Tool) => void) {
   const tray = document.querySelector<HTMLElement>('.tray')!
   const buttons = [...tray.querySelectorAll<HTMLButtonElement>('[data-tool]')]
