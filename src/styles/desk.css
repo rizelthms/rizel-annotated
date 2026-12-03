@@ -347,6 +347,8 @@
 /* ---------- postcard ---------- */
 
 .postcard-wrap {
+  /* the card's own width, so its type can size to it */
+  container-type: inline-size;
   max-width: 40rem;
   margin: 5rem auto 0;
   text-align: center;
@@ -387,8 +389,15 @@
   color: #fff;
 }
 .postcard__greet {
-  font: 800 var(--text-postcard-greet) / 0.9 var(--font-display);
+  /* never wider than the card: Dutch "kennismaken." is about 6.5em long,
+     so it gets a smaller cap than English "connect." */
+  --fit: 20cqi;
+  font: 800 min(var(--text-postcard-greet), var(--fit)) / 0.9 var(--font-display);
   letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+:lang(nl) .postcard__greet {
+  --fit: 13cqi;
 }
 .postcard__small {
   margin-top: 0.6rem;

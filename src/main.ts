@@ -52,7 +52,7 @@ const tallyFound = document.querySelector<HTMLElement>('[data-tally-found]')!
 const tallyTotal = document.querySelector<HTMLElement>('[data-tally-total]')!
 const tallyInk = document.querySelector<HTMLElement>('.tally__ink')!
 
-const progress = createProgress(order.length, (found, total) => {
+const progress = createProgress(order, (found, total) => {
   tallyFound.textContent = String(found)
   tallyTotal.textContent = String(total)
   tallyInk.style.setProperty('--p', String(found / total))

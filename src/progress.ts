@@ -2,17 +2,20 @@
 
 const KEY = 'annotated:found'
 
-function read(): Set<string> {
+/** What was saved, minus stories that have since left the page. */
+function read(ids: string[]): Set<string> {
   try {
     const raw = localStorage.getItem(KEY)
-    return new Set(raw ? (JSON.parse(raw) as string[]) : [])
+    const saved = new Set(raw ? (JSON.parse(raw) as string[]) : [])
+    return new Set(ids.filter((id) => saved.has(id)))
   } catch {
     return new Set()
   }
 }
 
-export function createProgress(total: number, onChange: (found: number, total: number) => void) {
-  const found = read()
+export function createProgress(ids: string[], onChange: (found: number, total: number) => void) {
+  const total = ids.length
+  const found = read(ids)
   const save = () => {
     try {
       localStorage.setItem(KEY, JSON.stringify([...found]))
