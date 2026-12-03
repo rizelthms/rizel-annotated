@@ -1,69 +1,102 @@
 /**
- * The wiper's hand, drawn like the avatar: flat skin with soft shade and
- * highlight shapes, blush on the knuckles, glossy pink nails, gold rings and
- * a pink knit sleeve. It's a still picture; everything that moves on it is
- * done by transforming the whole thing.
+ * The wiper's hand, drawn like the avatar: flat skin with one soft shade on
+ * the side away from the light, blush on the knuckles, glossy pink nails, a
+ * gold ring and bangle, and a pink knit sleeve. It's a still picture; all of
+ * its movement comes from moving the whole thing.
+ *
+ * The arm is drawn pointing straight down from the sponge and runs far past
+ * the drawing, so wherever the hand is it reaches off the edge of the screen.
  */
 
 /** The drawing's size, and the sponge's middle within it: the point the animation moves. */
 export const VIEW = { width: 300, height: 420 }
-export const SPONGE = { x: 150, y: 100, radius: 100 }
+export const SPONGE = { x: 150, y: 118, radius: 100 }
 
 const SKIN = '#c88a62'
-const SHADE = '#b5774f'
+const SHADE = '#a96b45'
 const DEEP = '#9b5f3f'
 const LIGHT = '#dba27b'
 const BLUSH = '#ff6fa8'
 const POLISH = '#e8457f'
+const GLOSS = '#ff8cc4'
 const GOLD = '#f2b705'
+const GOLD_LIGHT = '#ffe27a'
+const KNIT = '#ff4fa3'
+const KNIT_SHADE = '#e23d8f'
+const KNIT_DEEP = '#d42f6e'
+const ARM_END = 6000
 
 const n = (v: number) => +v.toFixed(1)
 
-/** A rounded finger from `base` up to `tip`, `w` across, narrowing a touch to the tip. */
-const digit = (cx: number, tip: number, base: number, w: number) => {
-  const r = w / 2
-  const t = r * 0.88
-  const mid = base - (base - tip) * 0.55
-  return `M${n(cx - r)} ${base}C${n(cx - r)} ${n(mid)} ${n(cx - t)} ${n(tip + t * 1.6)} ${n(cx - t)} ${n(tip + t)}A${n(t)} ${n(t)} 0 0 1 ${n(cx + t)} ${n(tip + t)}C${n(cx + t)} ${n(tip + t * 1.6)} ${n(cx + r)} ${n(mid)} ${n(cx + r)} ${base}Z`
+interface Digit {
+  /** Where it joins the hand. */
+  x: number
+  y: number
+  /** Degrees it leans from straight up. */
+  lean: number
+  length: number
+  base: number
+  tip: number
 }
 
-/** One finger lying flat: shaded edge, a highlight, wrinkles over the joints, a polished nail, maybe a ring. */
-function finger(cx: number, tip: number, base: number, w: number, tilt: number, ring = false) {
-  const r = w / 2
-  const len = base - tip
-  const crease = (at: number, rings: number) =>
-    Array.from({ length: rings }, (_, i) => {
-      const y = tip + len * at + i * 3.4
-      const half = r * (0.42 - i * 0.07)
-      return `M${n(cx - half)} ${n(y)}q${n(half)} -2.4 ${n(half * 2)} 0`
-    }).join('')
-  const nail = { top: tip + 4, bottom: tip + len * 0.27, half: r * 0.6 }
-  const nailPath = `M${n(cx - nail.half)} ${n(nail.bottom)}V${n(nail.top + nail.half)}Q${n(cx - nail.half)} ${n(nail.top)} ${cx} ${n(nail.top)}Q${n(cx + nail.half)} ${n(nail.top)} ${n(cx + nail.half)} ${n(nail.top + nail.half)}V${n(nail.bottom)}Q${cx} ${n(nail.bottom + 3)} ${n(cx - nail.half)} ${n(nail.bottom)}Z`
-  const band = base - len * 0.2
-  return `<g transform="rotate(${tilt} ${cx} ${base})">
-    <path fill="${SHADE}" d="${digit(cx, tip, base, w)}"/>
-    <path fill="${SKIN}" d="${digit(cx - r * 0.16, tip + 1.5, base, w * 0.74)}"/>
-    <path fill="${LIGHT}" opacity=".7" d="${digit(cx - r * 0.42, tip + len * 0.3, base - len * 0.12, w * 0.16)}"/>
-    <ellipse fill="${BLUSH}" opacity=".22" cx="${cx}" cy="${n(tip + len * 0.56)}" rx="${n(r * 0.6)}" ry="${n(len * 0.08)}"/>
-    <path fill="none" stroke="${DEEP}" stroke-width="1.3" stroke-linecap="round" opacity=".6" d="${crease(0.3, 2)}${crease(0.54, 3)}"/>
-    <path fill="${POLISH}" d="${nailPath}"/>
-    <ellipse fill="#fff" opacity=".7" cx="${n(cx - nail.half * 0.35)}" cy="${n(nail.top + (nail.bottom - nail.top) * 0.4)}" rx="${n(nail.half * 0.22)}" ry="${n((nail.bottom - nail.top) * 0.26)}"/>
+const thumb: Digit = { x: 106, y: 226, lean: -48, length: 78, base: 40, tip: 31 }
+/** Index to little finger, lying close together and fanning out a touch. */
+const fingers: Digit[] = [
+  { x: 108, y: 154, lean: -5, length: 104, base: 35, tip: 31 },
+  { x: 139, y: 147, lean: -1, length: 116, base: 36, tip: 32 },
+  { x: 169, y: 151, lean: 3.5, length: 106, base: 34, tip: 30 },
+  { x: 196, y: 163, lean: 8, length: 86, base: 30, tip: 26 },
+]
+const RING_FINGER = 2
+
+/** A finger pointing up from 0,0, sunk a little into the hand so the join doesn't show. */
+const outline = ({ length: l, base, tip }: Digit) => {
+  const b = base / 2
+  const t = tip / 2
+  return `M${-b} 14C${-b} ${n(-l * 0.5)} ${-t} ${n(-l * 0.72)} ${-t} ${n(-(l - t))}A${t} ${t} 0 0 1 ${t} ${n(-(l - t))}C${t} ${n(-l * 0.72)} ${b} ${n(-l * 0.5)} ${b} 14Z`
+}
+const place = (d: Digit, body: string) => `<g transform="translate(${d.x} ${d.y}) rotate(${d.lean})">${body}</g>`
+
+/** The top side of a finger: a highlight down the lit side, a soft knuckle line and a polished nail. */
+function detail(d: Digit, ring: boolean) {
+  const { length: l, tip } = d
+  const nail = { w: n(tip * 0.64), h: n(l * 0.24), top: -(l - 4) }
+  const joint = -l * 0.48
+  const half = tip * 0.22
+  return place(
+    d,
+    `<path fill="${LIGHT}" opacity=".6" d="M${n(-tip * 0.3)} ${n(-l * 0.2)}V${n(-l * 0.66)}" stroke="${LIGHT}" stroke-width="${n(tip * 0.16)}" stroke-linecap="round"/>
+    <path fill="none" stroke="${DEEP}" stroke-width="1.4" stroke-linecap="round" opacity=".32" d="M${n(-half)} ${n(joint)}q${n(half)} -3 ${n(half * 2)} 0"/>
+    <rect fill="${POLISH}" x="${n(-nail.w / 2)}" y="${n(nail.top)}" width="${nail.w}" height="${nail.h}" rx="${n(nail.w / 2)}"/>
+    <rect fill="${GLOSS}" x="${n(-nail.w / 2 + 2.5)}" y="${n(nail.top + 3)}" width="${n(nail.w * 0.3)}" height="${n(nail.h * 0.55)}" rx="${n(nail.w * 0.15)}"/>
+    <circle fill="#fff" opacity=".85" cx="${n(-nail.w * 0.18)}" cy="${n(nail.top + 4.5)}" r="1.8"/>
     ${
       ring
-        ? `<rect fill="${GOLD}" x="${n(cx - r - 1)}" y="${n(band - 4)}" width="${n(w + 2)}" height="8" rx="4"/><rect fill="#ffe27a" x="${n(cx - r * 0.6)}" y="${n(band - 2.6)}" width="${n(r * 0.5)}" height="2.4" rx="1.2"/>`
+        ? `<rect fill="${GOLD}" x="${n(-d.base / 2 - 1.5)}" y="${n(-l * 0.22)}" width="${n(d.base + 3)}" height="9" rx="4.5"/>
+    <rect fill="${GOLD_LIGHT}" x="${n(-d.base / 2 + 3)}" y="${n(-l * 0.22 + 2)}" width="${n(d.base * 0.35)}" height="2.6" rx="1.3"/>`
         : ''
-    }
-  </g>`
+    }`,
+  )
 }
 
-/** Lather piled on the sponge's edges: white puffs with a cool shadow under each. */
-const lather = (puffs: [number, number, number][]) =>
-  puffs
-    .map(
-      ([x, y, r]) =>
-        `<circle cx="${x}" cy="${y + r * 0.25}" r="${r}" fill="#cfe4f2"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${n(x - r * 0.35)}" cy="${n(y - r * 0.35)}" r="${n(r * 0.28)}" fill="#e9f4fb"/>`,
-    )
-    .join('')
+/** The back of the hand, from the knuckles down to the wrist. */
+const BACK = 'M91 154C90 194 98 238 112 268H196C208 236 214 204 214 170C202 152 186 142 158 141C130 140 110 144 91 154Z'
+const FOREARM = 'M112 260L110 304H198L196 260Z'
+
+/** The whole hand's outline in one colour, for its shadow and its shaded rim. */
+const silhouette = (fill: string) =>
+  `<g fill="${fill}">${[thumb, ...fingers].map((d) => place(d, `<path d="${outline(d)}"/>`)).join('')}<path d="${BACK}"/><path d="${FOREARM}"/></g>`
+
+/** A digit in skin with its far side in shade, so each finger stands apart from the next. */
+const rounded = (d: Digit) =>
+  place(
+    d,
+    `<path fill="${SHADE}" d="${outline(d)}"/><path fill="${SKIN}" transform="translate(${n(-d.base * 0.11)} 0)" d="${outline({ ...d, length: d.length - 1.5, base: d.base * 0.8, tip: d.tip * 0.8 })}"/>`,
+  )
+
+/** Little finger first, so each finger's shaded side lies over its neighbour; the back of the hand covers their roots. */
+const skin = () =>
+  `${rounded(thumb)}${[...fingers].reverse().map(rounded).join('')}<g fill="${SKIN}"><path d="${BACK}"/><path d="${FOREARM}"/></g>`
 
 /** Sponge pores, scattered the same way every time. */
 const noise = (i: number) => {
@@ -71,54 +104,61 @@ const noise = (i: number) => {
   return v - Math.floor(v)
 }
 const pores = Array.from(
-  { length: 60 },
+  { length: 70 },
   (_, i) =>
-    `<ellipse cx="${n(38 + noise(i) * 224)}" cy="${n(26 + noise(i + 99) * 150)}" rx="${n(1.4 + noise(i + 7) * 2.4)}" ry="${n(1 + noise(i + 3) * 1.4)}"/>`,
+    `<ellipse cx="${n(34 + noise(i) * 232)}" cy="${n(40 + noise(i + 99) * 156)}" rx="${n(1.4 + noise(i + 7) * 2.6)}" ry="${n(1 + noise(i + 3) * 1.5)}"/>`,
 ).join('')
 
+/** Lather piled on the sponge's edges: white puffs with a cool shadow under each. */
+const lather = (puffs: [number, number, number][]) =>
+  puffs
+    .map(
+      ([x, y, r]) =>
+        `<circle cx="${x}" cy="${n(y + r * 0.25)}" r="${r}" fill="#cfe4f2"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${n(x - r * 0.35)}" cy="${n(y - r * 0.35)}" r="${n(r * 0.28)}" fill="#e9f4fb"/>`,
+    )
+    .join('')
+
+/** A knit sleeve that runs off the drawing: a ribbed cuff, a shaded side and a few folds. */
+const SLEEVE = `
+  <path fill="${KNIT}" d="M96 330C130 324 180 324 214 330C228 420 240 520 246 640V${ARM_END}H62V640C68 520 80 420 96 330Z"/>
+  <path fill="${KNIT_SHADE}" d="M190 328C200 328 208 329 214 330C228 420 240 520 246 640V${ARM_END}H206V640C206 520 200 420 190 328Z"/>
+  <g fill="none" stroke="${KNIT_DEEP}" stroke-width="3" stroke-linecap="round" opacity=".22">
+    <path d="M92 400C110 392 126 396 136 410"/><path d="M84 470C104 460 124 466 132 482"/><path d="M168 380C182 372 196 378 204 392"/>
+    <path d="M176 540C192 530 210 536 220 552"/>
+  </g>
+  <path fill="${KNIT}" d="M100 292C136 284 174 284 208 292L216 340C176 332 132 332 92 340Z"/>
+  <path fill="none" stroke="${KNIT_DEEP}" stroke-width="3" stroke-linecap="round" opacity=".45" d="M112 294L106 334M130 290L127 332M148 289V331M166 289L168 331M184 290L187 332M200 293L205 334"/>
+  <path fill="none" stroke="#ff8cc4" stroke-width="3" stroke-linecap="round" d="M106 296C138 289 172 289 202 296"/>`
+
 export const HAND = `<svg viewBox="0 0 ${VIEW.width} ${VIEW.height}" aria-hidden="true">
-  <ellipse cx="160" cy="150" rx="150" ry="120" fill="#4a2a1c" opacity=".12"/>
-  <rect x="24" y="19" width="252" height="176" rx="30" fill="#3aa76d"/>
-  <rect x="24" y="12" width="252" height="176" rx="30" fill="#ffd84d"/>
-  <rect x="34" y="18" width="232" height="34" rx="17" fill="#ffe88a"/>
+  <rect x="30" y="44" width="256" height="176" rx="34" fill="#4a2a1c" opacity=".12"/>
+  <rect x="22" y="38" width="256" height="176" rx="32" fill="#3aa76d"/>
+  <rect x="22" y="30" width="256" height="176" rx="32" fill="#ffd84d"/>
+  <rect x="34" y="36" width="232" height="30" rx="15" fill="#ffe88a"/>
   <g fill="#f2bd2c" opacity=".7">${pores}</g>
 
-  <path fill="#7a4a33" opacity=".22" d="M84 190C80 150 250 146 252 190C256 236 240 280 222 316L104 316C96 280 88 240 84 190Z"/>
-
-  <path fill="#ff4fa3" d="M88 400C140 392 196 392 250 402L300 1000H40Z"/>
-  <path fill="#d42f6e" opacity=".35" d="M88 400C110 398 120 397 140 396L120 1000H40Z"/>
-  <path fill="${SHADE}" d="M112 290C110 320 106 340 104 360H226C222 340 218 318 216 288Z"/>
-  <path fill="${SKIN}" d="M122 292C120 320 118 340 116 360H206C204 340 200 318 198 290Z"/>
-  ${finger(108, 172, 292, 44, -38)}
-  <path fill="${SHADE}" d="M86 178C84 150 240 146 244 182C248 222 236 262 218 300C182 314 142 314 110 300C98 266 88 226 86 178Z"/>
-  <path fill="${SKIN}" d="M96 180C96 156 226 154 230 184C232 222 222 258 206 292C176 302 146 302 118 292C106 260 98 224 96 180Z"/>
-  <ellipse fill="${LIGHT}" opacity=".6" cx="138" cy="214" rx="34" ry="44"/>
-  ${finger(112, 52, 188, 34, -7)}
-  ${finger(151, 36, 180, 36, -1)}
-  ${finger(189, 50, 184, 33, 5, true)}
-  ${finger(224, 82, 192, 28, 12)}
-  <g fill="${LIGHT}" opacity=".75">
-    <ellipse cx="114" cy="180" rx="12" ry="7"/><ellipse cx="152" cy="174" rx="13" ry="7"/>
-    <ellipse cx="189" cy="178" rx="11" ry="6"/><ellipse cx="222" cy="188" rx="9" ry="5"/>
+  <g transform="translate(4 6)" opacity=".3">${silhouette('#7a4a33')}</g>
+  <g transform="translate(3 3)">${silhouette(SHADE)}</g>
+  ${skin()}
+  <path fill="${LIGHT}" opacity=".25" d="M112 166C128 156 160 154 176 160C170 196 150 226 124 238C114 214 110 190 112 166Z"/>
+  <g fill="${BLUSH}" opacity=".18">
+    <ellipse cx="108" cy="163" rx="12" ry="6"/><ellipse cx="140" cy="156" rx="13" ry="6"/><ellipse cx="171" cy="160" rx="11" ry="6"/>
   </g>
-  <g fill="${BLUSH}" opacity=".2">
-    <ellipse cx="116" cy="186" rx="13" ry="7"/><ellipse cx="154" cy="181" rx="14" ry="7"/><ellipse cx="190" cy="185" rx="12" ry="6"/>
-  </g>
+  ${detail(thumb, false)}
+  ${fingers.map((f, i) => detail(f, i === RING_FINGER)).join('')}
 
-  <rect x="106" y="326" width="118" height="14" rx="7" fill="${GOLD}"/>
-  <rect x="122" y="329" width="38" height="4" rx="2" fill="#ffe27a"/>
-  <path fill="#ff4fa3" d="M98 352C140 342 190 342 232 352L240 408C190 398 140 398 92 408Z"/>
-  <path fill="none" stroke="#d42f6e" stroke-width="3" stroke-linecap="round" opacity=".55" d="M112 356L108 402M134 352L132 398M156 350V397M178 350L180 397M200 352L202 398M222 356L226 402"/>
-  <path fill="none" stroke="#ff8cc4" stroke-width="2.5" stroke-linecap="round" d="M104 360C150 350 186 350 226 358"/>
+  ${SLEEVE}
+  <rect x="106" y="270" width="98" height="13" rx="6.5" fill="${GOLD}"/>
+  <rect x="120" y="273" width="34" height="3.5" rx="1.75" fill="${GOLD_LIGHT}"/>
 
   ${lather([
-    [30, 34, 14],
-    [16, 60, 10],
-    [48, 16, 9],
-    [272, 44, 12],
-    [286, 70, 8],
-    [262, 20, 7],
-    [270, 176, 11],
-    [36, 180, 9],
+    [28, 52, 14],
+    [16, 78, 9],
+    [52, 30, 10],
+    [274, 58, 12],
+    [286, 84, 8],
+    [258, 34, 8],
+    [270, 196, 11],
+    [36, 200, 9],
   ])}
 </svg>`
