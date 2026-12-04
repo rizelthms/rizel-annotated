@@ -73,7 +73,7 @@ function openStory(id: string) {
   }
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
-    celebrate(mark)
+    celebrate()
     toast(
       tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
       { doodle: 'star', ms: 8000 },

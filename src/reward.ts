@@ -1,38 +1,37 @@
 import { SPARK } from './avatar'
 
 /**
- * Highlighter confetti: when the last story opens, the line bursts into little
- * marker swipes, doodle stars and sparkles that arc up, flutter and drift down.
- * One canvas over the page, gone again when the last piece fades.
+ * Gold confetti: when the last story opens, the whole page celebrates. Gold
+ * foil and streamers shoot up from both bottom corners while a shower of foil,
+ * stars and glitter falls across the full width. Foil catches the light as it
+ * tumbles. One fixed canvas over the page, gone again when the last piece fades.
  */
 
-type Rgb = [number, number, number]
-type Kind = 'swipe' | 'star' | 'spark'
+export type Kind = 'foil' | 'streamer' | 'star' | 'spark' | 'glitter'
 
-interface Bit {
+export interface Bit {
   kind: Kind
-  x: number // page coordinates, so the burst stays on its line while the page scrolls
+  x: number // screen coordinates: the celebration fills the window, wherever you've scrolled
   y: number
   vx: number
   vy: number
   angle: number
   spin: number
-  flip: number // phase of the paper-like tumble
+  flip: number // phase of the tumble; foil is brightest when it faces you
   flipRate: number
   sway: number
   drag: number
   size: number
-  colour: string
+  hue: number // a few golds, from warm honey to pale champagne
   born: number
   life: number
 }
 
-const GRAVITY = 1500 // px/s²
+const GRAVITY = 1400 // px/s²
 const STAR_D = 'M12 1.5c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9Z' // the cursor's sparkle, centred at 12,10.5
-// the avatar's four-point glint (SPARK) is centred at 0,0
 let shapes: { star: Path2D; spark: Path2D } | undefined
 
-export function celebrate(mark: HTMLElement) {
+export function celebrate() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const canvas = document.createElement('canvas')
   canvas.className = 'confetti'
@@ -42,9 +41,7 @@ export function celebrate(mark: HTMLElement) {
   if (!ctx) return canvas.remove()
   shapes ??= { star: new Path2D(STAR_D), spark: new Path2D(SPARK) }
 
-  const marker = getComputedStyle(mark).getPropertyValue('--marker').trim() || '#ff4fa3'
-  const palette = tintsOf(toRgb(marker))
-  const bits = calm ? gentle(mark, palette) : burst(mark, palette)
+  const bits = calm ? twinkle(innerWidth, innerHeight) : launch(innerWidth, innerHeight)
 
   let dpr = 0
   let w = 0
@@ -77,7 +74,7 @@ export function celebrate(mark: HTMLElement) {
       }
       if (age > b.life) continue
       if (!calm) step(b, dt, age)
-      if (b.y - scrollY > h + 60) {
+      if (b.y > h + 40) {
         b.life = 0 // fell off the bottom
         continue
       }
@@ -88,169 +85,155 @@ export function celebrate(mark: HTMLElement) {
     else canvas.remove()
   }
   requestAnimationFrame(frame)
-  // Never outstay the burst, even if a hidden tab stops the frames.
-  setTimeout(() => canvas.remove(), 4000)
+  // Never outstay the party, even if a hidden tab stops the frames.
+  setTimeout(() => canvas.remove(), 7000)
 }
 
 function step(b: Bit, dt: number, age: number) {
   const k = Math.exp(-b.drag * dt)
   b.vx *= k
   b.vy = b.vy * k + GRAVITY * dt
-  // Light pieces sway side to side once they start falling, like paper does.
-  if (b.vy > 0) b.vx += Math.sin(age * 7 + b.flip) * b.sway * dt
+  // Light pieces sway side to side once they start falling, like foil does.
+  if (b.vy > 0) b.vx += Math.sin(age * 6 + b.flip) * b.sway * dt
   b.x += b.vx * dt
   b.y += b.vy * dt
   b.angle += b.spin * dt
-  b.spin *= Math.exp(-0.6 * dt)
+  b.spin *= Math.exp(-0.5 * dt)
   b.flip += b.flipRate * dt
+}
+
+/** Gold under a light: deep amber when foil turns edge-on, pale champagne when it faces you. */
+export function gold(hue: number, shine: number) {
+  return `hsl(${hue} ${Math.round(88 - shine * 18)}% ${Math.round(34 + shine * 50)}%)`
 }
 
 function draw(ctx: CanvasRenderingContext2D, b: Bit, age: number, dpr: number) {
   const p = age / b.life
-  const pop = Math.min(1, age / 0.12) // grow in over the first few frames
-  ctx.globalAlpha = Math.min(1, (1 - p) / 0.35) * Math.min(1, age / 0.05)
+  const pop = Math.min(1, age / 0.1) // grow in over the first few frames
+  ctx.globalAlpha = Math.min(1, (1 - p) / 0.3) * Math.min(1, age / 0.05)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  ctx.translate(b.x - scrollX, b.y - scrollY)
+  ctx.translate(b.x, b.y)
   ctx.rotate(b.angle)
+  const facing = Math.abs(Math.cos(b.flip))
 
-  if (b.kind === 'swipe') {
-    // A short chisel-tip swipe, tumbling: squash it across its width as it turns over.
-    const tumble = Math.cos(b.flip)
-    ctx.scale(pop, pop * (0.25 + 0.75 * Math.abs(tumble)))
+  if (b.kind === 'foil') {
+    // A little square of foil, tumbling: it squashes as it turns and flashes when it faces you.
+    ctx.scale(pop, pop * (0.15 + 0.85 * facing))
+    ctx.fillStyle = gold(b.hue, facing)
+    ctx.fillRect(-b.size / 2, -b.size * 0.35, b.size, b.size * 0.7)
+    if (facing > 0.93) glint(ctx, b.size * 0.9)
+  } else if (b.kind === 'streamer') {
+    // A curly ribbon of gold, its curl rolling as it falls.
+    const curl = Math.sin(b.flip) * b.size * 0.35
+    ctx.scale(pop, pop)
     ctx.lineCap = 'round'
-    ctx.strokeStyle = b.colour
-    ctx.lineWidth = b.size * 0.32
+    ctx.lineWidth = b.size * 0.16
+    ctx.strokeStyle = gold(b.hue, 0.35 + 0.6 * facing)
     ctx.beginPath()
-    ctx.moveTo(-b.size / 2, b.size * 0.06)
-    ctx.quadraticCurveTo(0, -b.size * 0.08, b.size / 2, 0)
-    ctx.stroke()
-    // where the pen paused, the ink went over twice
-    ctx.globalAlpha *= 0.45
-    ctx.beginPath()
-    ctx.moveTo(b.size * 0.28, 0)
-    ctx.lineTo(b.size / 2, 0)
+    ctx.moveTo(-b.size / 2, 0)
+    ctx.bezierCurveTo(-b.size / 6, -curl, b.size / 6, curl, b.size / 2, 0)
     ctx.stroke()
   } else if (b.kind === 'star') {
-    const s = (b.size / 21) * pop * (0.8 + 0.2 * Math.abs(Math.cos(b.flip)))
+    const s = (b.size / 21) * pop * (0.75 + 0.25 * facing)
     ctx.scale(s, s)
     ctx.translate(-12, -10.5)
-    ctx.fillStyle = b.colour
-    ctx.strokeStyle = '#fff'
-    ctx.lineWidth = 1.6
-    ctx.lineJoin = 'round'
+    ctx.shadowColor = 'rgba(255, 214, 102, 0.9)'
+    ctx.shadowBlur = 10
+    ctx.fillStyle = gold(b.hue, 0.45 + 0.5 * facing)
     ctx.fill(shapes!.star)
-    ctx.stroke(shapes!.star)
-  } else {
-    const twinkle = 0.65 + 0.35 * Math.sin(age * 16 + b.flip)
-    const s = (b.size / 12) * pop * twinkle
+    ctx.shadowBlur = 0
+  } else if (b.kind === 'spark') {
+    const tw = 0.55 + 0.45 * Math.sin(age * 14 + b.flip)
+    const s = (b.size / 12) * pop * tw
     ctx.scale(s, s)
-    ctx.shadowColor = b.colour
-    ctx.shadowBlur = 8
-    ctx.fillStyle = '#fff'
+    ctx.shadowColor = '#ffd45e'
+    ctx.shadowBlur = 12
+    ctx.fillStyle = '#fffbe6'
     ctx.fill(shapes!.spark)
     ctx.shadowBlur = 0
+  } else {
+    // Glitter: a speck that winks in and out as it catches the light.
+    const tw = Math.max(0, Math.sin(age * 18 + b.flip))
+    ctx.globalAlpha *= 0.35 + 0.65 * tw
+    ctx.fillStyle = gold(b.hue, 0.5 + 0.5 * tw)
+    ctx.beginPath()
+    ctx.arc(0, 0, b.size * pop, 0, Math.PI * 2)
+    ctx.fill()
+    if (tw > 0.9) glint(ctx, b.size * 4)
   }
 }
 
-/** Where on the page the line sits: the burst comes out of its top edge. */
-function origin(mark: HTMLElement) {
-  const r = mark.getBoundingClientRect()
-  return { left: r.left + scrollX, top: r.top + scrollY, width: Math.max(r.width, 24), height: r.height }
+/** A quick white cross of light, the flash you see on real foil and glitter. */
+function glint(ctx: CanvasRenderingContext2D, r: number) {
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'
+  ctx.lineWidth = 1.2
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  ctx.moveTo(-r / 2, 0)
+  ctx.lineTo(r / 2, 0)
+  ctx.moveTo(0, -r / 2)
+  ctx.lineTo(0, r / 2)
+  ctx.stroke()
 }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
-const pick = <T>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
+const HUES = [38, 42, 45, 48, 52]
 
-function burst(mark: HTMLElement, palette: string[]): Bit[] {
-  const o = origin(mark)
-  const small = innerWidth < 600
-  const count = small ? 46 : 72
-  const reach = small ? 0.8 : 1
-  const [ink, ...tints] = palette
-  return Array.from({ length: count }, (_, i): Bit => {
-    const kind: Kind = i % 6 === 0 ? 'star' : i % 5 === 0 ? 'spark' : 'swipe'
-    // Mostly up, fanned out, with the outer pieces thrown wider and lower.
-    const spread = rand(-1, 1)
-    const angle = -Math.PI / 2 + spread * 1.05
-    const speed = rand(520, 1050) * reach * (1 - 0.25 * Math.abs(spread))
-    return {
-      kind,
-      x: o.left + rand(0.1, 0.9) * o.width,
-      y: o.top + o.height * rand(0.2, 0.6),
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      angle: rand(0, Math.PI * 2),
-      spin: rand(-9, 9),
-      flip: rand(0, Math.PI * 2),
-      flipRate: kind === 'swipe' ? rand(6, 14) : rand(2, 5),
-      sway: kind === 'swipe' ? rand(160, 340) : rand(60, 140),
-      drag: kind === 'swipe' ? rand(2.4, 3.4) : kind === 'star' ? rand(1.6, 2.2) : rand(2.8, 3.6),
-      size: kind === 'swipe' ? rand(16, 26) : kind === 'star' ? rand(13, 19) : rand(9, 14),
-      colour: kind === 'spark' ? ink : i % 3 === 0 ? pick(tints) : ink,
-      born: i < count * 0.8 ? 0 : 0.14, // a little second pop
-      life: rand(2.1, 2.8),
-    }
-  })
+function piece(kind: Kind, x: number, y: number, vx: number, vy: number, born: number, life: number): Bit {
+  return {
+    kind,
+    x,
+    y,
+    vx,
+    vy,
+    angle: rand(0, Math.PI * 2),
+    spin: rand(-8, 8),
+    flip: rand(0, Math.PI * 2),
+    flipRate: kind === 'foil' ? rand(5, 12) : kind === 'streamer' ? rand(3, 6) : rand(2, 5),
+    sway: kind === 'glitter' ? rand(20, 60) : kind === 'foil' ? rand(120, 280) : rand(60, 160),
+    drag: kind === 'foil' ? rand(2.2, 3.2) : kind === 'glitter' ? rand(3.5, 5) : rand(1.6, 2.6),
+    size:
+      kind === 'foil' ? rand(9, 15) : kind === 'streamer' ? rand(22, 36) : kind === 'star' ? rand(14, 22) : kind === 'spark' ? rand(9, 15) : rand(1.2, 2.4),
+    hue: HUES[Math.floor(Math.random() * HUES.length)],
+    born,
+    life,
+  }
 }
 
-/** Reduced motion: a few sparkles glow in place over the line and fade. */
-function gentle(mark: HTMLElement, palette: string[]): Bit[] {
-  const o = origin(mark)
-  return Array.from({ length: 6 }, (_, i): Bit => ({
-    kind: i % 3 === 0 ? 'star' : 'spark',
-    x: o.left + ((i + 0.5) / 6) * o.width,
-    y: o.top - 10 + (i % 2) * 6,
-    vx: 0,
-    vy: 0,
+const MIX: Kind[] = ['foil', 'foil', 'foil', 'glitter', 'glitter', 'glitter', 'streamer', 'star', 'spark']
+const mix = (i: number) => MIX[i % MIX.length]
+
+/**
+ * The whole window celebrates: two cannons fire up and inward from the bottom
+ * corners, then a shower falls from above across the full width.
+ */
+export function launch(w: number, h: number): Bit[] {
+  const small = w < 600
+  const perCannon = small ? 55 : 95
+  const shower = small ? 70 : 140
+  const bits: Bit[] = []
+  for (const side of [-1, 1]) {
+    // side -1 is the left cannon, aiming up and to the right
+    const x0 = side < 0 ? 0 : w
+    for (let i = 0; i < perCannon; i++) {
+      const angle = -Math.PI / 2 - side * (small ? rand(0.08, 0.32) : rand(0.25, 0.75)) // narrow screens: aim steeper so it stays on screen
+      const speed = rand(0.8, 1.25) * Math.max(h, 560) * 2.6
+      const b = piece(mix(i), x0, h + 10, Math.cos(angle) * speed, Math.sin(angle) * speed, i < perCannon * 0.7 ? 0 : 0.18, rand(4, 5))
+      b.drag *= 0.6 // fired hard enough to reach the top of the window
+      bits.push(b)
+    }
+  }
+  for (let i = 0; i < shower; i++) {
+    bits.push(piece(mix(i + 1), rand(0, w), rand(-h * 0.5, -20), rand(-40, 40), rand(0, 160), rand(0.35, 1.6), rand(4, 5)))
+  }
+  return bits
+}
+
+/** Reduced motion: gold sparkles glow in place across the window and fade. */
+export function twinkle(w: number, h: number): Bit[] {
+  return Array.from({ length: 18 }, (_, i): Bit => ({
+    ...piece(i % 3 === 0 ? 'star' : 'spark', ((i % 6) + 0.5) * (w / 6) + rand(-20, 20), (Math.floor(i / 6) + 0.5) * (h / 3) + rand(-30, 30), 0, 0, i * 0.04, 1.8),
     angle: 0,
     spin: 0,
-    flip: i,
-    flipRate: 0,
-    sway: 0,
-    drag: 0,
-    size: i % 3 === 0 ? 14 : 10,
-    colour: palette[i % palette.length],
-    born: i * 0.05,
-    life: 1.4,
   }))
-}
-
-/* ---------- colour ---------- */
-
-/** Any CSS colour to RGB, by painting one pixel with it. */
-function toRgb(colour: string): Rgb {
-  const c = document.createElement('canvas')
-  c.width = c.height = 1
-  const x = c.getContext('2d', { willReadFrequently: true })
-  if (!x) return [255, 79, 163]
-  x.fillStyle = colour
-  x.fillRect(0, 0, 1, 1)
-  const [r, g, b] = x.getImageData(0, 0, 1, 1).data
-  return [r, g, b]
-}
-
-/** The theme's marker, then two friends: a neighbour on the colour wheel and its opposite, kept bright. */
-export function tintsOf([r, g, b]: Rgb): string[] {
-  const [h, s, l] = toHsl(r, g, b)
-  const sat = Math.max(s, 55)
-  const light = Math.min(Math.max(l, 55), 72)
-  return [
-    `rgb(${r} ${g} ${b})`,
-    `hsl(${Math.round((h + 40) % 360)} ${sat}% ${light}%)`,
-    `hsl(${Math.round((h + 180) % 360)} ${sat}% ${light}%)`,
-  ]
-}
-
-export function toHsl(r: number, g: number, b: number): [number, number, number] {
-  r /= 255
-  g /= 255
-  b /= 255
-  const max = Math.max(r, g, b)
-  const min = Math.min(r, g, b)
-  const l = (max + min) / 2
-  const d = max - min
-  if (!d) return [0, 0, Math.round(l * 100)]
-  const s = d / (1 - Math.abs(2 * l - 1))
-  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
-  return [Math.round((h * 60 + 360) % 360), Math.round(s * 100), Math.round(l * 100)]
 }
