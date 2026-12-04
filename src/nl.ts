@@ -29,8 +29,9 @@ export const NL: Record<string, string> = {
   'the Netherlands': 'Nederland',
   'back home in the UAE': 'thuis in de VAE',
   'From the front desk to the': 'Van de balie naar de',
-  'I’m a software engineer at IACT in the Netherlands. My first job was at the reception desk of my grandma’s salon. Now I build the software that businesses like hers run on.':
-    'Ik ben software engineer bij IACT in Nederland. Mijn eerste baan was aan de balie van de salon van mijn oma. Nu bouw ik de software waar bedrijven zoals het hare op draaien.',
+  'I’m a software engineer at IACT in the Netherlands.': 'Ik ben software engineer bij IACT in Nederland.',
+  'My first job was at the reception desk of my grandma’s salon.': 'Mijn eerste baan was aan de balie van de salon van mijn oma.',
+  'Now I build the software that businesses like hers run on.': 'Nu bouw ik de software waar bedrijven zoals het hare op draaien.',
   'Ship real features.': 'Echte features opleveren.',
   'Write clear code.': 'Duidelijke code schrijven.',
   'Improve systems.': 'Systemen beter maken.',
@@ -127,8 +128,10 @@ export const NL: Record<string, string> = {
   'Have something interesting in mind?': 'Heb je iets interessants in gedachten?',
   'Let’s connect.': 'Laten we kennismaken.',
   'Greetings from the Netherlands': 'Groetjes uit Nederland',
-  'Thanks for reading this far. Got an idea, a side project, or just want to talk? Send me a message. I’d love to hear from you.':
-    'Bedankt dat je zo ver hebt gelezen. Heb je een idee, een zijproject, of wil je gewoon even praten? Stuur me een bericht. Ik hoor graag van je.',
+  'Thanks for reading this far.': 'Bedankt dat je zo ver hebt gelezen.',
+  'Got an idea, a side project, or just want to talk? Send me a message.':
+    'Heb je een idee, een zijproject, of wil je gewoon even praten? Stuur me een bericht.',
+  'I’d love to hear from you.': 'Ik hoor graag van je.',
   'To:': 'Aan:',
   you: 'jou',
   'tap the card to turn it over': 'tik op de kaart om hem om te draaien',
