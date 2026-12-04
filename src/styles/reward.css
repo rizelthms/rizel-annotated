@@ -1,0 +1,99 @@
+/* ---------- reward: the boarding pass, stamped ARRIVED ---------- */
+
+.pass.is-arrived {
+  position: relative;
+}
+
+/* The ink lives inside the pass, so it travels with it when dragged. */
+.pass__ink {
+  z-index: 4;
+}
+
+.stamp--arrived {
+  --stamp: #c41f3a;
+  left: 58%;
+  top: 56%;
+  rotate: -11deg;
+  padding: 0.25rem 0.75rem 0.3rem;
+  border-width: 4px;
+  border-radius: 8px;
+  font-size: 1.65rem;
+  letter-spacing: 0.12em;
+  opacity: 0.86;
+  /* a heavier hand on the left edge, like a stamp pressed a little crooked */
+  box-shadow: inset 3px 0 0 -1px var(--stamp);
+}
+[data-theme='pixels'] .stamp--arrived {
+  --stamp: #ff5577;
+}
+.stamp--arrived.is-fresh {
+  animation: arrive 0.42s var(--ease-out) both;
+}
+@keyframes arrive {
+  from {
+    scale: 2.2;
+    opacity: 0;
+    rotate: -20deg;
+  }
+  55% {
+    scale: 0.92;
+    opacity: 0.95;
+    rotate: -10deg;
+  }
+  75% {
+    scale: 1.03;
+  }
+}
+
+/* The pass takes the blow: squashed flat, then springs back. */
+.pass.is-thunked {
+  animation: pass-squash 0.5s var(--ease-out);
+}
+@keyframes pass-squash {
+  0%,
+  40% {
+    scale: 1;
+  }
+  52% {
+    scale: 1.05 0.9;
+  }
+  70% {
+    scale: 0.98 1.04;
+  }
+  85% {
+    scale: 1.01 0.99;
+  }
+}
+
+/* A gold star for the visitor: a little upgrade tag after the label. */
+.pass__upgrade {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #f3c443;
+  color: #4a3400;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  rotate: 3deg;
+  box-shadow: 0 1px 0 rgb(120 80 0 / 0.35);
+  animation: upgrade-in 0.45s 0.35s var(--ease-out) both;
+}
+@keyframes upgrade-in {
+  from {
+    scale: 0;
+    rotate: -30deg;
+  }
+  70% {
+    scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp--arrived.is-fresh,
+  .pass.is-thunked,
+  .pass__upgrade {
+    animation: none;
+  }
+}

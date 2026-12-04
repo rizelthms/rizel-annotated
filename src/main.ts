@@ -9,6 +9,7 @@ import './styles/demos.css'
 import './styles/desk.css'
 import './styles/tray.css'
 import './styles/tools.css'
+import './styles/reward.css'
 import './styles/wipe.css'
 import './styles/intro.css'
 import './styles/cursor.css'
@@ -38,6 +39,7 @@ import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
 import { setupToast } from './toast'
 import { setupSong } from './song'
+import { stampBoardingPass } from './reward'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -72,9 +74,10 @@ function openStory(id: string) {
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
     toast(
-      tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
+      tr('You read every story, so you have arrived. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen, dus je bent aangekomen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
       { doodle: 'star', ms: 8000 },
     )
+    void stampBoardingPass()
   }
 }
 
