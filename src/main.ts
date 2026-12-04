@@ -12,6 +12,7 @@ import './styles/tools.css'
 import './styles/wipe.css'
 import './styles/intro.css'
 import './styles/cursor.css'
+import './styles/reward.css'
 import './styles/print.css'
 
 import { highlight, setupHighlighter } from './highlighter'
@@ -38,6 +39,7 @@ import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
 import { setupToast } from './toast'
 import { setupSong } from './song'
+import { flyPaperPlane } from './reward'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -71,10 +73,16 @@ function openStory(id: string) {
   }
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
-    toast(
-      tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
-      { doodle: 'star', ms: 8000 },
-    )
+    flyPaperPlane({
+      onLanded: () =>
+        toast(
+          tr(
+            'You read every story. Thank you! A paper plane turned the postcard over for you. Say hi: rizel.a@icloud.com',
+            'Je hebt elk verhaal gelezen. Dankjewel! Een papieren vliegtuigje draaide de ansichtkaart voor je om. Zeg hoi: rizel.a@icloud.com',
+          ),
+          { doodle: 'star', ms: 8000 },
+        ),
+    })
   }
 }
 

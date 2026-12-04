@@ -7,7 +7,7 @@
  */
 import { load, press, release, setPath } from 'button-sounds'
 import { onLang, tr } from './i18n'
-import { penScratch, spongeSwish, squeak, stampSound, type Rub } from './foley'
+import { paperWhoosh, penScratch, spongeSwish, squeak, stampSound, type Rub } from './foley'
 
 // Only the files below are copied into public/sounds.
 const SOUNDS = {
@@ -91,6 +91,15 @@ function held(make: () => Rub): Rub {
 export const scratch = () => held(penScratch)
 /** The sponge scrubbing, for one wipe. */
 export const swish = () => held(spongeSwish)
+/** Air over a paper plane's wings, for one flight. */
+export const whoosh = () => held(paperWhoosh)
+/** The postcard turning over on its own, when the paper plane lands on it. */
+export function cardTurn() {
+  if (muted) return
+  ring()
+  press(SOUNDS.card, { volume: VOLUME, playbackRate: pitch() })
+  setTimeout(() => release(SOUNDS.card, { volume: VOLUME, playbackRate: pitch() }), 140)
+}
 /** The clean sheet squeaks. */
 export function squeaky() {
   if (!muted) squeak()

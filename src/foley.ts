@@ -199,3 +199,17 @@ export function spongeSwish(): Rub {
     },
   )
 }
+
+/** Air over a paper wing: a soft, hollow rush that rises as the plane speeds up. */
+export function paperWhoosh(): Rub {
+  let band: BiquadFilterNode
+  return rub(
+    (ac, src) => {
+      band = filter(ac, 'bandpass', 500, 0.9)
+      return src.connect(filter(ac, 'lowpass', 1800)).connect(band)
+    },
+    0.16,
+    1600,
+    (x) => band.frequency.setTargetAtTime(320 + x * 760, band.context.currentTime, 0.08),
+  )
+}
