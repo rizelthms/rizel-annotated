@@ -6,10 +6,11 @@
  * To change the song, edit SONG below: paste the link from Spotify
  * (Share → Copy song link), the title, the artist, the month and a line about
  * why. Nothing loads from Spotify until a visitor taps the sleeve. Lifting the
- * needle on the record player in the corner stops the song and puts it away.
+ * needle on the record player in the corner stops the song and puts it away;
+ * while it's lifted, tapping the sleeve asks for the needle first.
  */
 import { getLang, onLang, tr } from './i18n'
-import { onMute } from './sounds'
+import { isMuted, onMute } from './sounds'
 
 export const SONG = {
   month: '2026-12',
@@ -55,7 +56,8 @@ function spotify(): Promise<IFrameAPI> {
   return api
 }
 
-export function setupSong(): () => void {
+/** askForNeedle: called when someone taps the sleeve with the sound off. */
+export function setupSong(askForNeedle: () => void): () => void {
   const song = document.querySelector<HTMLElement>('[data-song]')
   if (!song || !trackId()) return () => {}
 
@@ -112,8 +114,15 @@ export function setupSong(): () => void {
       })
   }
 
+  // Asked to play with the sound off: if the needle drops soon after, play then.
+  let waiting = 0
+
   const toggle = () => {
     const open = !song.classList.contains('is-open')
+    if (open && isMuted()) {
+      waiting = Date.now()
+      return askForNeedle()
+    }
     song.classList.toggle('is-open', open)
     sleeve.setAttribute('aria-expanded', String(open))
     if (open) load()
@@ -130,7 +139,10 @@ export function setupSong(): () => void {
   }
 
   onMute((muted) => {
-    if (muted && song.classList.contains('is-open')) toggle()
+    const open = song.classList.contains('is-open')
+    if (muted && open) toggle()
+    if (!muted && !open && Date.now() - waiting < 20_000) toggle()
+    waiting = 0
   })
 
   sleeve.addEventListener('keydown', (e) => {

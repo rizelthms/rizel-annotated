@@ -171,7 +171,19 @@ greetDevelopers(order.length)
 
 const taps: Record<string, () => void> = {
   refill: setupKarak((text) => toast(text, { doodle: 'karak' })),
-  song: setupSong(),
+  song: setupSong(() => {
+    toast(
+      tr(
+        'The sound is off. Drop the needle on the record player in the corner and the song will play.',
+        'Het geluid staat uit. Zet de naald op de platenspeler in de hoek, dan speelt het nummer.',
+      ),
+      { ms: 5000 },
+    )
+    const deck = document.querySelector<HTMLElement>('.deck')
+    deck?.classList.remove('is-calling')
+    void deck?.offsetWidth // restart the wiggle if it's already going
+    deck?.classList.add('is-calling')
+  }),
 }
 
 const fine = matchMedia('(pointer: fine)').matches

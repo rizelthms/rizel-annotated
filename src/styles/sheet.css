@@ -762,6 +762,7 @@ kbd {
 }
 .toast__text {
   min-width: 0;
+  text-align: center;
   white-space: pre-line; /* a message can keep its own line breaks */
 }
 

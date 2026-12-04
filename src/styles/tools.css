@@ -176,6 +176,31 @@ body:not([data-tool='hand']) .mark {
   rotate: -1deg;
   translate: 0 -2px;
 }
+/* "over here!": someone tapped the song with the sound off */
+@media (prefers-reduced-motion: no-preference) {
+  .deck.is-calling {
+    animation: deck-call 0.7s var(--ease-out) 2;
+  }
+}
+@keyframes deck-call {
+  0%,
+  100% {
+    rotate: var(--rest);
+    scale: 1;
+  }
+  25% {
+    rotate: -12deg;
+    scale: 1.12;
+  }
+  50% {
+    rotate: 5deg;
+    scale: 1.12;
+  }
+  75% {
+    rotate: -8deg;
+    scale: 1.06;
+  }
+}
 /* The base, the record and the arm are three drawings stacked up, so the
    record is a box of its own the GPU can spin without redrawing the page.
    (It spins a span, not the svg: Chromium only does that for HTML boxes.) */

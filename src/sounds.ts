@@ -95,6 +95,9 @@ export function squeaky() {
   if (!muted) squeak()
 }
 
+/** Whether the needle is lifted. */
+export const isMuted = () => muted
+
 const muteListeners: ((muted: boolean) => void)[] = []
 /** Hears the needle lift (true) and drop (false). */
 export function onMute(fn: (muted: boolean) => void) {
