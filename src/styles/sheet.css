@@ -265,6 +265,19 @@ button {
   color: #1d1b22;
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
 }
+/* Only the side facing out is drawn, swapped as the tag turns edge-on.
+   Hiding the back by 3D alone isn't enough: Safari shows it through while
+   the lights change. */
+.lang__side {
+  transition: visibility 0s 0.08s; /* edge-on, 80ms into the flip */
+}
+.lang__side--nl,
+.lang[aria-pressed='true'] .lang__side--en {
+  visibility: hidden;
+}
+.lang[aria-pressed='true'] .lang__side--nl {
+  visibility: visible;
+}
 .lang__side--nl {
   transform: rotateY(180deg);
   background: radial-gradient(circle at 50% 0.36rem, transparent 0.14rem, var(--marker) 0.17rem);

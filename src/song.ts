@@ -25,7 +25,7 @@ const VINYL = `<svg viewBox="0 0 100 100">
   <path d="M22 28a36 36 0 0 1 22-12" fill="none" stroke="rgb(255 255 255 / .28)" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M78 72a36 36 0 0 1-22 12" fill="none" stroke="rgb(255 255 255 / .14)" stroke-width="2.4" stroke-linecap="round"/>
   <circle class="song__label" cx="50" cy="50" r="16"/>
-  <path d="M50 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" opacity=".9"/>
+  <path d="M50 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#fff" opacity=".9"/>
   <circle cx="50" cy="50" r="1.8" fill="#1d1b22"/>
 </svg>`
 
