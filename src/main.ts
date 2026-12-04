@@ -71,14 +71,8 @@ function openStory(id: string) {
   }
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
-    // The reward: a gold highlighter, applied as a token override like any theme.
-    const { mode, tokens } = getTheme()
-    setTheme({ mode, tokens: { ...tokens, '--marker': '#f2b705', '--marker-ink': '#b07d00' } }, { scan: true })
     toast(
-      tr(
-        'You read every story. Thank you! Here’s a gold highlighter. Say hi: rizel.a@icloud.com',
-        'Je hebt elk verhaal gelezen. Dankjewel! Hier is een gouden markeerstift. Zeg hoi: rizel.a@icloud.com',
-      ),
+      tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
       { doodle: 'star', ms: 8000 },
     )
   }

@@ -686,6 +686,13 @@ kbd {
   user-select: none;
   animation: toast-in 0.6s var(--ease-out) both;
 }
+/* While a story is open as a sheet at the bottom, notes land at the top instead. */
+@media (max-width: 1179.98px) {
+  .has-note .toast {
+    top: 4.25rem;
+    bottom: auto;
+  }
+}
 .toast[hidden] {
   display: none;
 }
