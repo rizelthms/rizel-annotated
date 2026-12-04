@@ -848,6 +848,47 @@
     rotate: 360deg;
   }
 }
+/* every story read (see reward.ts): the record comes out and spins for a while, silently */
+.song.is-celebrating .song__disc {
+  translate: 48% 0;
+  animation-play-state: running;
+}
+.song {
+  scroll-margin-top: 2.5rem; /* room for the taped note; on phones the open story sheet sits just below */
+}
+.song__notes {
+  position: absolute;
+  top: 8%;
+  left: 88%;
+  width: 70%;
+  pointer-events: none;
+}
+.song__float {
+  position: absolute;
+  top: 0;
+  font: 700 1.5rem/1 var(--font-body);
+  color: var(--marker-ink);
+  animation: song-float 1.6s ease-out forwards;
+}
+@keyframes song-float {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    scale: 0.6;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--drift) -4.5rem;
+    scale: 1.15;
+    rotate: var(--tilt);
+  }
+}
+.song.is-thanked .song__note {
+  max-width: 10.5rem;
+}
 .song__sleeve {
   position: relative;
   container-type: inline-size;
@@ -989,6 +1030,7 @@
 @media (prefers-reduced-motion: reduce) {
   .song__disc {
     animation: none;
+    transition: none;
   }
 }
 @media print {

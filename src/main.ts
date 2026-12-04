@@ -38,6 +38,7 @@ import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
 import { setupToast } from './toast'
 import { setupSong } from './song'
+import { playRecord } from './reward'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
 const marks = [...document.querySelectorAll<HTMLElement>('[data-story]')]
@@ -75,6 +76,7 @@ function openStory(id: string) {
       tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
       { doodle: 'star', ms: 8000 },
     )
+    playRecord()
   }
 }
 
