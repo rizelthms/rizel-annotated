@@ -6,7 +6,9 @@
 
 /* off screen, so its looping animations wait (see offscreen.ts) */
 .is-asleep,
-.is-asleep * {
+.is-asleep *,
+.is-asleep *::before,
+.is-asleep *::after {
   animation-play-state: paused !important;
 }
 
@@ -630,7 +632,7 @@ kbd {
   outline-offset: 2px;
 }
 .mark.is-related {
-  animation: related 1.4s var(--ease-ink) infinite;
+  animation: related 1.4s var(--ease-ink) 3;
 }
 @keyframes related {
   50% {

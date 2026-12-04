@@ -2,7 +2,7 @@
  * The glass of karak on the desk slowly empties while you read.
  * Tap it for a refill.
  */
-import { tr } from './i18n'
+import { onLang, tr } from './i18n'
 
 const FULL = 62 // y of the tea's surface in the glass SVG
 const EMPTY = 114 // the bottom of the glass
@@ -36,8 +36,13 @@ export function setupKarak(toast: (text: string) => void) {
     if (document.hidden || y >= EMPTY) return
     y = Math.min(EMPTY, y + (EMPTY - FULL) / SIPS)
     draw()
-    if (y >= EMPTY) glass.dataset.label = tr('empty glass (tap to refill)', 'leeg glas (tik om bij te schenken)')
+    if (y >= EMPTY) label()
   }, SIP_EVERY)
+
+  const label = () => {
+    glass.dataset.label = y >= EMPTY ? tr('empty glass (tap to refill)', 'leeg glas (tik voor meer)') : 'karak'
+  }
+  onLang(label)
 
   draw()
 

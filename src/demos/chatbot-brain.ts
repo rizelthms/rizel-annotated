@@ -13,7 +13,7 @@ export const intents: Intent[] = [
   {
     match: /\b(hi|hello|hey|hoi|hallo|goedemiddag|goedemorgen)\b/i,
     en: 'Hi! I’m a tiny bot that knows about Rizel. Ask me about Rizel’s work, skills, studies or how to get in touch.',
-    nl: 'Hoi! Ik ben een heel klein botje dat alles over Rizel weet. Vraag me naar werk, skills, studie of contact.',
+    nl: 'Hoi! Ik ben een heel klein botje dat een beetje over Rizel weet. Vraag me naar werk, skills, studie of contact.',
   },
   {
     match: /(experience|intern|trimm|gomeddo|ervaring|stage|worked|career)/i,
@@ -28,11 +28,11 @@ export const intents: Intent[] = [
   {
     match: /(project|built|build|codhas|chatbot|gebouwd|bouw)/i,
     en: 'Quite a lot! But if Rizel had to pick a favourite, it’s GoMeddo or CODHAS. At GoMeddo: example apps that help other developers get started with their booking toolkit. For CODHAS: the first case app for a human-rights group in Congo, which works even without internet. There’s more too, like a design system at TRIMM and an Arduino escape-room game. Highlight any line on the CV for the full story.',
-    nl: 'Best veel! Maar als Rizel een favoriet moet kiezen, is het GoMeddo of CODHAS. Bij GoMeddo: voorbeeldapps die andere developers op weg helpen met hun boekingstoolkit. Voor CODHAS: de eerste dossier-app voor een mensenrechtengroep in Congo, die zelfs zonder internet werkt. Er is nog meer, zoals een design system bij TRIMM en een escape-room-spel op Arduino. Markeer een regel op het cv voor het hele verhaal.',
+    nl: 'Best veel! Maar als Rizel een favoriet moet kiezen, is het GoMeddo of CODHAS. Bij GoMeddo: voorbeeldapps die andere developers op weg helpen met hun boekingstoolkit. Voor CODHAS: de eerste dossier-app voor een mensenrechtengroep in Congo, die zelfs zonder internet werkt. Er is nog meer, zoals een design system bij TRIMM en een escaperoomspel op Arduino. Markeer een regel op het cv voor het hele verhaal.',
   },
   {
     match: /(study|studied|school|education|degree|saxion|studie|opleiding)/i,
-    en: 'Software Engineering at Saxion University of Applied Sciences (2021–2026), with a minor in Digital Intelligence. Rizel got an 8.',
+    en: 'Software Engineering at Saxion University of Applied Sciences (2021–2026), with a minor in Digital Intelligence (grade 8).',
     nl: 'HBO-ICT Software Engineering aan Saxion (2021–2026), met een minor Digital Intelligence (cijfer 8).',
   },
   {

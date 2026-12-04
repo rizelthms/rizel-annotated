@@ -123,7 +123,7 @@ skillButtons.forEach((btn) => {
     toast(
       tr(
         `${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'story' : 'stories'} lit up on the CV.`,
-        `${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'verhaal' : 'verhalen'} oplichten op het cv.`,
+        `${btn.textContent}: ${ids.length} ${ids.length === 1 ? 'verhaal licht' : 'verhalen lichten'} op in het cv.`,
       ),
     )
   })

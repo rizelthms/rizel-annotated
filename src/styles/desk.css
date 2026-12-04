@@ -710,6 +710,9 @@
   border-top: 5px solid var(--marker);
   background: #fbf4e6;
   font: 500 1rem/1.05 var(--font-hand);
+  /* long Dutch words ("nieuwsgierigheid") break with a hyphen instead of running off the stub */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
   .pass {

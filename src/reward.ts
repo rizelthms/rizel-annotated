@@ -29,7 +29,21 @@ export interface Bit {
 
 const GRAVITY = 1400 // px/s²
 const STAR_D = 'M12 1.5c.9 5.4 3.6 8.1 9 9-5.4.9-8.1 3.6-9 9-.9-5.4-3.6-8.1-9-9 5.4-.9 8.1-3.6 9-9Z' // the cursor's sparkle, centred at 12,10.5
-let shapes: { star: Path2D; spark: Path2D } | undefined
+let shapes: { star: Path2D; spark: Path2D; glow: HTMLCanvasElement } | undefined
+
+/** A soft gold halo, painted once: blurring every star on every frame is too slow for a laptop. */
+function halo() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 64
+  const x = c.getContext('2d')!
+  const g = x.createRadialGradient(32, 32, 0, 32, 32, 32)
+  g.addColorStop(0, 'rgba(255, 224, 130, 0.85)')
+  g.addColorStop(0.35, 'rgba(255, 205, 90, 0.35)')
+  g.addColorStop(1, 'rgba(255, 200, 80, 0)')
+  x.fillStyle = g
+  x.fillRect(0, 0, 64, 64)
+  return c
+}
 
 export function celebrate() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -39,7 +53,7 @@ export function celebrate() {
   document.body.append(canvas)
   const ctx = canvas.getContext('2d')
   if (!ctx) return canvas.remove()
-  shapes ??= { star: new Path2D(STAR_D), spark: new Path2D(SPARK) }
+  shapes ??= { star: new Path2D(STAR_D), spark: new Path2D(SPARK), glow: halo() }
 
   const bits = calm ? twinkle(innerWidth, innerHeight) : launch(innerWidth, innerHeight)
 
@@ -137,20 +151,16 @@ function draw(ctx: CanvasRenderingContext2D, b: Bit, age: number, dpr: number) {
     const s = (b.size / 21) * pop * (0.75 + 0.25 * facing)
     ctx.scale(s, s)
     ctx.translate(-12, -10.5)
-    ctx.shadowColor = 'rgba(255, 214, 102, 0.9)'
-    ctx.shadowBlur = 10
+    ctx.drawImage(shapes!.glow, -6, -7.5, 36, 36) // centred on the star at 12,10.5
     ctx.fillStyle = gold(b.hue, 0.45 + 0.5 * facing)
     ctx.fill(shapes!.star)
-    ctx.shadowBlur = 0
   } else if (b.kind === 'spark') {
     const tw = 0.55 + 0.45 * Math.sin(age * 14 + b.flip)
     const s = (b.size / 12) * pop * tw
     ctx.scale(s, s)
-    ctx.shadowColor = '#ffd45e'
-    ctx.shadowBlur = 12
+    ctx.drawImage(shapes!.glow, -16, -16, 32, 32)
     ctx.fillStyle = '#fffbe6'
     ctx.fill(shapes!.spark)
-    ctx.shadowBlur = 0
   } else {
     // Glitter: a speck that winks in and out as it catches the light.
     const tw = Math.max(0, Math.sin(age * 18 + b.flip))

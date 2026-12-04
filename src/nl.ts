@@ -8,7 +8,6 @@ export const NL: Record<string, string> = {
   'Skip to the CV': 'Naar het cv',
   of: 'van',
   'stories read': 'verhalen gelezen',
-  'lights off': 'licht uit',
   'Print a clean copy': 'Print een nette versie',
   'Pencil case': 'Etui',
   'Rubber stamp': 'Stempel',
@@ -41,7 +40,7 @@ export const NL: Record<string, string> = {
   Year: 'Jaar',
   Seat: 'Stoel',
   'Carry-on': 'Handbagage',
-  'karak, curiosity': 'karak, nieuwsgierig',
+  'karak, curiosity': 'karak, nieuwsgierigheid',
   'A boarding pass from the UAE to the Netherlands, 2021': 'Een instapkaart van de VAE naar Nederland, 2021',
   'you can drag (or throw) anything up here.': 'je kunt hier alles verslepen (of gooien).',
   'my CV is just below ↓': 'mijn cv staat hieronder ↓',
@@ -83,7 +82,7 @@ export const NL: Record<string, string> = {
   'Tested and debugged integrations, producing clear documentation and reproducible demo setups for internal and external use.':
     'Koppelingen getest en gedebugd, met duidelijke documentatie en demo’s die iedereen kan nadoen, binnen en buiten het bedrijf.',
   'Collaborated with engineers to validate behaviour against SDK expectations and improve consistency across examples.':
-    'Met engineers gecontroleerd of alles werkte zoals de SDK bedoeld is, en de voorbeelden meer op één lijn gebracht.',
+    'Met engineers gecontroleerd of alles werkte zoals de SDK bedoeld was, en de voorbeelden meer op één lijn gebracht.',
   'Additional work experience': 'Overige werkervaring',
   'Store Assistant': 'Winkelmedewerker',
   '· Al Madina Hypermarket · Jan 2021 – Jun 2021': '· Al Madina Hypermarket · jan 2021 – jun 2021',
@@ -93,7 +92,7 @@ export const NL: Record<string, string> = {
   '· Twirls & Curls Ladies Salon · Mar 2018 – Aug 2019': '· Twirls & Curls Ladies Salon · mrt 2018 – aug 2019',
   'Commercial client projects': 'Projecten voor klanten',
   'Designed and built the first digital case management system for CODHAS, a human-rights and peacebuilding organisation in Congo, replacing a fully paper-based workflow.':
-    'Het eerste digitale dossiersysteem ontworpen en gebouwd voor CODHAS, een organisatie voor mensenrechten en vrede in Congo, ter vervanging van een werkwijze die volledig op papier ging.',
+    'Het eerste digitale dossiersysteem ontworpen en gebouwd voor CODHAS, een organisatie voor mensenrechten en vrede in Congo, ter vervanging van een volledig papieren werkwijze.',
   'Implemented secure data entry, offline usage, role-based access control and structured reporting.':
     'Veilige invoer, offline gebruik, toegang per rol en overzichtelijke rapportages gebouwd.',
   'Delivered an MVP within 8 weeks using Scrum, as both software engineer and Scrum Master.':
@@ -106,7 +105,7 @@ export const NL: Record<string, string> = {
     'Een nieuwe feature gebouwd voor Scorion: een documentviewer om samen in te werken. Medische opleidingen gebruiken Scorion om studenten feedback te geven op praktijkopdrachten.',
   'Selected builds': 'Eigen projecten',
   'Bomb Defusal escape room': 'Bom-ontmantel-escaperoom',
-  '— Arduino, C++, threads, morse and radio-frequency puzzles.': '— Arduino, C++, threads, morse- en radiopuzzels.',
+  '— Arduino, C++, threads, Morse and radio-frequency puzzles.': '— Arduino, C++, threads, morse- en radiopuzzels.',
   'Client–server chat': 'Client-server-chat',
   '— Java sockets with my own text protocol, file transfer and rock-paper-scissors.':
     '— Java-sockets met mijn eigen tekstprotocol, bestanden versturen en steen-papier-schaar.',
@@ -177,8 +176,8 @@ export const NL: Record<string, string> = {
   Admin: 'Beheerder',
   'Land dispute': 'Landconflict',
   Detention: 'Detentie',
-  Threats: 'Bedreiging',
-  'Mediation request': 'Verzoek om bemiddeling',
+  Threats: 'Bedreigingen',
+  'Mediation request': 'Bemiddelingsverzoek',
   'North Kivu': 'Noord-Kivu',
   'South Kivu': 'Zuid-Kivu',
   open: 'open',
@@ -189,14 +188,14 @@ export const NL: Record<string, string> = {
   'First impressions, made': 'Eerste indrukken, gemaakt',
   daily: 'dagelijks',
   'Rush-hour teamwork': 'Teamwerk in de spits',
-  'Speed, no shortcuts': 'Snel, zonder af te snijden',
+  'Speed, no shortcuts': 'Snel, zonder de kantjes eraf',
   'Questions answered': 'Vragen beantwoord',
   'Shelves, kept honest': 'Schappen, netjes gehouden',
 
   // the envelope
   'Open the envelope': 'Open de envelop',
   'hi, come on in': 'hoi, kom binnen',
-  'To: whoever’s curious': 'Aan: iedereen die nieuwsgierig is',
+  'To: whoever’s curious': 'Aan: wie nieuwsgierig is',
   'CV enclosed · proofread twice': 'Cv bijgesloten · twee keer nagelezen',
   'click to open ·': 'klik om te openen ·',
   'tap to open ·': 'tik om te openen ·',

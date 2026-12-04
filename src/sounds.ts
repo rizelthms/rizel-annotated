@@ -63,7 +63,6 @@ function click(name: Sound) {
 function wire(selector: string, name: Sound) {
   const els = document.querySelectorAll<HTMLElement>(selector)
   if (!els.length) return
-  if (!muted) load(name)
   els.forEach((el) =>
     el.addEventListener('pointerdown', (e) => {
       if (e.button === 0) click(name)
@@ -102,7 +101,22 @@ export function onMute(fn: (muted: boolean) => void) {
   muteListeners.push(fn)
 }
 
+/** Fetch the clicks once the page has settled or someone reaches for it, never during first paint. */
+function warmUp() {
+  let done = false
+  const warm = () => {
+    if (done) return
+    done = true
+    if (!muted) Object.values(SOUNDS).forEach(load)
+  }
+  for (const type of ['pointermove', 'pointerdown', 'keydown', 'touchstart'] as const) addEventListener(type, warm, { once: true, capture: true, passive: true })
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500))
+  if (document.readyState === 'complete') idle()
+  else addEventListener('load', idle, { once: true })
+}
+
 export function setupSounds() {
+  warmUp()
   wire('[data-action="lights"]', SOUNDS.lamp)
   wire('[data-action="lang"]', SOUNDS.tag)
   wire('.tray__tools button, .tray__zip', SOUNDS.tool)

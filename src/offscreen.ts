@@ -4,7 +4,7 @@
  * page on the CPU every frame they run, even when they're scrolled out of
  * sight. Each one only plays while it's on screen.
  */
-const LOOPING = '.cv-avatar, .prop, .postcard-wrap'
+const LOOPING = '.cv-avatar, .prop, .postcard-wrap, .hero__tag, .hero__cue, .song'
 
 export function sleepOffscreen() {
   const watch = new IntersectionObserver((entries) => {

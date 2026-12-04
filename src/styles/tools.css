@@ -26,6 +26,10 @@ body:not([data-tool='hand']) .mark {
      page-sized backdrop to blend with */
   mix-blend-mode: multiply;
 }
+/* a sheet-sized blend layer costs paint even when it holds nothing */
+.stamp-layer:empty {
+  display: none;
+}
 [data-theme='pixels'] .stamp-layer {
   mix-blend-mode: screen;
 }

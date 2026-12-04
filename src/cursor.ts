@@ -32,6 +32,7 @@ export function setupCursor() {
   let ry = y
   let travelled = 0
   let raf = 0
+  let over: Element | null = null
 
   const follow = () => {
     rx += (x - rx) * 0.2
@@ -67,11 +68,15 @@ export function setupCursor() {
     dot.style.translate = `${x}px ${y}px`
     root.classList.remove('is-away')
 
+    // Only look up what's under the pointer when that changes, not on every pixel of travel.
     const target = e.target as Element
-    const typing = !!target.closest(TYPING)
-    root.classList.toggle('is-typing', typing)
-    root.classList.toggle('is-hover', !typing && !!target.closest(CLICKABLE))
-    root.classList.toggle('is-grab', !!target.closest('[data-drag]'))
+    if (target !== over) {
+      over = target
+      const typing = !!target.closest(TYPING)
+      root.classList.toggle('is-typing', typing)
+      root.classList.toggle('is-hover', !typing && !!target.closest(CLICKABLE))
+      root.classList.toggle('is-grab', !!target.closest('[data-drag]'))
+    }
 
     travelled += step
     if (travelled > TRAIL_EVERY && step < 200) {

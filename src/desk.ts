@@ -107,18 +107,26 @@ export function makeDraggable(el: HTMLElement, { onTap }: DragOptions = {}) {
 export function placeProps(props: HTMLElement[], markFor: (id: string) => HTMLElement | undefined) {
   const desk = document.querySelector<HTMLElement>('.desk')!
   const layout = () => {
-    const deskTop = desk.getBoundingClientRect().top + scrollY
-    props.forEach((prop, i) => {
+    if (!props[0]?.offsetParent) return // the desk margin is hidden on narrow screens
+    // Measure everything first, then move: interleaving the two forces a layout per prop.
+    const deskTop = desk.getBoundingClientRect().top
+    const tops = props.map((prop) => {
       // A prop sits beside the story it opens, or beside the line named in data-prop-at.
       const mark = markFor(prop.dataset.propAt ?? prop.dataset.propFor!)
-      if (!mark) return
-      const top = mark.getBoundingClientRect().top + scrollY - deskTop
-      prop.style.top = `${Math.round(top - 30)}px`
+      return mark ? mark.getBoundingClientRect().top - deskTop : null
+    })
+    props.forEach((prop, i) => {
+      if (tops[i] === null) return
+      prop.style.top = `${Math.round(tops[i]! - 30)}px`
       prop.dataset.side ||= i % 2 ? 'right' : 'left'
     })
   }
   layout()
-  addEventListener('resize', layout)
+  let queued = 0
+  addEventListener('resize', () => {
+    cancelAnimationFrame(queued)
+    queued = requestAnimationFrame(layout)
+  })
   document.fonts?.ready.then(layout)
 }
 

@@ -36,6 +36,12 @@ export function setupHighlighter(marks: HTMLElement[], isDone: (id: string) => b
     mark.setAttribute('role', 'button')
     mark.setAttribute('aria-haspopup', 'dialog')
     mark.setAttribute('aria-controls', 'note')
+    // Three jobs are all "Software Engineer": a screen reader also hears where and when.
+    const meta = mark.closest('.entry')?.querySelector<HTMLElement>('.entry__meta')
+    if (meta) {
+      meta.id ||= `meta-${id}`
+      mark.setAttribute('aria-describedby', meta.id)
+    }
     if (isDone(id)) mark.classList.add('is-done')
 
     let drag: Drag | null = null

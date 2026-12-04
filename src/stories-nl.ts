@@ -43,10 +43,10 @@ export const storiesNl: Record<string, Words> = {
   trimm: {
     kicker: 'TRIMM · apr 2025 – jan 2026',
     title: 'Eén app, veel looks',
-    lede: 'Een nieuwe klant kreeg zijn eigen kleuren zonder dat iemand de app opnieuw hoefde te bouwen.',
+    lede: 'Een nieuwe klant kon zijn eigen kleuren krijgen zonder dat iemand de app opnieuw hoefde te bouwen.',
     body: [
       'Bij TRIMM bouwde ik een design system voor Mendix-apps: een gedeelde set kleuren, lettertypes en onderdelen, plus de handleidingen die andere developers nodig hadden om het zelf te gebruiken.',
-      'Het leukste was het thema. De look van elke klant is een klein setje instellingen dat de app inwisselt terwijl hij draait, zodat één app er voor elke klant anders uit kan zien.',
+      'Het leukste was het thema. De look van elke klant is een klein setje instellingen dat de app inlaadt terwijl hij draait, zodat één app er voor elke klant anders uit kan zien.',
       'Deze pagina werkt net zo. Probeer hieronder de kleuren maar te veranderen.',
     ],
     facts: [
@@ -97,7 +97,7 @@ export const storiesNl: Record<string, Words> = {
     lede: 'Hun dossiers stonden op papier, en sommige gaan over de veiligheid van mensen.',
     body: [
       'CODHAS is een mensenrechtenorganisatie in Congo. Ze hielden elke zaak op papier bij. Ons team bouwde hun eerste app daarvoor, en na acht weken hadden we een werkende versie.',
-      'Twee dingen bepaalden de app. Internet is er niet altijd, dus de app werkt offline en haalt later bij. En de zaken zijn gevoelig, dus mensen zien alleen wat hun rol toestaat.',
+      'Twee dingen bepaalden de app. Internet is er niet altijd, dus de app werkt offline en stuurt alles door zodra er weer internet is. En de zaken zijn gevoelig, dus mensen zien alleen wat hun rol toestaat.',
       'Ik was developer en ook de Scrum Master van het team. De telefoonapp is gebouwd met React Native, en de server draait op Azure.',
     ],
     facts: [
@@ -113,7 +113,7 @@ export const storiesNl: Record<string, Words> = {
     title: 'Een chatbot die meer talen spreekt',
     lede: 'Dezelfde bot, meer mensen die ermee kunnen praten.',
     body: [
-      'One2many had een chatbot gebouwd in Flutter. Ik paste hem aan zodat hij AI-modellen voor andere talen kon gebruiken, niet maar één.',
+      'One2many had een chatbot gebouwd in Flutter. Ik paste hem aan zodat hij AI-modellen voor andere talen kon gebruiken, in plaats van maar één.',
       'Ik schreef ook het plan, de ontwerpen en een onderzoeksrapport waarin ik de AI-modellen vergeleek die we konden gebruiken.',
       'Hieronder staat een veel kleinere bot. Hij weet alleen dingen over mij, maar hij spreekt Engels en Nederlands.',
     ],

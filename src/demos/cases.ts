@@ -72,16 +72,18 @@ const mount: Demo = (root) => {
       : pending
         ? `<p class="cs__hint">${tr(
             `${pending === 1 ? '1 case is' : `${pending} cases are`} saved on this device, waiting to sync when you’re back online.`,
-            `${pending === 1 ? '1 zaak staat' : `${pending} zaken staan`} op dit apparaat en wordt verstuurd zodra je weer online bent.`,
+            `${pending === 1 ? '1 zaak staat' : `${pending} zaken staan`} op dit apparaat en ${pending === 1 ? 'wordt' : 'worden'} verstuurd zodra je weer online bent.`,
           )}</p>`
         : ''
   }
 
   function reportText() {
     const counts = countByCategory(state.cases)
+    // pad to the longest name in the current language, so the bars line up in Dutch too
+    const width = Math.max(...counts.map(([cat]) => say(cat).length))
     return (
       `<span class="c">// ${tr('report', 'rapport')} · ${state.cases.length} ${tr('cases', 'zaken')}</span>\n` +
-      counts.map(([cat, n]) => `${say(cat).padEnd(18)} <span class="k">${'■'.repeat(n)}</span> ${n}`).join('\n')
+      counts.map(([cat, n]) => `${say(cat).padEnd(width)} <span class="k">${'■'.repeat(n)}</span> ${n}`).join('\n')
     )
   }
 

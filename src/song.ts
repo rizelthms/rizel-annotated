@@ -108,7 +108,7 @@ export function setupSong(): () => void {
       )
       .catch(() => {
         // no API (blocked or offline): the plain player still works, just without the spinning
-        slot.outerHTML = `<iframe class="song__frame" title="${SONG.title} on Spotify" src="https://open.spotify.com/embed/track/${trackId()}" height="80" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`
+        slot.outerHTML = `<iframe class="song__frame" title="${SONG.title} ${tr('on Spotify', 'op Spotify')}" src="https://open.spotify.com/embed/track/${trackId()}" height="80" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>`
       })
   }
 

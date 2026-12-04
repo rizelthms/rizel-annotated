@@ -122,7 +122,7 @@ export function createNote({ order, isFound, openStory }: NoteOptions) {
     }
   }
   const scheduleLeader = () => {
-    if (!frame) frame = requestAnimationFrame(drawLeader)
+    if (current && !frame) frame = requestAnimationFrame(drawLeader) // nothing to point at with no note open
   }
 
   function open(id: string, mark: HTMLElement) {

@@ -26,7 +26,12 @@ export function setupPen() {
   // How light the rainbow is, so it reads on both cream paper and the dark theme.
   const light = () => getComputedStyle(document.documentElement).getPropertyValue('--pen-light').trim() || '45%'
 
+  // A sheet-sized canvas is tens of megabytes, so it only gets pixels once there's ink or the pen is out.
+  let sized = false
+  const needed = () => strokes.length > 0 || currentTool() === 'pen'
   const size = () => {
+    if (!needed()) return
+    sized = true
     const dpr = Math.min(devicePixelRatio || 1, 2)
     canvas.width = Math.round(sheet.clientWidth * dpr)
     canvas.height = Math.round(sheet.clientHeight * dpr)
@@ -34,16 +39,14 @@ export function setupPen() {
     redraw()
   }
 
-  // Each piece of the stroke is its own colour, so the hue shifts along the line.
-  const line = (stroke: Stroke, n: number, l: string) => {
-    if (stroke.length < 2) return
-    const w = sheet.clientWidth
-    const h = sheet.clientHeight
-    const pts = stroke.map(([x, y]) => [x * w, y * h] as const)
-    let [fx, fy] = pts[0]
+  /** Draws one stroke a piece at a time, so a stroke in progress only paints what's new. */
+  const tracer = (n: number, l: string, [x, y]: readonly [number, number]) => {
+    let fx = x
+    let fy = y
     let travelled = 0
     const hue = (d: number) => `hsl(${n * HUE_STEP + d * HUE_PER_PX} 85% ${l})`
-    const piece = (cx: number, cy: number, tx: number, ty: number) => {
+    // Each piece of the stroke is its own colour, so the hue shifts along the line.
+    return (cx: number, cy: number, tx: number, ty: number) => {
       const len = Math.hypot(tx - fx, ty - fy)
       // Blend across the piece so even one long, fast segment fades through colours.
       const paint = ctx.createLinearGradient(fx, fy, tx, ty)
@@ -58,23 +61,51 @@ export function setupPen() {
       fx = tx
       fy = ty
     }
-    // Smooth through midpoints so fast strokes don't look polygonal.
-    for (let i = 1; i < pts.length - 1; i++) {
-      const [px, py] = pts[i]
-      piece(px, py, (px + pts[i + 1][0]) / 2, (py + pts[i + 1][1]) / 2)
-    }
-    const [lx, ly] = pts[pts.length - 1]
+  }
+  const scaled = ([x, y]: [number, number]) => [x * sheet.clientWidth, y * sheet.clientHeight] as const
+  // Smooth through midpoints so fast strokes don't look polygonal.
+  const through = (piece: ReturnType<typeof tracer>, stroke: Stroke, i: number) => {
+    const [px, py] = scaled(stroke[i])
+    const [nx, ny] = scaled(stroke[i + 1])
+    piece(px, py, (px + nx) / 2, (py + ny) / 2)
+  }
+  const line = (stroke: Stroke, n: number, l: string) => {
+    if (stroke.length < 2) return
+    const piece = tracer(n, l, scaled(stroke[0]))
+    for (let i = 1; i < stroke.length - 1; i++) through(piece, stroke, i)
+    const [lx, ly] = scaled(stroke[stroke.length - 1])
     piece(lx, ly, lx, ly)
   }
 
-  function redraw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height)
+  const ink = () => {
     ctx.lineWidth = 2.6
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
+  }
+
+  // The stroke being drawn right now, and how far along it the canvas has got.
+  let livePiece: ReturnType<typeof tracer> | null = null
+  let drawn = 0
+
+  function redraw() {
+    if (!sized) return
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ink()
     const l = light()
     strokes.forEach((s, n) => line(s, n, l))
     if (live) line(live, strokes.length, l)
+  }
+
+  /** Paints only the pieces of the live stroke that aren't on the canvas yet. */
+  function extend() {
+    if (!live || live.length < 2) return
+    if (!livePiece) {
+      livePiece = tracer(strokes.length, light(), scaled(live[0]))
+      drawn = 1
+    }
+    ink()
+    // a piece needs the point after it, so the newest point waits for the next move
+    for (; drawn < live.length - 1; drawn++) through(livePiece, live, drawn)
   }
 
   const point = (e: PointerEvent): [number, number] => {
@@ -85,7 +116,9 @@ export function setupPen() {
   canvas.addEventListener('pointerdown', (e) => {
     if (currentTool() !== 'pen' || e.button !== 0) return
     canvas.setPointerCapture(e.pointerId)
+    if (!sized) size()
     live = [point(e)]
+    livePiece = null
     sound = scratch()
     last = { x: e.clientX, y: e.clientY, t: e.timeStamp }
   })
@@ -96,13 +129,14 @@ export function setupPen() {
     const dt = Math.max(e.timeStamp - last.t, 8)
     sound?.move((Math.hypot(e.clientX - last.x, e.clientY - last.y) / dt) * 1000)
     last = { x: e.clientX, y: e.clientY, t: e.timeStamp }
-    redraw()
+    extend()
   })
   const end = () => {
     if (!live) return
     sound?.stop()
     if (live.length > 1) strokes.push(live)
     live = null
+    livePiece = null
     // Drop the oldest strokes once the page holds too much ink.
     while (strokes.reduce((n, s) => n + s.length, 0) > MAX_POINTS) strokes.shift()
     save(strokes)
@@ -112,7 +146,7 @@ export function setupPen() {
   canvas.addEventListener('pointercancel', end)
 
   new ResizeObserver(size).observe(sheet)
-  onTool(() => redraw())
+  onTool(() => (sized ? redraw() : size()))
 
   return {
     get isEmpty() {
