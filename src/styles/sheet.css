@@ -760,6 +760,7 @@ kbd {
 }
 .toast__text {
   min-width: 0;
+  white-space: pre-line; /* a message can keep its own line breaks */
 }
 
 /* The doodles act out the message, once, as the slip lands. */

@@ -75,7 +75,10 @@ function openStory(id: string) {
   if (fresh && progress.size === order.length) {
     celebrate()
     toast(
-      tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
+      tr(
+        'You read every story.\nThank you, I appreciate it.\nSay hi: rizel.a@icloud.com',
+        'Je hebt elk verhaal gelezen.\nDankjewel, ik waardeer het echt.\nZeg hoi: rizel.a@icloud.com',
+      ),
       { doodle: 'star', ms: 8000 },
     )
   }
