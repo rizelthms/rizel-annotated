@@ -12,6 +12,7 @@ import './styles/tools.css'
 import './styles/wipe.css'
 import './styles/intro.css'
 import './styles/cursor.css'
+import './styles/reward.css'
 import './styles/print.css'
 
 import { highlight, setupHighlighter } from './highlighter'
@@ -37,6 +38,7 @@ import { setupKarak } from './karak'
 import { setupSounds, thump } from './sounds'
 import { sleepOffscreen } from './offscreen'
 import { setupToast } from './toast'
+import { celebrate } from './reward'
 import { setupSong } from './song'
 
 // Every story has a line on the CV to anchor it; the intro's is my avatar.
@@ -71,6 +73,7 @@ function openStory(id: string) {
   }
   note.open(id, mark)
   if (fresh && progress.size === order.length) {
+    celebrate(mark)
     toast(
       tr('You read every story. Thank you! Say hi: rizel.a@icloud.com', 'Je hebt elk verhaal gelezen. Dankjewel! Zeg hoi: rizel.a@icloud.com'),
       { doodle: 'star', ms: 8000 },

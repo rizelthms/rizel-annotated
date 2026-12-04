@@ -1,0 +1,16 @@
+/* ---------- you read every story: highlighter confetti (see reward.ts) ---------- */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 75; /* over the note and its bottom sheet, under the cursor */
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+@media print {
+  .confetti {
+    display: none;
+  }
+}
