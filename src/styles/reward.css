@@ -1,0 +1,70 @@
+/* ---------- every story read: the numbers become a sheet of stickers ---------- */
+
+:root {
+  --size-sticker: calc(1.55rem + 0.55 * var(--fluid-card));
+}
+
+/* A round vinyl sticker: marker pink, a white die-cut edge, a soft shadow. */
+.pc-sticker,
+.sticker-flight__one {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--size-sticker);
+  aspect-ratio: 1;
+  border: 2px solid #fffdf8;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.45), transparent 45%),
+    var(--marker);
+  color: #fff;
+  font: 700 calc(var(--size-sticker) * 0.62) / 1 var(--font-hand);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Flights happen in page coordinates, above the note and the tray. */
+.sticker-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.sticker-flight__one {
+  top: calc(var(--size-sticker) / -2);
+  left: calc(var(--size-sticker) / -2);
+  will-change: transform;
+}
+
+.pc-sticker {
+  translate: -50% -50%;
+  rotate: var(--tilt, 0deg);
+  box-shadow: 0 1px 1px rgb(40 30 20 / 0.3), 0 3px 6px -2px rgb(40 30 20 / 0.25);
+}
+
+/* The CV's numbers while they're off on the card, and as they grow back. */
+.mark.is-peeled::after {
+  visibility: hidden;
+}
+.mark.is-restuck::after {
+  animation: restick 0.5s var(--ease-out);
+}
+@keyframes restick {
+  from {
+    scale: 0;
+    rotate: -30deg;
+  }
+  60% {
+    scale: 1.4;
+  }
+}
+
+@media print {
+  .pc-sticker,
+  .sticker-flight {
+    display: none;
+  }
+}
