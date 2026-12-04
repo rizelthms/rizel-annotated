@@ -43,7 +43,7 @@ export function playIntro(onDone: () => void = () => {}) {
       </span>
       <span class="envelope__pocket">
         <span class="envelope__to">To: whoever’s curious</span>
-        <span class="envelope__from">CV enclosed · handle with curiosity</span>
+        <span class="envelope__from">CV enclosed · proofread twice</span>
         <span class="envelope__stamps" aria-hidden="true">${STAMPS.map(
           (s) => `<span class="envelope__stamp" title="${s.name}"><svg viewBox="0 0 28 30">${s.art}</svg></span>`,
         ).join('')}</span>

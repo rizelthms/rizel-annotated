@@ -53,7 +53,6 @@ export const stories: Record<string, Story> = {
       'I’m Indian. I was born and grew up in the UAE, and my first jobs were there: a salon reception desk, a fast-food counter and a supermarket. In 2021 I moved to the Netherlands to study at Saxion, and I’ve lived here since.',
       'Growing up between cultures taught me that people expect things to work in different ways. That helps a lot when you build things for other people.',
       'These days I work as a software engineer at IACT. Outside work you’ll usually find me at home, crocheting or reading.',
-      'The flags on the envelope, the boarding pass and the hello that keeps changing language are all little nods to where I come from.',
     ],
     skills: [],
   },
@@ -63,7 +62,7 @@ export const stories: Record<string, Story> = {
     title: 'Where I work now',
     lede: 'Happy at IACT.',
     body: [
-      'I work as a software engineer at IACT in the Netherlands. I’m not looking for a new job.',
+      'I work as a software engineer at IACT in the Netherlands. Currently not looking for a new job.',
       'I still like meeting people and hearing about what they’re building. The postcard at the bottom is the easiest way to reach me.',
     ],
     skills: [],
@@ -74,8 +73,7 @@ export const stories: Record<string, Story> = {
     title: 'Reliable and detail-oriented',
     lede: 'Everyone says this. So I tried to show it instead.',
     body: [
-      'You can open every story with just a keyboard: press Tab to reach a line, then Enter.',
-      'If your device is set to reduce motion, the page calms down. It remembers which stories you’ve read. It still works as a normal CV without JavaScript, and if you print it you get a clean, plain CV.',
+      'Look around: the page remembers which stories you’ve read, and if you print it, you get a clean, plain CV. Nobody asked for those. I just like things to be done properly.',
       'Small things, but small things are what this line is about.',
     ],
     skills: ['html', 'css', 'typescript'],
@@ -127,7 +125,7 @@ export const stories: Record<string, Story> = {
     lede: 'I learned a lot about people from working behind a counter.',
     body: [
       'A salon reception desk, a fast-food counter and a supermarket. In all three, the customer is right in front of you, and you know straight away if something went wrong.',
-      'A double booking at a salon can’t be undone, and the person it hurts is standing right there. That’s why I care so much about getting bookings and forms right.',
+      'Those jobs taught me patience, and how to stay calm and friendly when it’s busy. I still bring that to how I work with people today.',
     ],
     facts: [
       ['Receptionist', 'Twirls & Curls Ladies Salon, 2018 – 2019'],
@@ -166,7 +164,7 @@ export const stories: Record<string, Story> = {
     lede: 'Same bot, more people who can talk to it.',
     body: [
       'One2many had a chatbot built in Flutter. I changed it so it could use AI models for other languages, not just one.',
-      'I also wrote the plan, the designs and a short report comparing the AI models we could use.',
+      'I also wrote the plan, the designs and a research report comparing the AI models we could use.',
       'Below is a much smaller bot. It only knows about me, but it speaks English and Dutch.',
     ],
     facts: [['Built with', 'Flutter, Dart']],
@@ -206,9 +204,9 @@ export const stories: Record<string, Story> = {
   chat: {
     kicker: 'School project',
     title: 'A chat app with its own rules',
-    lede: 'I wrote down how it should talk before I wrote any code.',
+    lede: 'I designed the protocols before I wrote any code.',
     body: [
-      'A chat app in Java. Before coding, I wrote the list of messages the app and the server send each other: one to join, one to talk to everyone, one for private messages, and one to challenge someone to rock-paper-scissors.',
+      'A chat app in Java. Before coding, I designed its protocols: the rules for every message between the app and the server, from joining and talking to everyone to private messages and rock-paper-scissors challenges.',
       'You can also send files to each other, which was the trickiest part to get right.',
     ],
     facts: [['Built with', 'Java']],
@@ -237,8 +235,9 @@ export const stories: Record<string, Story> = {
     title: 'Studying software engineering',
     lede: 'Five years, a lot of Java, and a minor in Digital Intelligence.',
     body: [
-      'I studied ICT, Software Engineering, at Saxion University of Applied Sciences, with a minor in Digital Intelligence (I got an 8).',
-      'Besides the client projects on this CV, I learned a lot of Java, how to clean up old code, how networks work and how teams ship software. Before Saxion I did an Extended Diploma in Computer & Information Sciences at UK College of Business and Computing and got a triple distinction.',
+      'I studied ICT with a focus on Software Engineering at Saxion University of Applied Sciences, with a minor in Digital Intelligence.',
+      'Besides the client projects on this CV, I learned so much more along the way: lots of Java, web and mobile development, databases, testing, cleaning up old code, how networks work, and how teams plan and ship software together.',
+      'Before Saxion I did an Extended Diploma in Computer & Information Sciences at UK College of Business and Computing and got a triple distinction.',
     ],
     skills: ['java', 'bash'],
     links: [{ label: 'My school projects on GitHub', href: 'https://github.com/rizelthms?tab=repositories' }],

@@ -1,28 +1,33 @@
 /* ---------- TRIMM: theming ---------- */
-.th__gap {
-  margin-top: 0.9rem;
-}
 .th .d-label {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
+}
+/* the second heading starts a new group, so it sits apart from the buttons above */
+.th .th__gap {
+  margin-top: 1.1rem;
 }
 .th__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem 0.9rem;
+  /* two columns, or one when the card is too narrow for the slider */
+  grid-template-columns: repeat(auto-fit, minmax(max(12rem, calc(50% - 0.7rem)), 1fr));
+  gap: 0.65rem 1.4rem;
 }
+/* names in one narrow column, so every swatch lines up right beside its name */
 .th__grid label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-items: start;
+  gap: 0.6rem;
   font: 600 0.75rem/1 var(--font-mono);
 }
 .th__grid .th__wide {
   grid-column: 1 / -1;
 }
-.th__grid .th__wide select {
-  width: auto;
-  flex: 1;
+.th__grid select,
+.th__grid input[type='range'] {
+  justify-self: stretch;
+  min-width: 0;
 }
 .th input[type='color'] {
   width: 2.6rem;
@@ -34,7 +39,6 @@
   cursor: pointer;
 }
 .th input[type='range'] {
-  flex: 1;
   accent-color: var(--marker);
 }
 

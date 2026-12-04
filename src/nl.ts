@@ -29,8 +29,8 @@ export const NL: Record<string, string> = {
   'the Netherlands': 'Nederland',
   'back home in the UAE': 'thuis in de VAE',
   'From the front desk to the': 'Van de balie naar de',
-  'I’m a software engineer at IACT in the Netherlands. My first job was at a salon reception desk. Now I build the software that desks like that run on.':
-    'Ik ben software engineer bij IACT in Nederland. Mijn eerste baan was aan de balie van een salon. Nu bouw ik de software waar zulke balies op draaien.',
+  'I’m a software engineer at IACT in the Netherlands. My first job was at the reception desk of my grandma’s salon. Now I build the software that businesses like hers run on.':
+    'Ik ben software engineer bij IACT in Nederland. Mijn eerste baan was aan de balie van de salon van mijn oma. Nu bouw ik de software waar bedrijven zoals het hare op draaien.',
   'Ship real features.': 'Echte features opleveren.',
   'Write clear code.': 'Duidelijke code schrijven.',
   'Improve systems.': 'Systemen beter maken.',
@@ -136,10 +136,11 @@ export const NL: Record<string, string> = {
   'Copy email': 'E-mail kopiëren',
 
   // the clock, the greeting, the shortcuts card
-  'probably asleep': 'waarschijnlijk aan het slapen',
-  'weekend: relaxing, out of office': 'weekend: lekker vrij, niet op kantoor',
-  'busy building at IACT': 'druk aan het bouwen bij IACT',
-  'at home: relaxing, crocheting or reading': 'thuis: ontspannen, haken of lezen',
+  'asleep (dreaming in code)': 'slaapt (droomt in code)',
+  'weekend: no laptop, promise': 'weekend: geen laptop, beloofd',
+  'first karak of the day': 'eerste karak van de dag',
+  'in the zone at IACT': 'in de flow bij IACT',
+  'off duty: crochet hook in hand': 'vrij: haaknaald in de hand',
   English: 'Engels',
   'Arabic, from growing up in the UAE': 'Arabisch, omdat ik ben opgegroeid in de VAE',
   'Hindi, for my Indian roots': 'Hindi, voor mijn Indiase roots',
@@ -193,7 +194,7 @@ export const NL: Record<string, string> = {
   'Open the envelope': 'Open de envelop',
   'hi, come on in': 'hoi, kom binnen',
   'To: whoever’s curious': 'Aan: iedereen die nieuwsgierig is',
-  'CV enclosed · handle with curiosity': 'Cv bijgesloten · met nieuwsgierigheid behandelen',
+  'CV enclosed · proofread twice': 'Cv bijgesloten · twee keer nagelezen',
   'click to open ·': 'klik om te openen ·',
   'tap to open ·': 'tik om te openen ·',
   skip: 'overslaan',

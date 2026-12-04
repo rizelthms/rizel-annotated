@@ -13,10 +13,10 @@ import { onMute } from './sounds'
 
 export const SONG = {
   month: '2026-12',
-  link: 'https://open.spotify.com/track/5By7Pzgl6TMuVJG168VWzS',
-  title: 'Michelle',
+  link: 'https://open.spotify.com/track/0oQshbv1BFLZ61b1tQ4Eqg',
+  title: 'This Boy',
   artist: 'The Beatles',
-  note: { en: 'on repeat this month', nl: 'deze maand op repeat' },
+  note: { en: 'so tender, it melts my heart every single time', nl: 'zo teder, het raakt mijn hart elke keer weer' },
 }
 
 const VINYL = `<svg viewBox="0 0 100 100">
@@ -76,7 +76,7 @@ export function setupSong(): () => void {
     const month = new Intl.DateTimeFormat(getLang() === 'nl' ? 'nl-NL' : 'en-GB', { month: 'long', year: 'numeric' }).format(
       new Date(`${SONG.month}-15`),
     )
-    song.querySelector('[data-song-kicker]')!.textContent = tr('song of the month', 'nummer van de maand')
+    song.querySelector('[data-song-kicker]')!.textContent = tr('my song of the month', 'mijn maandfavoriet')
     song.querySelector('[data-song-month]')!.textContent = month
     song.querySelector('[data-song-note]')!.textContent = SONG.note[getLang()]
     song.querySelector('[data-song-cue]')!.textContent = song.classList.contains('is-open')
@@ -84,7 +84,7 @@ export function setupSong(): () => void {
       : tr('tap to play', 'tik om te luisteren')
     sleeve.setAttribute(
       'aria-label',
-      tr(`Song of the month, ${month}: ${SONG.title} by ${SONG.artist}. Opens a Spotify player.`, `Nummer van de maand, ${month}: ${SONG.title} van ${SONG.artist}. Opent een Spotify-speler.`),
+      tr(`My song of the month, ${month}: ${SONG.title} by ${SONG.artist}. Opens a Spotify player.`, `Mijn maandfavoriet, ${month}: ${SONG.title} van ${SONG.artist}. Opent een Spotify-speler.`),
     )
   }
   label()

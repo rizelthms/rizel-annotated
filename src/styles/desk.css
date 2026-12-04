@@ -850,6 +850,7 @@
 }
 .song__sleeve {
   position: relative;
+  container-type: inline-size;
   display: grid;
   align-content: end;
   aspect-ratio: 1;
@@ -879,7 +880,9 @@
   outline-offset: 3px;
 }
 .song__kicker {
-  font: 500 1.15rem/1 var(--font-hand);
+  margin-bottom: 0.3rem; /* room for the handwriting's tails above the date */
+  font: 500 min(1.15rem, 10.5cqi)/1.05 var(--font-hand);
+  white-space: nowrap; /* one line, shrinking on a small sleeve rather than wrapping under the band */
   color: var(--marker-ink);
 }
 .song__month {

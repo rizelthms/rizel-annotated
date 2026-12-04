@@ -8,10 +8,11 @@ const dayOf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', w
 
 /** What I'm most likely doing on a given day and hour in the Netherlands. */
 export function guess(day: string, hour: number) {
-  if (hour < 7 || hour >= 23) return 'probably asleep'
-  if (day === 'Sat' || day === 'Sun') return 'weekend: relaxing, out of office'
-  if (hour >= 9 && hour < 17) return 'busy building at IACT'
-  return 'at home: relaxing, crocheting or reading'
+  if (hour < 7 || hour >= 23) return 'asleep (dreaming in code)'
+  if (day === 'Sat' || day === 'Sun') return 'weekend: no laptop, promise'
+  if (hour < 9) return 'first karak of the day'
+  if (hour < 17) return 'in the zone at IACT'
+  return 'off duty: crochet hook in hand'
 }
 
 /** Two clocks on the desk: where I live now, and where I grew up. */

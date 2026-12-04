@@ -17,7 +17,6 @@ export const storiesNl: Record<string, Words> = {
       'Ik ben Indiaas. Ik ben geboren en opgegroeid in de VAE, en daar had ik ook mijn eerste banen: aan de balie van een salon, achter de toonbank van een fastfoodzaak en in een supermarkt. In 2021 verhuisde ik naar Nederland om te studeren aan Saxion, en sindsdien woon ik hier.',
       'Opgroeien tussen culturen leerde me dat mensen verwachten dat dingen op verschillende manieren werken. Daar heb je veel aan als je dingen bouwt voor anderen.',
       'Nu werk ik als software engineer bij IACT. Buiten werk zit ik meestal thuis te haken of te lezen.',
-      'De vlaggen op de envelop, de instapkaart en de hallo die steeds van taal wisselt zijn kleine knipoogjes naar waar ik vandaan kom.',
     ],
   },
 
@@ -26,7 +25,7 @@ export const storiesNl: Record<string, Words> = {
     title: 'Waar ik nu werk',
     lede: 'Blij bij IACT.',
     body: [
-      'Ik werk als software engineer bij IACT in Nederland. Ik zoek geen nieuwe baan.',
+      'Ik werk als software engineer bij IACT in Nederland. Op dit moment zoek ik geen nieuwe baan.',
       'Ik vind het nog steeds leuk om mensen te ontmoeten en te horen waar ze aan bouwen. Via de ansichtkaart onderaan bereik je me het makkelijkst.',
     ],
   },
@@ -36,8 +35,7 @@ export const storiesNl: Record<string, Words> = {
     title: 'Betrouwbaar en precies',
     lede: 'Dat zegt iedereen. Dus ik probeerde het te laten zien.',
     body: [
-      'Je kunt elk verhaal openen met alleen een toetsenbord: druk op Tab om bij een regel te komen en dan op Enter.',
-      'Staat je apparaat op minder beweging, dan wordt de pagina rustiger. Hij onthoudt welke verhalen je al hebt gelezen. Zonder JavaScript werkt hij nog gewoon als cv, en als je hem print krijg je een strak, simpel cv.',
+      'Kijk maar rond: de pagina onthoudt welke verhalen je al hebt gelezen, en als je hem print krijg je een strak, simpel cv. Niemand heeft daarom gevraagd. Ik wil dingen gewoon goed doen.',
       'Kleine dingen, maar daar gaat deze regel juist over.',
     ],
   },
@@ -83,7 +81,7 @@ export const storiesNl: Record<string, Words> = {
     lede: 'Achter een toonbank leerde ik veel over mensen.',
     body: [
       'Een salonbalie, een fastfoodtoonbank en een supermarkt. Bij alle drie staat de klant recht voor je, en je merkt meteen als er iets misgaat.',
-      'Een dubbele boeking in een salon kun je niet terugdraaien, en degene die er last van heeft staat gewoon voor je. Daarom vind ik het zo belangrijk dat boekingen en formulieren kloppen.',
+      'Die banen leerden me geduld, en hoe je rustig en vriendelijk blijft als het druk is. Dat neem ik nog steeds mee in hoe ik met mensen werk.',
     ],
     facts: [
       ['Receptioniste', 'Twirls & Curls Ladies Salon, 2018 – 2019'],
@@ -116,7 +114,7 @@ export const storiesNl: Record<string, Words> = {
     lede: 'Dezelfde bot, meer mensen die ermee kunnen praten.',
     body: [
       'One2many had een chatbot gebouwd in Flutter. Ik paste hem aan zodat hij AI-modellen voor andere talen kon gebruiken, niet maar één.',
-      'Ik schreef ook het plan, de ontwerpen en een kort rapport waarin ik de AI-modellen vergeleek die we konden gebruiken.',
+      'Ik schreef ook het plan, de ontwerpen en een onderzoeksrapport waarin ik de AI-modellen vergeleek die we konden gebruiken.',
       'Hieronder staat een veel kleinere bot. Hij weet alleen dingen over mij, maar hij spreekt Engels en Nederlands.',
     ],
     facts: [['Gebouwd met', 'Flutter, Dart']],
@@ -153,9 +151,9 @@ export const storiesNl: Record<string, Words> = {
   chat: {
     kicker: 'Schoolproject',
     title: 'Een chatapp met eigen regels',
-    lede: 'Ik schreef eerst op hoe hij moest praten, en pas daarna de code.',
+    lede: 'Ik ontwierp eerst de protocollen, en pas daarna de code.',
     body: [
-      'Een chatapp in Java. Voor ik ging programmeren schreef ik de lijst met berichten die de app en de server naar elkaar sturen: een om mee te doen, een om iedereen te bereiken, een voor privéberichten en een om iemand uit te dagen voor steen-papier-schaar.',
+      'Een chatapp in Java. Voor ik ging programmeren ontwierp ik de protocollen: de regels voor elk bericht tussen de app en de server, van meedoen en iedereen bereiken tot privéberichten en uitdagingen voor steen-papier-schaar.',
       'Je kunt elkaar ook bestanden sturen, en dat was het lastigste om goed te krijgen.',
     ],
     facts: [['Gebouwd met', 'Java']],
@@ -178,8 +176,9 @@ export const storiesNl: Record<string, Words> = {
     title: 'Software engineering studeren',
     lede: 'Vijf jaar, heel veel Java en een minor Digital Intelligence.',
     body: [
-      'Ik studeerde ICT, Software Engineering, aan Saxion Hogeschool, met een minor Digital Intelligence (ik haalde een 8).',
-      'Naast de klantprojecten op dit cv leerde ik veel Java, hoe je oude code opruimt, hoe netwerken werken en hoe teams software opleveren. Voor Saxion deed ik een Extended Diploma in Computer & Information Sciences aan UK College of Business and Computing en haalde ik een triple distinction.',
+      'Ik studeerde ICT met een focus op Software Engineering aan Saxion Hogeschool, met een minor Digital Intelligence.',
+      'Naast de klantprojecten op dit cv leerde ik onderweg nog veel meer: heel veel Java, web- en mobiele ontwikkeling, databases, testen, oude code opruimen, hoe netwerken werken en hoe teams samen software plannen en opleveren.',
+      'Voor Saxion deed ik een Extended Diploma in Computer & Information Sciences aan UK College of Business and Computing en haalde ik een triple distinction.',
     ],
     links: ['Mijn schoolprojecten op GitHub'],
   },
